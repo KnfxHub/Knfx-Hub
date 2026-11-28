@@ -18,7 +18,6 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 - Bayas: un enlace a PokeMMO Hub, de donde vienen los tiempos y las cosechas. Las fuentes también se citan en el README.
 - Actualizaciones automáticas desde GitHub, con una casilla en los ajustes para activarlas o no. Desmarcada, la app solo avisa de que existe una versión.
 - Bayas: una columna Riego con un temporizador. En azul, el tiempo antes de poder regar; en naranja, el tiempo que queda para regar; en rojo, con retraso.
-- Atajos: también funcionan cuando PokeMMO del PC está en primer plano, no solo desde una ventana de Knfx-Hub. Escape sigue siendo del juego. Nuevo atajo F9 para volver a PokeMMO del PC, modificable como los demás.
 - Notificaciones: un clic derecho las cierra como leídas, sin abrir la pestaña. Para el Event, el distintivo rojo baja un anuncio.
 - Ajustes, Event: tres casillas, Enjambres, Alfas y Fenómenos. Una casilla desmarcada quita sus anuncios de la pestaña Event y corta sus notificaciones y su sonido.
 - Ajustes: un control deslizante de volumen junto a «Sonido activado», de 0 a 100 %, para los sonidos del Event y de las bayas. Las bayas también suenan con el sonido elegido para el Event, y ya no siempre con Asterisco.
@@ -27,11 +26,9 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ### Cambiado
 
-- Atajos: «Ventanas 1 a 4» en lugar de 1 a 8. Knfx-Hub ya no ocupa F5 a F8.
 - Event: los enjambres y los alfas vienen ahora de pokemmotools.org. Ya no hay bot ni clave de Discord que configurar: la pestaña funciona sola, para todos los jugadores. Se quitan los fenómenos y se borra de los ajustes la antigua clave del bot.
 - El repositorio es ahora github.com/KnfxHub/Knfx-Hub: actualizaciones automáticas y botón «Informar de un problema» activos.
 - Bayas: las columnas Riego y Lista muestran la hora (regar desde, lista a las). La cuenta atrás pasa a la burbuja de ayuda.
-- Atajos: «Cuenta 1 a 8» pasa a «Ventana 1 a 8», siempre en una línea que se despliega.
 - Las ventanas de las tabletas ya no muestran el tiempo de juego en su título. El tiempo de cada aparato sigue en su línea en la pestaña Dispositivos.
 - Event: los fenómenos están en francés (Tourbillons, Herbe mouvante, Poussières, Ombre · lugar · región), con solo el Pokémon posible, su posición, las MO y el aviso «Suicida». Corregida la Grotte Cyclopéenne y añadidos quince lugares de Unova. Un fenómeno desaparece 15 min después de su aviso, con el tiempo restante a la vista.
 - Los proyectos, espacios de nombres y archivos se llaman KnfxHub (`KnfxHub.slnx`, `src/KnfxHub.*`).

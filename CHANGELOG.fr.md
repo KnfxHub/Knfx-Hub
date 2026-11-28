@@ -18,7 +18,6 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 - Baies : un lien vers PokeMMO Hub, d'où viennent les durées et les récoltes. Les sources sont aussi citées dans le README.
 - Mises à jour automatiques depuis GitHub, avec une case dans les réglages pour les activer ou non. Décochée, l'appli dit seulement qu'une version existe.
 - Baies : une colonne Arrosage avec un minuteur. En bleu, le temps avant de pouvoir arroser ; en orange, le temps qu'il reste pour arroser ; en rouge, en retard.
-- Raccourcis : ils marchent aussi quand le jeu PokeMMO du PC est au premier plan, pas seulement depuis une fenêtre de Knfx-Hub. Échap reste au jeu. Nouveau raccourci F9 pour revenir au jeu PokeMMO du PC, modifiable comme les autres.
 - Notifications : un clic droit les ferme comme lues, sans ouvrir l'onglet. Pour l'Event, le badge rouge baisse d'une annonce.
 - Réglages, Event : trois cases Essaims, Alphas et Phénos. Une case décochée retire ses annonces de l'onglet Event et coupe ses notifications et son son.
 - Réglages : un curseur de volume à côté de « Son activé », de 0 à 100 %, pour les sons de l'Event et des baies. Les baies sonnent aussi avec le son choisi pour l'Event, et non plus toujours avec Astérisque.
@@ -27,11 +26,9 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ### Modifié
 
-- Raccourcis : « Fenêtres 1 à 4 » au lieu de 1 à 8. F5 à F8 ne sont plus pris par Knfx-Hub.
 - Event : les essaims et les alphas viennent maintenant de pokemmotools.org. Plus de bot ni de clé Discord à régler : l'onglet marche tout seul, pour tous les joueurs. Les phénos sont retirés, et l'ancienne clé du bot est effacée des réglages.
 - Le dépôt est maintenant github.com/KnfxHub/Knfx-Hub : mises à jour automatiques et bouton « Signaler un problème » actifs.
 - Baies : les colonnes Arrosage et Prête affichent l'heure (arroser à partir de, prête à). Le compte à rebours qui défile passe dans l'infobulle.
-- Raccourcis : « Compte 1 à 8 » devient « Fenêtre 1 à 8 », toujours sur une ligne qui se déplie.
 - Les fenêtres des tablettes n'affichent plus le temps de jeu dans leur titre. La durée de chaque appareil reste sur sa ligne dans l'onglet Appareils.
 - Event : les phénos sont en français (Tourbillons, Herbe mouvante, Poussières, Ombre · lieu · région), avec seulement le Pokémon possible, sa position, les CS et l'alerte « Suicidaire ». Grotte Cyclopéenne corrigée et quinze lieux d'Unys ajoutés. Un phéno s'efface 15 min après son ping, avec le temps restant affiché.
 - Les projets, espaces de noms et fichiers s'appellent KnfxHub (`KnfxHub.slnx`, `src/KnfxHub.*`).

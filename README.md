@@ -35,16 +35,11 @@ La barre du haut garde quatre onglets toujours visibles.
 
 ## Les fenêtres
 
-- Côte à côte (`Ctrl+T`), grille (`Ctrl+G`), cadre à onglets, plein écran,
-  quatre tailles prédéfinies, placement mémorisé.
+- Côte à côte, grille, cadre à onglets, plein écran, quatre tailles
+  prédéfinies, placement mémorisé.
 - Cadenas de taille et cadenas de place : une fenêtre verrouillée ne bouge plus
-  à la souris. Les flèches déplacent toutes les fenêtres, ou une seule, par
-  pas de 2 à 16 pixels.
+  à la souris.
 - PokeMMO PC est mis à sa place dès que sa fenêtre apparaît.
-- Raccourcis globaux modifiables : fenêtre suivante ou précédente, fenêtre 1 à 4
-  (`F1`…`F4`), jeu PokeMMO du PC (`F9`), replacer, tailles, plein écran, éteindre l'écran de la
-  tablette, afficher ou masquer le panneau, quitter. Ils marchent quand une
-  fenêtre de Knfx-Hub ou le jeu PokeMMO du PC est au premier plan.
 
 ## Les tablettes
 

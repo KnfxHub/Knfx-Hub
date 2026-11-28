@@ -18,7 +18,6 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 - Berries: a link to PokeMMO Hub, where the times and yields come from. The sources are also credited in the README.
 - Automatic updates from GitHub, with a box in the settings to turn them on or off. Unticked, the app only says a version exists.
 - Berries: a Watering column with a timer. Blue, the time before watering opens; orange, the time left to water; red, late.
-- Shortcuts: they also work while PokeMMO on the PC is in front, not only from a Knfx-Hub window. Escape stays the game's. New F9 shortcut to go back to PokeMMO on the PC, editable like the others.
 - Notices: a right click closes them as read, without opening the tab. For the Event, the red badge drops by one callout.
 - Settings, Event: three boxes, Swarms, Alphas and Phenos. An unticked box takes its callouts off the Event tab and stops their notices and sound.
 - Settings: a volume slider next to "Sound on", from 0 to 100%, for the Event's and the berries' sounds. The berries also ring with the sound chosen for the Event, no longer always with Asterisk.
@@ -27,11 +26,9 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ### Changed
 
-- Shortcuts: "Windows 1 to 4" instead of 1 to 8. F5 to F8 are no longer taken by Knfx-Hub.
 - Event: swarms and alphas now come from pokemmotools.org. No Discord bot or key to set any more: the tab works on its own, for every player. Phenos are removed, and the old bot key is erased from the settings.
 - The repository is now github.com/KnfxHub/Knfx-Hub: automatic updates and the "Report a problem" button are on.
 - Berries: the Watering and Ready columns show the clock time (water from, ready at). The running countdown moves to the tooltip.
-- Shortcuts: "Account 1 to 8" becomes "Window 1 to 8", still on a line that unfolds.
 - The tablets' windows no longer show the play time in their title. Each device's time stays on its row in the Devices tab.
 - Event: phenos are in French (Tourbillons, Herbe mouvante, Poussières, Ombre · place · region), with only the possible Pokémon, its position, the HMs and the “Suicidal” warning. Giant Chasm corrected and fifteen Unova places added. A pheno goes 15 min after its ping, with the time left shown.
 - The projects, namespaces and files are named KnfxHub (`KnfxHub.slnx`, `src/KnfxHub.*`).
