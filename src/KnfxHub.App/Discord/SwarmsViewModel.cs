@@ -411,6 +411,17 @@ public sealed partial class SwarmsViewModel : ObservableObject, IDisposable
                     var posts = read.Select(p => WithEnd(kind, p)).ToList();
                     KeepRaw(kind, reader.LastRaw);
 
+                    // Every ping of the last two hours comes back at each read,
+                    // longer than any callout lasts: one shown and no longer
+                    // there was taken back by the site (2026-11-29).
+                    var still = posts.Select(p => p.Id).ToHashSet();
+
+                    foreach (var withdrawn in Calls.Where(c => c.Kind == kind && !still.Contains(c.Post.Id)).ToList())
+                    {
+                        _gone.Add(withdrawn.Post.Id);
+                        Calls.Remove(withdrawn);
+                    }
+
                     foreach (var post in posts)
                     {
                         if (Calls.Any(c => c.Post.Id == post.Id) || _gone.Contains(post.Id))

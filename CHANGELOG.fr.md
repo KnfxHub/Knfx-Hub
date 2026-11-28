@@ -8,7 +8,7 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ### Corrigé
 
-- Event : un seul alpha à la fois, comme dans le jeu. Une nouvelle annonce d'alpha remplace la précédente, qui était une erreur corrigée par le site.
+- Event : un seul alpha à la fois, comme dans le jeu. Une nouvelle annonce d'alpha remplace la précédente, qui était une erreur corrigée par le site. Une annonce retirée par le site disparaît aussi de l'onglet.
 
 ## [1.1.2] - 2026-11-28
 

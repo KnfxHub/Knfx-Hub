@@ -8,7 +8,7 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ### Corregido
 
-- Event: un solo alfa a la vez, como en el juego. Un nuevo anuncio de alfa sustituye al anterior, un error que el sitio corrigió.
+- Event: un solo alfa a la vez, como en el juego. Un nuevo anuncio de alfa sustituye al anterior, un error que el sitio corrigió. Un anuncio que el sitio retira también desaparece de la pestaña.
 
 ## [1.1.2] - 2026-11-28
 

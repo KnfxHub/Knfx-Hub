@@ -55,7 +55,8 @@ public sealed class NtfyFeed : IDisposable
     {
         ArgumentNullException.ThrowIfNull(body);
 
-        List<DiscordPost> posts = [];
+        List<(DiscordPost Post, string Key)> posts = [];
+        HashSet<string> deleted = new(StringComparer.Ordinal);
 
         foreach (var line in body.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
         {
@@ -63,6 +64,19 @@ public sealed class NtfyFeed : IDisposable
             {
                 using var json = JsonDocument.Parse(line);
                 var root = json.RootElement;
+
+                // A ping the site took back (2026-11-29): ntfy says it with a
+                // "message_delete" naming the ping by its sequence id.
+                if (root.ValueKind == JsonValueKind.Object
+                    && Text(root, "event") is "message_delete" or "message_clear")
+                {
+                    if ((Text(root, "sequence_id") ?? Text(root, "id")) is { } gone)
+                    {
+                        deleted.Add(gone);
+                    }
+
+                    continue;
+                }
 
                 if (root.ValueKind != JsonValueKind.Object
                     || Text(root, "event") is not ("message" or null)
@@ -83,12 +97,14 @@ public sealed class NtfyFeed : IDisposable
                     ? $"Alpha {pokemon} at {place} ({region})"
                     : $"{pokemon} Swarm at {place} ({region})";
 
-                posts.Add(new DiscordPost(
+                var key = Text(root, "sequence_id") ?? Text(root, "id") ?? title;
+
+                posts.Add((new DiscordPost(
                     Id(seconds, Text(root, "id") ?? title),
                     at,
                     title,
                     string.Empty,
-                    kind == "Alpha" ? at + AlphaLasts : null));
+                    kind == "Alpha" ? at + AlphaLasts : null), key));
             }
             catch (JsonException)
             {
@@ -97,7 +113,7 @@ public sealed class NtfyFeed : IDisposable
             }
         }
 
-        return [.. posts.OrderBy(p => p.Id)];
+        return [.. posts.Where(p => !deleted.Contains(p.Key)).Select(p => p.Post).OrderBy(p => p.Id)];
     }
 
     private static string? Text(JsonElement root, string name) =>

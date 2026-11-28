@@ -8,7 +8,7 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ### Fixed
 
-- Event: one alpha at a time, as in the game. A new alpha callout replaces the previous one, a mistake the site corrected.
+- Event: one alpha at a time, as in the game. A new alpha callout replaces the previous one, a mistake the site corrected. A callout the site takes back also leaves the tab.
 
 ## [1.1.2] - 2026-11-28
 
