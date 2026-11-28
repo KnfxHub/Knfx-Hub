@@ -4,6 +4,12 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-11-28
+
+### Corrigé
+
+- Chaque onglet, dont les Réglages, s'ouvre en haut de sa page au lieu de garder la position de l'onglet précédent.
+
 ## [1.1.1] - 2026-11-28
 
 ### Modifié

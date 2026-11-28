@@ -176,6 +176,21 @@ public partial class ConfiguratorWindow : Window
         };
         TabBerries.Unchecked += (_, _) => _heightBeforeCatalog = null;
 
+        // Every tab opens at its top: the page scrolls as one, and the
+        // settings opened where the last tab had been left (2026-11-28).
+        foreach (var tab in new[] { TabGeneral, TabDevices, TabGuide, TabBerries, TabSwarms })
+        {
+            tab.Checked += (_, _) => ScrollPageToTop();
+        }
+
+        _viewModel.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(ConfiguratorViewModel.ShowShortcutsPage))
+            {
+                ScrollPageToTop();
+            }
+        };
+
         // Opening "Toutes les baies" stretches the window down a little, to
         // show a few berries without scrolling; closing it gives it back.
         _viewModel.Berries.PropertyChanged += (_, e) =>
@@ -1182,6 +1197,14 @@ public partial class ConfiguratorWindow : Window
             _viewModel.Guides.BackCommand.Execute(null);
             e.Handled = true;
         }
+    }
+
+    /// <summary>To the top now, and again once the new page is laid out.</summary>
+    private void ScrollPageToTop()
+    {
+        StopGlide();
+        PageScroll.ScrollToTop();
+        _ = Dispatcher.BeginInvoke(new Action(PageScroll.ScrollToTop), DispatcherPriority.Loaded);
     }
 
     /// <summary>The page the settings were opened from: devices, guides or berries.</summary>

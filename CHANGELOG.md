@@ -4,6 +4,12 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-11-28
+
+### Fixed
+
+- Every tab, the Settings included, opens at the top of its page instead of keeping the previous tab's position.
+
 ## [1.1.1] - 2026-11-28
 
 ### Changed

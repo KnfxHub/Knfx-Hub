@@ -4,6 +4,12 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-11-28
+
+### Corregido
+
+- Cada pestaña, incluidos los Ajustes, se abre arriba de su página en lugar de conservar la posición de la pestaña anterior.
+
 ## [1.1.1] - 2026-11-28
 
 ### Cambiado
