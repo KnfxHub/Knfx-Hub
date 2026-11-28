@@ -3060,4 +3060,7 @@ Un téléphone déjà associé en Wi-Fi revient tout seul.</value>
   <data name="UiUpdatesAutomaticTip" xml:space="preserve">
     <value>La nouvelle version se télécharge en arrière-plan et s'installe quand tu quittes l'appli. Décoché, l'appli dit seulement qu'elle existe.</value>
   </data>
+  <data name="UiBerriesSource" xml:space="preserve">
+    <value>Durées et récoltes : PokeMMO Hub</value>
+  </data>
 </root>

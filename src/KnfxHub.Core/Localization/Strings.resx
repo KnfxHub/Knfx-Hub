@@ -3060,4 +3060,7 @@ A phone already paired over Wi-Fi comes back on its own.</value>
   <data name="UiUpdatesAutomaticTip" xml:space="preserve">
     <value>The new version downloads in the background and installs when you quit the app. Unticked, the app only says that one exists.</value>
   </data>
+  <data name="UiBerriesSource" xml:space="preserve">
+    <value>Times and yields: PokeMMO Hub</value>
+  </data>
 </root>

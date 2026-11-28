@@ -6,6 +6,7 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ### Ajouté
 
+- Baies : un lien vers PokeMMO Hub, d'où viennent les durées et les récoltes. Les sources sont aussi citées dans le README.
 - Mises à jour automatiques depuis GitHub, avec une case dans les réglages pour les activer ou non. Décochée, l'appli dit seulement qu'une version existe.
 - Baies : une colonne Arrosage avec un minuteur. En bleu, le temps avant de pouvoir arroser ; en orange, le temps qu'il reste pour arroser ; en rouge, en retard.
 - Raccourcis : ils marchent aussi quand le jeu PokeMMO du PC est au premier plan, pas seulement depuis une fenêtre de Knfx-Hub. Échap reste au jeu. Nouveau raccourci F9 pour revenir au jeu PokeMMO du PC, modifiable comme les autres.

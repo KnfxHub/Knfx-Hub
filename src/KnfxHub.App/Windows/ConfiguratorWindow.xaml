@@ -1007,6 +1007,10 @@
                     </DataTemplate>
                 </StackPanel.Resources>
 
+                <!-- Where the berries' times and yields come from (2026-11-28). -->
+                <Button Content="{loc:T UiBerriesSource}" Style="{StaticResource LinkButton}" HorizontalAlignment="Left"
+                        Margin="2,0,0,8" Click="OnBerriesSource" ToolTip="pokemmohub.com/tools/berries" />
+
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
                 <ToggleButton IsChecked="{Binding IsCatalogShown}" Style="{StaticResource OutlineToggle}" FocusVisualStyle="{x:Null}"
                               HorizontalAlignment="Left" Padding="10,4">

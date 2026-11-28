@@ -6,6 +6,7 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ### Añadido
 
+- Bayas: un enlace a PokeMMO Hub, de donde vienen los tiempos y las cosechas. Las fuentes también se citan en el README.
 - Actualizaciones automáticas desde GitHub, con una casilla en los ajustes para activarlas o no. Desmarcada, la app solo avisa de que existe una versión.
 - Bayas: una columna Riego con un temporizador. En azul, el tiempo antes de poder regar; en naranja, el tiempo que queda para regar; en rojo, con retraso.
 - Atajos: también funcionan cuando PokeMMO del PC está en primer plano, no solo desde una ventana de Knfx-Hub. Escape sigue siendo del juego. Nuevo atajo F9 para volver a PokeMMO del PC, modificable como los demás.

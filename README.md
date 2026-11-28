@@ -95,6 +95,13 @@ dotnet publish src/KnfxHub.App -c Release        # Windows : KnfxHub.exe
 Les projets et espaces de noms s'appellent `KnfxHub.*`, l'exécutable
 `KnfxHub.exe`, et les réglages vivent dans `%LOCALAPPDATA%\KnfxHub`.
 
+## Sources
+
+- **Baies** : durées, arrosages et récoltes d'après le
+  [Berries Helper de PokeMMO Hub](https://pokemmohub.com/tools/berries).
+- **Event** : essaims et alphas annoncés par
+  [pokemmotools.org](https://pokemmotools.org).
+
 ## Réglages du dépôt
 
 - **L'adresse du dépôt** est `github.com/KnfxHub/Knfx-Hub`. Elle est écrite à

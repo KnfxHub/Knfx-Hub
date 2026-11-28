@@ -864,6 +864,10 @@ public partial class ConfiguratorWindow : Window
     }
 
 
+    /// <summary>PokeMMO Hub's berry helper, where the berries' times and yields come from.</summary>
+    private void OnBerriesSource(object sender, RoutedEventArgs e) =>
+        AppHost.Services.GetRequiredService<IDialogService>().OpenUrl("https://pokemmohub.com/tools/berries");
+
     /// <summary>The player's own notification sound: a .wav or .mp3 file from this PC.</summary>
     private void OnPickSound(object sender, RoutedEventArgs e)
     {
