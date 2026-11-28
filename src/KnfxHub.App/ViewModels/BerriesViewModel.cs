@@ -878,11 +878,11 @@ public sealed partial class BerriesViewModel : ObservableObject
         IsCatalogShown = Plots.Count == 0;
     }
 
-    /// <summary>"Arrosage dans :" over countdowns, "Arroser à :" over clock times.</summary>
-    public string WaterHeader => BerryPlotViewModel.WaterClock ? "Arroser à :" : "Arrosage dans :";
+    /// <summary>"Arrosage dans :" over countdowns, "Arroser à :" over clock times, on two lines like its neighbour.</summary>
+    public string WaterHeader => BerryPlotViewModel.WaterClock ? "Arroser\nà :" : "Arrosage\ndans :";
 
     /// <summary>"Prête dans :" over countdowns, "Prête à :" over clock times.</summary>
-    public string ReadyHeader => BerryPlotViewModel.ReadyClock ? "Prête à :" : "Prête dans :";
+    public string ReadyHeader => BerryPlotViewModel.ReadyClock ? "Prête\nà :" : "Prête\ndans :";
 
     /// <summary>Restores the two columns' choice, saved with the settings.</summary>
     public void RestoreClocks(bool water, bool ready)
