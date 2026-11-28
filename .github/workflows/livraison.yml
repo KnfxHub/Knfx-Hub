@@ -1,0 +1,352 @@
+﻿# Publishes a release when a "v..." tag is pushed.
+#
+# Nothing automatic on commits: the tag decides. The procedure is in
+# docs/LIVRAISON.md.
+#
+# No third party action: only GitHub's own, plus its command line tool,
+# already present on the build machine. A release pipeline that lays down the
+# executable people are going to run does not borrow code from strangers.
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  livrer:
+    runs-on: windows-latest
+
+    # The secret is copied here because a step "if" cannot read the secrets
+    # context. Empty, the signing step is skipped.
+    env:
+      SIGNING_COMMAND: ${{ secrets.SIGNING_COMMAND }}
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+
+      # The tag travels through the environment, never by interpolation into
+      # the body of the script: a tag name allows a quote and a semicolon, and
+      # PowerShell would run whatever had been put there. It already takes the
+      # right to push a tag to make use of that, so this is not an elevation,
+      # but the safe form costs nothing.
+      - name: Version carried by the tag
+        id: version
+        shell: pwsh
+        env:
+          ETIQUETTE: ${{ github.ref_name }}
+        run: |
+          $version = $env:ETIQUETTE -replace '^v', ''
+
+          # **The tag must say what the repository declares.** The project
+          # lived with a VersionPrefix at 0.2.0 and thirty-seven feature
+          # commits on top: tagging v0.2.0 would have shipped a binary whose
+          # release notes lied. The pipeline already checks the size and the
+          # identity of the file; it now also checks that it ships the number
+          # it believes it does.
+          $declare = (Select-String -Path Directory.Build.props `
+            -Pattern '<VersionPrefix>(.+?)</VersionPrefix>').Matches[0].Groups[1].Value
+
+          if ($version -ne $declare) {
+            throw "The tag says $version, Directory.Build.props says $declare."
+          }
+
+          "numero=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Test
+        run: dotnet test KnfxHub.slnx --configuration Release --nologo
+
+      # The options live in the profile, the only place they are written.
+      - name: Publish
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.version.outputs.numero }}
+        run: >
+          dotnet publish src/KnfxHub.App
+          -p:PublishProfile=win-x64
+          "-p:Version=$env:VERSION"
+          --output publication
+          --nologo
+
+      # The identity check that follows only reads Windows metadata: a
+      # framework dependent binary carries it identically. These three
+      # measurements look at what the file really is.
+      - name: Check that the binary is self-contained
+        shell: pwsh
+        run: |
+          $fichiers = @(Get-ChildItem publication -File)
+          if ($fichiers.Count -ne 1) {
+            throw "The publish must produce a single file, it produced $($fichiers.Count): $($fichiers.Name -join ', ')"
+          }
+
+          # An executable depending on the installed .NET weighs about a
+          # hundred and fifty kilobytes. Ours weighs sixty million.
+          $poids = (Get-Item publication/KnfxHub.exe).Length
+          if ($poids -lt 40MB) {
+            throw "KnfxHub.exe only weighs $([math]::Round($poids / 1MB, 1)) MB: it does not embed the runtime."
+          }
+
+          Write-Host "A single file, $([math]::Round($poids / 1MB, 1)) MB, runtime embedded."
+
+      - name: Check the identity of the binary
+        shell: pwsh
+        run: |
+          # What Windows shows in the file properties, and what SmartScreen
+          # quotes when it warns. An executable that does not carry its name
+          # defends itself poorly, and an old name can linger there for
+          # weeks after a rename with nothing to say so.
+          $v = (Get-Item publication/KnfxHub.exe).VersionInfo
+          $manques = @()
+
+          if (-not $v.ProductName)     { $manques += 'ProductName' }
+          if (-not $v.FileDescription) { $manques += 'FileDescription' }
+          if (-not $v.CompanyName)     { $manques += 'CompanyName' }
+          if ($v.FileDescription -eq 'KnfxHub') { $manques += 'FileDescription (file name instead of a sentence)' }
+
+          Write-Host "ProductName     $($v.ProductName)"
+          Write-Host "FileDescription $($v.FileDescription)"
+          Write-Host "CompanyName     $($v.CompanyName)"
+          Write-Host "FileVersion     $($v.FileVersion)"
+
+          if ($manques) { throw "Incomplete identity: $($manques -join ', ')" }
+
+      - name: Sign
+        # Inert as long as no certificate is configured: the release then
+        # comes out unsigned, and Windows warns until the reputation builds
+        # up. See docs/CONFIANCE.md.
+        #
+        # The SIGNING_COMMAND secret carries the complete signing line, which
+        # leaves the choice of provider without changing anything here:
+        # signtool with a cloud certificate, or the provider's own tool.
+        if: env.SIGNING_COMMAND != ''
+        shell: pwsh
+        run: |
+          Invoke-Expression "$env:SIGNING_COMMAND publication/KnfxHub.exe"
+
+          $s = Get-AuthenticodeSignature publication/KnfxHub.exe
+          Write-Host "Signature: $($s.Status) $($s.SignerCertificate.Subject)"
+
+          if ($s.Status -ne 'Valid') { throw "The signature did not take: $($s.Status)" }
+
+      - name: Checksum
+        shell: pwsh
+        run: |
+          $hash = (Get-FileHash publication/KnfxHub.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  KnfxHub.exe" | Set-Content -NoNewline publication/KnfxHub.exe.sha256
+          Write-Host "SHA256 $hash"
+
+      - name: Release notes
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.version.outputs.numero }}
+        run: |
+          # The notes come from the changelogs, the section of the version
+          # being shipped, in three languages. The English one is the
+          # release body, which versions up to 0.7.10 read through the API,
+          # and the asset notes.en.md for the later ones, which no longer
+          # call the API. The French and Spanish ones travel as assets,
+          # read by the application in its own language and by the Discord
+          # relay. A translation missing
+          # the version, or listing fewer or more entries than the English
+          # section, is forgotten or unfinished and stops the release: a
+          # French section holding only its headings would otherwise replace
+          # the real note on screen and on Discord.
+          function Extraire($source, $cible, $attendues) {
+            $debut = $null
+            $note = @()
+
+            foreach ($ligne in Get-Content $source -Encoding utf8) {
+              if ($ligne -match ('^## \[' + [regex]::Escape($env:VERSION) + '\]')) { $debut = $true; continue }
+              if ($debut -and $ligne -match '^## ') { break }
+              if ($debut) { $note += $ligne }
+            }
+
+            if (-not $debut) { throw "$source does not describe version $env:VERSION." }
+
+            # Only a bullet at the margin is an entry: a wrapped line may
+            # start with "- " too, the hyphen that stands in for a dash.
+            $entrees = @($note | Where-Object { $_ -match '^[-*+] ' }).Count
+
+            if ($entrees -eq 0) { throw "$source has no entry for version $env:VERSION." }
+
+            if ($attendues -and $entrees -ne $attendues) {
+              throw "$source lists $entrees entries for version $env:VERSION, CHANGELOG.md lists $attendues."
+            }
+
+            ($note -join "`n").Trim() | Set-Content $cible -Encoding utf8
+
+            return $entrees
+          }
+
+          $anglaises = Extraire CHANGELOG.md notes.en.md $null
+          $null = Extraire CHANGELOG.fr.md notes.fr.md $anglaises
+          $null = Extraire CHANGELOG.es.md notes.es.md $anglaises
+
+          # The body opens on what KnfxHub is: search engines index the
+          # release page, and "KnfxHub 0.12.1" tells someone looking for a way
+          # to play on PC nothing. The assets stay bare, so versions after
+          # 0.7.10 and Discord show the note as before.
+          @(
+            '*Android apps from your phones, side by side on the PC.*'
+            ''
+            (Get-Content notes.en.md -Raw -Encoding utf8)
+          ) | Set-Content corps.md -Encoding utf8
+
+      - name: Create the release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ETIQUETTE: ${{ github.ref_name }}
+          VERSION: ${{ steps.version.outputs.numero }}
+        # **As a draft, and that is the antivirus inspection window.**
+        # The application queries "/releases/latest", which ignores drafts:
+        # nothing reaches anyone until it has been published. That is the only
+        # moment when the exact artifact users will receive can be sent to
+        # VirusTotal, rather than a local rebuild that does not have the same
+        # checksum.
+        #
+        # Publishing is then one line, recorded in docs/LIVRAISON.md:
+        # gh release edit <tag> --draft=false
+        run: >
+          gh release create $env:ETIQUETTE
+          publication/KnfxHub.exe
+          publication/KnfxHub.exe.sha256
+          notes.en.md
+          notes.fr.md
+          notes.es.md
+          --title "KnfxHub $env:VERSION"
+          --notes-file corps.md
+          --draft
+
+  # The Mac's KnfxHub-mac.zip, added to the draft the job above created.
+  # Built on GitHub's own Mac, as "dotnet publish" builds it on any Mac
+  # (src/KnfxHub.Mac/KnfxHub.Mac.csproj): the application installs it on its
+  # own (BundleUpdateService), and site/install-mac.sh installs it the
+  # first time.
+  mac:
+    needs: livrer
+    runs-on: macos-15
+
+    # Optional, as the PC's signing: a certificate kept from version to
+    # version keeps macOS's Accessibility permission across updates, where
+    # an ad hoc signature, a new identity at every build, has the player
+    # tick it again. Neither is a Developer ID: Gatekeeper's leniency comes
+    # from the download, not from the signature (docs/LIVRAISON.md).
+    env:
+      MAC_SIGNING_P12: ${{ secrets.MAC_SIGNING_P12 }}
+      MAC_SIGNING_PASSWORD: ${{ secrets.MAC_SIGNING_PASSWORD }}
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+
+      # The front-end's own tests, on the system they are about: the PC's
+      # job runs them on Windows, where the Mac ones are skipped.
+      - name: Test
+        run: dotnet test tests/KnfxHub.Tests --configuration Release --nologo
+
+      - name: Signing certificate
+        if: env.MAC_SIGNING_P12 != ''
+        run: |
+          keychain="$RUNNER_TEMP/signing.keychain-db"
+          security create-keychain -p ci "$keychain"
+          security set-keychain-settings "$keychain"
+          security unlock-keychain -p ci "$keychain"
+          # In the search list too: codesign's --keychain alone answered "The
+          # specified item could not be found in the keychain" on 0.13.0.
+          security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
+          printf '%s' "$MAC_SIGNING_P12" | base64 --decode > "$RUNNER_TEMP/signing.p12"
+          security import "$RUNNER_TEMP/signing.p12" -k "$keychain" -P "$MAC_SIGNING_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s -k ci "$keychain" > /dev/null
+          rm "$RUNNER_TEMP/signing.p12"
+
+          # Self-signed, the certificate is not trusted, so "-v" would hide
+          # it: codesign signs with it all the same.
+          identity="$(security find-identity -p codesigning "$keychain" | grep -m1 -oE '[0-9A-F]{40}')"
+          [ -n "$identity" ] || { echo "No signing identity in the certificate."; exit 1; }
+
+          echo "MAC_SIGNING_ARGUMENTS=-p:MacSigningIdentity=$identity -p:MacSigningKeychain=$keychain" >> "$GITHUB_ENV"
+
+      # The tag was checked against Directory.Build.props by the job above,
+      # which this one waits for.
+      - name: Publish
+        env:
+          ETIQUETTE: ${{ github.ref_name }}
+        run: |
+          dotnet publish src/KnfxHub.Mac -c Release -r osx-arm64 -warnaserror \
+            "-p:Version=${ETIQUETTE#v}" $MAC_SIGNING_ARGUMENTS --nologo
+
+      - name: Archive and check
+        run: |
+          app="src/KnfxHub.Mac/bin/Release/net10.0/osx-arm64/KnfxHub.app"
+          codesign --verify --deep --strict "$app"
+          codesign --display --verbose=2 "$app" 2>&1 | grep -E '^(Identifier|Authority|Signature)'
+
+          # ditto, as the application and the install script unpack it.
+          ditto -c -k --keepParent "$app" KnfxHub-mac.zip
+          shasum -a 256 KnfxHub-mac.zip > KnfxHub-mac.zip.sha256
+          cat KnfxHub-mac.zip.sha256
+
+      - name: Add to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ETIQUETTE: ${{ github.ref_name }}
+        run: gh release upload "$ETIQUETTE" KnfxHub-mac.zip KnfxHub-mac.zip.sha256
+
+  # Linux's KnfxHub-linux-x64.tar.gz, added to the same draft. Self-contained:
+  # the player installs no .NET. site/install-linux.sh installs it into the
+  # user's own folders and updates it when run again (D228).
+  linux:
+    needs: livrer
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+
+      # The front-end's tests on Linux, where the Windows ones are skipped.
+      - name: Test
+        run: dotnet test tests/KnfxHub.Tests --configuration Release --nologo
+
+      # The tag was checked against Directory.Build.props by the PC's job.
+      - name: Publish
+        env:
+          ETIQUETTE: ${{ github.ref_name }}
+        run: |
+          dotnet publish src/KnfxHub.Mac -c Release -r linux-x64 --self-contained true -warnaserror \
+            "-p:Version=${ETIQUETTE#v}" -o "$RUNNER_TEMP/KnfxHub" --nologo
+          cp assets/app.png "$RUNNER_TEMP/KnfxHub/"
+
+      # The build that ships, started before it is added: 0.14.3 shipped a
+      # Linux archive that stopped at startup, the Check workflow being no
+      # gate on a tag.
+      - name: Start it on a virtual screen
+        run: |
+          sudo apt-get install -y -q xvfb xdotool > /dev/null
+          xvfb-run -a bash .github/linux-first-start.sh "$RUNNER_TEMP/KnfxHub/KnfxHub.Mac"
+
+      # One top folder, which install-linux.sh strips when it unpacks.
+      - name: Archive
+        run: |
+          tar -czf KnfxHub-linux-x64.tar.gz -C "$RUNNER_TEMP" KnfxHub
+          sha256sum KnfxHub-linux-x64.tar.gz > KnfxHub-linux-x64.tar.gz.sha256
+          cat KnfxHub-linux-x64.tar.gz.sha256
+
+      - name: Add to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ETIQUETTE: ${{ github.ref_name }}
+        run: gh release upload "$ETIQUETTE" KnfxHub-linux-x64.tar.gz KnfxHub-linux-x64.tar.gz.sha256

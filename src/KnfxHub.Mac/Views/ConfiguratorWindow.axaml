@@ -1,0 +1,1249 @@
+﻿<!-- The PC's main window (src/KnfxHub.App/Windows/ConfiguratorWindow.xaml),
+     on the same view model: a floating panel above the game windows, its
+     own header and bottom bar, three tabs. -->
+<Window x:Class="KnfxHub.Mac.Views.ConfiguratorWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="using:KnfxHub.Mac.Localization"
+        xmlns:vm="using:KnfxHub.App.ViewModels"
+        xmlns:views="using:KnfxHub.Mac.Views"
+        xmlns:w="using:KnfxHub.Core.Windows"
+        xmlns:sys="using:System"
+        x:DataType="vm:ConfiguratorViewModel"
+        Title="Knfx-Hub"
+        Width="530" Height="590"
+        MinWidth="360" MaxWidth="1400" MinHeight="380" MaxHeight="1000"
+        Topmost="True"
+        CanResize="False"
+        WindowDecorations="None"
+        TransparencyLevelHint="Transparent"
+        Background="Transparent"
+        FontSize="{DynamicResource FontMedium}"
+        Foreground="{DynamicResource TextBrush}">
+
+  <Window.Resources>
+    <!-- The window's own controls. Themes rather than templates set by a
+         style, so Fluent's own hover colours stay out of them. -->
+
+    <!-- The series toggle: no frame, a lighter background under the
+         pointer, the chevron turned when open. -->
+    <ControlTheme x:Key="SeriesToggle" TargetType="ToggleButton">
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="Back" Background="{TemplateBinding Background}" CornerRadius="{DynamicResource Radius}">
+            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}"
+                              HorizontalContentAlignment="Stretch" />
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Border#Back">
+        <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
+      </Style>
+    </ControlTheme>
+
+    <!-- The tools toggle and the Discord link: no frame, a lighter
+         background under the pointer. -->
+    <ControlTheme x:Key="FlatButton" TargetType="Button">
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Padding" Value="6,2" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="Back" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}"
+                  CornerRadius="{DynamicResource Radius}">
+            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" />
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Border#Back">
+        <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
+      </Style>
+    </ControlTheme>
+
+    <!-- The custom quality's gear. -->
+    <ControlTheme x:Key="GearButton" TargetType="Button">
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="Back" Background="{TemplateBinding Background}" Padding="3"
+                  CornerRadius="{DynamicResource Radius}">
+            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" />
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Border#Back">
+        <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
+      </Style>
+      <Style Selector="^:flyout-open /template/ Border#Back">
+        <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
+      </Style>
+      <Style Selector="^:pressed /template/ Border#Back">
+        <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
+      </Style>
+    </ControlTheme>
+  </Window.Resources>
+
+  <Window.DataTemplates>
+    <!-- The shortcuts tab's two kinds of line: one shortcut, or a series
+         folded into one line. -->
+    <DataTemplate DataType="vm:HotkeyRowViewModel">
+      <Grid Margin="0,2" Background="Transparent" ColumnDefinitions="*,Auto"
+            ToolTip.Tip="{Binding ActionDetail}">
+        <TextBlock Grid.Column="0" Text="{Binding ActionLabel}" VerticalAlignment="Center"
+                   TextTrimming="CharacterEllipsis" Margin="0,0,8,0" />
+
+        <Border Grid.Column="1" CornerRadius="{DynamicResource Radius}" Padding="7,2"
+                Background="{DynamicResource SurfaceAltBrush}"
+                BorderThickness="1" BorderBrush="{DynamicResource BorderBrush}">
+          <TextBlock Text="{Binding ShortcutText}" FontSize="{DynamicResource FontBody}"
+                     FontFamily="{DynamicResource MonoFont}" />
+        </Border>
+      </Grid>
+    </DataTemplate>
+
+    <!-- The whole line is the toggle, with a thin chevron turning a
+         quarter; the unfolded rows hang off a thin line. -->
+    <DataTemplate DataType="vm:HotkeySeriesViewModel">
+      <StackPanel Margin="0,2">
+        <ToggleButton Classes="series" Theme="{StaticResource SeriesToggle}" IsChecked="{Binding IsExpanded, Mode=TwoWay}"
+                      HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+          <Grid ColumnDefinitions="Auto,*,Auto" Background="Transparent">
+            <Path Name="Chevron" Data="M 0 0 L 4 4 L 0 8" Width="8" Height="8"
+                  Stroke="{DynamicResource TextMutedBrush}" StrokeThickness="1.4"
+                  StrokeLineCap="Round" StrokeJoin="Round"
+                  Margin="3,0,9,0" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="1" Text="{Binding Label}" VerticalAlignment="Center"
+                       TextTrimming="CharacterEllipsis" Margin="0,0,8,0" />
+            <Border Grid.Column="2" CornerRadius="{DynamicResource Radius}" Padding="7,2"
+                    Background="{DynamicResource SurfaceAltBrush}"
+                    BorderThickness="1" BorderBrush="{DynamicResource BorderBrush}">
+              <TextBlock Text="{Binding Summary}" FontSize="{DynamicResource FontBody}"
+                         FontFamily="{DynamicResource MonoFont}" />
+            </Border>
+          </Grid>
+        </ToggleButton>
+
+        <Border IsVisible="{Binding IsExpanded}" Margin="6,2,0,2" Padding="13,0,0,0"
+                BorderThickness="1,0,0,0" BorderBrush="{DynamicResource BorderBrush}">
+          <ItemsControl ItemsSource="{Binding Rows}" />
+        </Border>
+      </StackPanel>
+    </DataTemplate>
+  </Window.DataTemplates>
+
+  <Window.Styles>
+    <!-- An invisible grip for the window's edges. -->
+    <Style Selector="Thumb.edge">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Background="Transparent" />
+        </ControlTemplate>
+      </Setter>
+    </Style>
+
+    <Style Selector="ToggleButton.series:checked Path#Chevron">
+      <Setter Property="RenderTransform" Value="rotate(90deg)" />
+    </Style>
+    <Style Selector="ToggleButton.series:pointerover Path#Chevron">
+      <Setter Property="Stroke" Value="{DynamicResource TextBrush}" />
+    </Style>
+
+    <!-- The panel fades in and out, sliding a few pixels inside the
+         window rather than moving the window: linear, a hundred and twenty
+         milliseconds, as on the PC. -->
+    <Style Selector="Border#Chassis">
+      <Setter Property="Transitions">
+        <Transitions>
+          <DoubleTransition Property="Opacity" Duration="0:0:0.12" />
+          <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.12" />
+        </Transitions>
+      </Setter>
+    </Style>
+  </Window.Styles>
+
+  <Border Name="Chassis"
+          Background="{DynamicResource SurfaceAltBrush}"
+          BorderBrush="{DynamicResource BevelBorderBrush}" BorderThickness="1"
+          CornerRadius="{DynamicResource Radius}"
+          ClipToBounds="True">
+    <Grid>
+    <DockPanel>
+
+      <!-- Header bar: also the drag handle, the window having no title bar
+           of its own, as on the PC. -->
+      <Border DockPanel.Dock="Top" Background="{DynamicResource BrushedPanelBrush}"
+              CornerRadius="{DynamicResource RadiusTop}" Padding="12,8"
+              BorderBrush="{DynamicResource GrooveBrush}" BorderThickness="0,0,0,1"
+              PointerPressed="OnHeaderDrag">
+        <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+
+          <Image Grid.Column="0" Source="/assets/app.png" Width="90" Height="90" Margin="0,-20" VerticalAlignment="Center"
+                 RenderOptions.BitmapInterpolationMode="HighQuality" />
+
+          <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
+            <!-- The game's name, once, on the product's line. -->
+            <TextBlock>
+              <!-- Out of scale on purpose: the product name is a brand. -->
+              <Run Text="{Binding ProductName, Mode=OneWay}" FontSize="17" FontWeight="SemiBold" />
+              <Run Text=" " />
+              <Run Text="{loc:T AppSubtitleForGame}" FontSize="{DynamicResource FontSmall}"
+                   Foreground="{DynamicResource TextMutedBrush}" />
+            </TextBlock>
+          </StackPanel>
+
+          <!-- Minimize, beside the cross that hides: the panel keeps its
+               Dock icon, where it comes back from. -->
+          <Button Grid.Column="2" Content="–" Theme="{StaticResource QuietButton}"
+                  FontSize="14" Padding="8,2" Click="OnMinimize"
+                  ToolTip.Tip="{loc:T MinimizeThisWindow}" />
+
+          <Button Grid.Column="3" Content="✕" Theme="{StaticResource QuietButton}"
+                  FontSize="14" Padding="8,2" Click="OnHide"
+                  ToolTip.Tip="{loc:T HideThisWindow}" />
+        </Grid>
+      </Border>
+
+      <!-- What the next version brings, when there is something to say. -->
+      <Border DockPanel.Dock="Top" Padding="12,7"
+              Background="{DynamicResource BrushedPanelBrush}"
+              BorderBrush="{DynamicResource GrooveBrush}" BorderThickness="0,0,0,1"
+              IsVisible="{Binding UpdateText, Converter={StaticResource EmptyToVisibility}, ConverterParameter=inverse}">
+        <Grid ColumnDefinitions="*,Auto">
+          <TextBlock Grid.Column="0" VerticalAlignment="Center" TextWrapping="Wrap"
+                     FontSize="{DynamicResource FontBody}" Text="{Binding UpdateText}" />
+
+          <Button Grid.Column="1" Content="{loc:T WhatsNew}" Theme="{StaticResource QuietButton}"
+                  Padding="8,3" Margin="8,0,0,0" VerticalAlignment="Center"
+                  Command="{Binding UpdateNotesCommand}"
+                  ToolTip.Tip="{loc:T WhatsNewTip}" />
+        </Grid>
+      </Border>
+
+      <!-- A startup setting changed while windows were open, or a game
+           shows bands in full screen: the reopen waits for this button. -->
+      <Border DockPanel.Dock="Top" Padding="12,7"
+              Background="{DynamicResource BrushedPanelBrush}"
+              BorderBrush="{DynamicResource GrooveBrush}" BorderThickness="0,0,0,1"
+              IsVisible="{Binding ShowsReopenBanner}">
+        <Grid ColumnDefinitions="*,Auto">
+          <TextBlock Grid.Column="0" VerticalAlignment="Center" TextWrapping="Wrap"
+                     FontSize="{DynamicResource FontBody}" Text="{loc:T ReopenPendingNotice}"
+                     IsVisible="{Binding ReopenPending}" />
+
+          <TextBlock Grid.Column="0" VerticalAlignment="Center" TextWrapping="Wrap"
+                     FontSize="{DynamicResource FontBody}" Text="{loc:T FullscreenBandsNotice}"
+                     IsVisible="{Binding ShowsFullscreenBands}" />
+
+          <Button Grid.Column="1" Content="{loc:T ReopenNow}" Theme="{StaticResource QuietButton}"
+                  Padding="8,3" Margin="8,0,0,0" VerticalAlignment="Center"
+                  Command="{Binding ReopenNowCommand}" />
+        </Grid>
+      </Border>
+
+      <!-- The bottom edge stretches the panel's height, between its
+           MinHeight and MaxHeight, drawn by KnfxHub as on the PC. -->
+      <Thumb DockPanel.Dock="Bottom" Height="4" Cursor="SizeNorthSouth"
+             Background="{DynamicResource BrushedPanelBrush}"
+             DragDelta="OnHeightDrag">
+        <Thumb.Template>
+          <ControlTemplate>
+            <Border Background="{TemplateBinding Background}" />
+          </ControlTemplate>
+        </Thumb.Template>
+      </Thumb>
+
+      <!-- Bottom bar: the keys that open something on the left, the
+           arranging and quit on the right. -->
+      <Border DockPanel.Dock="Bottom" Padding="10,6,10,12"
+              Background="{DynamicResource BrushedPanelBrush}"
+              BorderBrush="{DynamicResource BevelBrush}" BorderThickness="0,1,0,0">
+        <Grid ColumnDefinitions="*,Auto">
+
+          <!-- The keys wrap rather than run under "Quit". -->
+          <WrapPanel Grid.Column="0" Orientation="Horizontal"
+                     VerticalAlignment="Center" HorizontalAlignment="Left"
+                     Margin="0,0,2,0">
+
+          </WrapPanel>
+
+          <!-- Fullscreen always left of Quit; stacking, side by side and the
+               grid in its menu, only when there is something to arrange. -->
+          <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+            <Border Classes="key" Margin="0,3,6,0"
+                    IsVisible="{Binding CanFullscreen}">
+              <StackPanel Orientation="Horizontal">
+                <Button Theme="{StaticResource GroupKey}"
+                        ToolTip.Tip="{loc:T ActionFullscreenDetail}"
+                        Command="{Binding FullscreenCommand}">
+                  <Path Classes="rowGlyph" VerticalAlignment="Center"
+                        Data="M 2,5.5 V 2.5 H 5 M 10,2.5 H 13 V 5.5 M 13,9.5 V 12.5 H 10 M 5,12.5 H 2 V 9.5" />
+                </Button>
+
+                <Border Width="1" Margin="0,6" Background="{DynamicResource BorderBrush}"
+                        IsVisible="{Binding CanArrange}" />
+
+                <Button Name="ArrangeMenuKey" Theme="{StaticResource GroupKey}" Padding="4,6"
+                        ToolTip.Tip="{loc:T ArrangeMenuTip}"
+                        IsVisible="{Binding CanArrange}">
+                  <Path Width="9" Height="5" Stretch="None" StrokeJoin="Round"
+                        Stroke="{DynamicResource TextMutedBrush}" StrokeThickness="1.5"
+                        StrokeLineCap="Round"
+                        Data="M 0.8,4.2 L 4.5,0.8 L 8.2,4.2" />
+
+                  <!-- Opens upwards, over the list. -->
+                  <Button.Flyout>
+                    <Flyout Placement="TopEdgeAlignedRight" FlyoutPresenterClasses="bare">
+                      <Border Classes="menu" Margin="8" Padding="4">
+                        <Grid RowDefinitions="Auto,Auto,Auto">
+                          <Button Grid.Row="0" Theme="{StaticResource GroupKey}" Padding="8,5"
+                                  HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                                  ToolTip.Tip="{loc:T StackTip}"
+                                  Command="{Binding RearrangeCommand}" Click="OnArrangeChosen">
+                            <StackPanel Orientation="Horizontal">
+                              <!-- Two overlapping windows: what the action does. -->
+                              <Path Classes="rowGlyph" VerticalAlignment="Center"
+                                    Data="M 1.8,2.2 H 10.2 V 8.4 H 1.8 Z M 4.8,6.6 H 13.2 V 12.8 H 4.8 Z" />
+                              <TextBlock Text="{loc:T ActionStackWindows}" Margin="8,0,0,0" VerticalAlignment="Center" />
+                            </StackPanel>
+                          </Button>
+
+                          <Button Grid.Row="1" Theme="{StaticResource GroupKey}" Padding="8,5"
+                                  HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                                  ToolTip.Tip="{loc:T SideBySideTip}"
+                                  Command="{Binding TileCommand}" Click="OnArrangeChosen">
+                            <StackPanel Orientation="Horizontal">
+                              <Path Classes="rowGlyph" VerticalAlignment="Center"
+                                    Data="M 2,2.6 H 13 V 12.4 H 2 Z M 7.5,2.6 V 12.4" />
+                              <TextBlock Text="{loc:T SideBySide}" Margin="8,0,0,0" VerticalAlignment="Center" />
+                            </StackPanel>
+                          </Button>
+
+                          <!-- Below three windows side by side does the job. -->
+                          <Button Grid.Row="2" Theme="{StaticResource GroupKey}" Padding="8,5"
+                                  HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                                  ToolTip.Tip="{loc:T GridTip}"
+                                  Command="{Binding GridCommand}" Click="OnArrangeChosen"
+                                  IsVisible="{Binding CanGrid}">
+                            <StackPanel Orientation="Horizontal">
+                              <Path Classes="rowGlyph" VerticalAlignment="Center"
+                                    Data="M 2,2.6 H 13 V 12.4 H 2 Z M 7.5,2.6 V 12.4 M 2,7.5 H 13" />
+                              <TextBlock Text="{loc:T Grid}" Margin="8,0,0,0" VerticalAlignment="Center" />
+                            </StackPanel>
+                          </Button>
+                        </Grid>
+                      </Border>
+                    </Flyout>
+                  </Button.Flyout>
+                </Button>
+              </StackPanel>
+            </Border>
+
+            <!-- As tall as the keys. -->
+            <Button Content="{loc:T Quit}" Click="OnQuit"
+                    Margin="0,3,0,0"
+                    ToolTip.Tip="{loc:T QuitTip}" />
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <!-- Tabs -->
+      <Grid Margin="10,8,10,0" RowDefinitions="Auto,*,Auto">
+
+        <!-- From the concrete to the setting: the device first, then its
+             windows, then the shortcuts. The first tab is the one that
+             opens, at every launch. -->
+        <Grid Grid.Row="0" Margin="0,0,0,12">
+          <StackPanel Orientation="Horizontal">
+          <RadioButton Name="TabDevices" Theme="{StaticResource Tab}" Content="{loc:T TabDevices}"
+                       GroupName="Tabs" IsChecked="True" />
+          <RadioButton Name="TabGuide" Theme="{StaticResource Tab}" Content="{loc:T TabGuide}"
+                       GroupName="Tabs" />
+          </StackPanel>
+          <!-- Settings: a small gear at the right, over the Group button. -->
+          <RadioButton Name="TabGeneral" Theme="{StaticResource Tab}" GroupName="Tabs"
+                       HorizontalAlignment="Right" ToolTip.Tip="{loc:T TabSettings}">
+            <Path Width="16" Height="16" Stretch="Uniform" Data="F0 M 18.18,8.11 L 18.18,11.89 L 15.64,12.05 L 15.44,12.54 L 17.12,14.45 L 14.45,17.12 L 12.54,15.44 L 12.05,15.64 L 11.89,18.18 L 8.11,18.18 L 7.95,15.64 L 7.46,15.44 L 5.55,17.12 L 2.88,14.45 L 4.56,12.54 L 4.36,12.05 L 1.82,11.89 L 1.82,8.11 L 4.36,7.95 L 4.56,7.46 L 2.88,5.55 L 5.55,2.88 L 7.46,4.56 L 7.95,4.36 L 8.11,1.82 L 11.89,1.82 L 12.05,4.36 L 12.54,4.56 L 14.45,2.88 L 17.12,5.55 L 15.44,7.46 L 15.64,7.95 Z M 7.10,10.00 A 2.90,2.90 0 1 0 12.90,10.00 A 2.90,2.90 0 1 0 7.10,10.00 Z"
+                  Fill="{Binding $parent[RadioButton].Foreground}" />
+          </RadioButton>
+        </Grid>
+
+        <!-- The bar sits in the panel's right margin, so the content still
+             ends where the bottom bar's keys do. -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                      Margin="0,0,-2,0" Padding="0,0,10,0">
+          <StackPanel>
+
+            <!-- Guides tab: the list of guides, then the one chosen as a page. -->
+            <StackPanel IsVisible="{Binding #TabGuide.IsChecked}" DataContext="{Binding Guides}"
+                        x:DataType="vm:GuidesViewModel">
+              <StackPanel.Styles>
+                <Style Selector="Border.card.next">
+                  <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                  <Setter Property="BorderThickness" Value="2" />
+                </Style>
+              </StackPanel.Styles>
+              <!-- The list of guides: one click opens it as a page. -->
+              <StackPanel IsVisible="{Binding IsListShown}">
+                <TextBlock Text="{loc:T GuidesHeading}" Classes="section" Margin="2,0,0,8" />
+                <ItemsControl ItemsSource="{Binding Cards}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:GuideCardViewModel">
+                      <Button Margin="0,0,0,8" Padding="12,10" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                              Theme="{StaticResource OutlineButton}"
+                              Command="{Binding $parent[ItemsControl].((vm:GuidesViewModel)DataContext).OpenGuideCommand}"
+                              CommandParameter="{Binding}">
+                        <Grid ColumnDefinitions="*,Auto">
+                          <StackPanel Grid.Column="0">
+                            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding Description}" Classes="muted" Margin="0,3,0,0" />
+                          </StackPanel>
+                          <TextBlock Grid.Column="1" Text="{Binding Guide.Progress}" VerticalAlignment="Center" Margin="12,0,4,0"
+                                     Foreground="{DynamicResource AccentBrush}" FontWeight="SemiBold" />
+                        </Grid>
+                      </Button>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+
+              <!-- The guide chosen, as a page, with the way back. -->
+              <StackPanel IsVisible="{Binding IsPageShown}">
+                <Button Content="{loc:T GuidesBack}" HorizontalAlignment="Left" Margin="0,0,0,8" Padding="10,3"
+                        Theme="{StaticResource OutlineButton}" Command="{Binding BackCommand}" />
+                <StackPanel DataContext="{Binding Open}" x:DataType="vm:GuideViewModel">
+
+              
+
+              <Border Classes="card">
+                <StackPanel>
+                  <TextBlock Text="{Binding Title}" FontSize="{DynamicResource FontLarge}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                  <ItemsControl ItemsSource="{Binding Requirements}" Margin="0,6,0,0">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="sys:String">
+                        <TextBlock Text="{Binding}" Classes="muted" Margin="0,1" />
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                  <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                    <TextBlock Text="{loc:T GuideTeam}" Classes="muted" Margin="0,0,4,0" />
+                    <TextBlock Text="{Binding Team}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                  </StackPanel>
+                  <Grid ColumnDefinitions="Auto,Auto,*,Auto" Margin="0,10,0,0">
+                    <TextBlock Grid.Column="0" Text="{loc:T GuideProgress}" Classes="muted" VerticalAlignment="Center" Margin="0,0,4,0" />
+                    <TextBlock Grid.Column="1" Text="{Binding Progress}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <ProgressBar Grid.Column="2" Height="6" MinHeight="6" Minimum="0" Maximum="100" Value="{Binding ProgressPercent}"
+                                 Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center" />
+                    <Button Grid.Column="3" Content="{loc:T GuideRestart}" Margin="8,0,0,0" Padding="10,3"
+                            Theme="{StaticResource OutlineButton}" Command="{Binding RestartCommand}"
+                            ToolTip.Tip="{loc:T GuideRestartTip}" />
+                  </Grid>
+                </StackPanel>
+              </Border>
+
+              <ItemsControl ItemsSource="{Binding Regions}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:GuideRegionViewModel">
+                    <StackPanel Margin="0,4,0,4">
+                      <TextBlock Text="{Binding Name}" FontSize="{DynamicResource FontLarge}" FontWeight="SemiBold"
+                                 Foreground="{DynamicResource AccentBrush}" Margin="2,4,0,6" />
+                      <ItemsControl ItemsSource="{Binding Steps}">
+                        <ItemsControl.ItemTemplate>
+                          <DataTemplate x:DataType="vm:GuideStepViewModel">
+                            <Panel>
+                              <Border Classes="card" Classes.next="{Binding IsNext}" IsVisible="{Binding IsArena}" Opacity="{Binding Faded}">
+                                <StackPanel>
+                                  <Grid ColumnDefinitions="Auto,*">
+                                    <CheckBox Grid.Column="0" IsChecked="{Binding IsDone}" VerticalAlignment="Center"
+                                              Margin="0,0,8,0" ToolTip.Tip="{loc:T GuideDoneTip}" />
+                                    <StackPanel Grid.Column="1">
+                                      <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding Number, StringFormat='{}{0}.'}" Classes="muted" Margin="0,0,4,0" VerticalAlignment="Center" />
+                                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                      </StackPanel>
+                                      <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                        <TextBlock Text="{Binding Lead}" Foreground="{DynamicResource AccentBrush}" FontWeight="SemiBold" />
+                                        <Border Margin="8,0,0,0" Padding="6,0" CornerRadius="2"
+                                                Background="{DynamicResource SurfaceAltBrush}" IsVisible="{Binding HasTag}">
+                                          <TextBlock Text="{Binding Tag}" Classes="muted" />
+                                        </Border>
+                                      </StackPanel>
+                                    </StackPanel>
+                                  </Grid>
+                                  <ItemsControl ItemsSource="{Binding Blocks}" Margin="26,6,0,0">
+                                    <ItemsControl.ItemTemplate>
+                                      <DataTemplate x:DataType="vm:GuideBlockViewModel">
+                                        <StackPanel Margin="0,2,0,4">
+                                          <TextBlock Text="{Binding Condition}" FontWeight="SemiBold" Foreground="{DynamicResource WarningBrush}"
+                                                     TextWrapping="Wrap" Margin="0,2,0,2" IsVisible="{Binding HasCondition}" />
+                                          <ItemsControl ItemsSource="{Binding Lines}">
+                                            <ItemsControl.ItemTemplate>
+                                              <DataTemplate x:DataType="vm:GuideLineViewModel">
+                                                <Grid ColumnDefinitions="Auto,*" Margin="0,1">
+                                                  <Border Grid.Column="0" Padding="5,0" Margin="0,0,6,0" CornerRadius="2" MinWidth="28"
+                                                          Background="{DynamicResource AccentSoftBrush}" VerticalAlignment="Top"
+                                                          IsVisible="{Binding HasTurn}">
+                                                    <TextBlock Text="{Binding Turn}" FontWeight="SemiBold" />
+                                                  </Border>
+                                                  <TextBlock Grid.Column="1" Text="{Binding Text}" TextWrapping="Wrap" />
+                                                </Grid>
+                                              </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                          </ItemsControl>
+                                        </StackPanel>
+                                      </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                  </ItemsControl>
+                                </StackPanel>
+                              </Border>
+
+                              <Border IsVisible="{Binding IsSwap}" Margin="0,0,0,8" Padding="10,6" CornerRadius="2"
+                                      BorderThickness="1" BorderBrush="{DynamicResource WarningBrush}">
+                                <TextBlock Text="{Binding Title, StringFormat='⚠ {0}'}" TextWrapping="Wrap"
+                                           Foreground="{DynamicResource WarningBrush}" FontWeight="SemiBold" />
+                              </Border>
+
+                              <TextBlock IsVisible="{Binding IsHeal}" Text="{Binding Title, StringFormat='✚ {0}'}"
+                                         Margin="2,0,0,8" TextWrapping="Wrap" FontWeight="SemiBold"
+                                         Foreground="{DynamicResource SuccessBrush}" />
+                            </Panel>
+                          </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+                            </StackPanel>
+              </StackPanel>
+            </StackPanel>
+
+            <!-- Windows tab: quick placement and size -->
+            <StackPanel IsVisible="{Binding #TabGeneral.IsChecked}">
+
+              <!-- The official PokeMMO on the PC: started from here, and
+                   put back in the same place each time it opens. -->
+              <Border Classes="card">
+                <StackPanel>
+                  <TextBlock Text="{loc:T PcGameHeading}" Classes="section" />
+                  <TextBlock Text="{loc:T PcGameHint}" Classes="muted" TextWrapping="Wrap" />
+                  <Grid Margin="0,8,0,0">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="{Binding PcGamePathShown}" Classes="muted"
+                               TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" VerticalAlignment="Center"
+                               ToolTip.Tip="{Binding PcGamePathShown}" />
+                    <Button Grid.Column="1" Content="{loc:T PcGameChoose}" Margin="8,0,0,0" Padding="10,3"
+                            Theme="{StaticResource OutlineButton}" Command="{Binding ChoosePcGameCommand}" />
+                  </Grid>
+                  <WrapPanel Margin="0,8,0,0">
+                    <Button Content="{loc:T PcGameLaunch}" Margin="0,0,6,6" Padding="10,3"
+                            Command="{Binding LaunchPcGameCommand}" ToolTip.Tip="{loc:T PcGameLaunchTip}" />
+                    <Button Content="{loc:T PcGameFitLeft}" Margin="0,0,6,6" Padding="10,3" Theme="{StaticResource OutlineButton}"
+                            Command="{Binding FitPcGameLeftCommand}" ToolTip.Tip="{loc:T PcGameFitLeftTip}" />
+                    <Button Content="{loc:T PcGameRemember}" Margin="0,0,6,6" Padding="10,3" Theme="{StaticResource OutlineButton}"
+                            Command="{Binding RememberPcGameCommand}" ToolTip.Tip="{loc:T PcGameRememberTip}" />
+                    <Button Content="{loc:T PcGameForget}" Margin="0,0,6,6" Padding="10,3" Theme="{StaticResource OutlineButton}"
+                            Command="{Binding ForgetPcGameCommand}" ToolTip.Tip="{loc:T PcGameForgetTip}" />
+                  </WrapPanel>
+                  <TextBlock Text="{Binding PcGameKept}" Classes="muted" Margin="0,2,0,0" />
+                  <CheckBox Content="{loc:T PcGameAutoLaunch}" Margin="0,8,0,0" IsChecked="{Binding PcGameAutoLaunch}" />
+                  <CheckBox Content="{loc:T PcGameCloseOnQuit}" Margin="0,6,0,0" IsChecked="{Binding PcGameCloseOnQuit}" />
+                </StackPanel>
+              </Border>
+
+
+              <Border Classes="card">
+                <StackPanel>
+                  <TextBlock Text="{loc:T PlaceWindowsHeading}" Classes="section" />
+
+                  <!-- Which window the grid places: one, or all together. -->
+                  <Grid Margin="0,4,0,2" ColumnDefinitions="Auto,*,Auto,Auto">
+                    <TextBlock Grid.Column="0" Text="{loc:T PlaceWhichWindow}" VerticalAlignment="Center"
+                               Margin="0,0,8,0" Classes="muted" />
+                    <Grid Grid.Column="1">
+                      <ComboBox ItemsSource="{Binding PlaceableRows}" HorizontalAlignment="Stretch"
+                                SelectedItem="{Binding PlacingRow}"
+                                DropDownOpened="OnPlaceableOpened"
+                                ToolTip.Tip="{loc:T PlaceWhichWindowTip}">
+                        <ComboBox.ItemTemplate>
+                          <DataTemplate x:DataType="vm:InstanceRowViewModel">
+                            <TextBlock Text="{Binding PlacementLabel}" />
+                          </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                      </ComboBox>
+                      <TextBlock Text="{Binding AllWindowsLabel}" IsHitTestVisible="False" VerticalAlignment="Center"
+                                 Margin="11,0,30,0" TextTrimming="CharacterEllipsis"
+                                 IsVisible="{Binding IsPlacingAll}" />
+                    </Grid>
+                    <!-- The chosen window's size padlock. -->
+                    <Button Grid.Column="2" Theme="{StaticResource IconButton}" Width="30" Height="28" Margin="6,0,0,0"
+                            Command="{Binding ToggleSizeLockCommand}" ToolTip.Tip="{loc:T SizeLockRowTip}">
+                      <Panel>
+                        <Path Data="M 4.5,7.5 H 10.5 V 13 H 4.5 Z M 5.8,7.5 V 5.5 A 1.7,1.7 0 0 1 9.2,5.5 V 7.5" StrokeThickness="1.4" StrokeJoin="Round" StrokeLineCap="Round"
+                              Stroke="{DynamicResource AccentBrush}" IsVisible="{Binding ShownSizeLocked}" />
+                        <Path Data="M 4.5,7.5 H 10.5 V 13 H 4.5 Z M 5.8,7.5 V 4.5 A 1.7,1.7 0 0 1 9.2,4.5 V 5" StrokeThickness="1.4" StrokeJoin="Round" StrokeLineCap="Round"
+                              Stroke="{Binding $parent[Button].Foreground}" IsVisible="{Binding !ShownSizeLocked}" />
+                      </Panel>
+                    </Button>
+                    <Button Grid.Column="3" Content="{loc:T PlaceAllWindows}" Margin="6,0,0,0" Padding="10,3"
+                            Theme="{StaticResource OutlineButton}" Command="{Binding PlaceAllCommand}"
+                            ToolTip.Tip="{loc:T PlaceAllWindowsTip}" />
+                  </Grid>
+
+                  <!-- One row, all at the grid's height: the grid, the column
+                       buttons with the step, then the arrows that move the
+                       open windows together. -->
+                  <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                  <ItemsControl Name="AnchorGrid" ItemsSource="{Binding Anchors}" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                Margin="0,4,0,0"
+                                ToolTip.Tip="{loc:T PlaceWindowsTip}">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <UniformGrid Columns="3" Rows="3" />
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="w:WindowAnchor">
+                        <Button Theme="{StaticResource AnchorCell}"
+                                ToolTip.Tip="{Binding Converter={StaticResource AnchorLabel}}"
+                                Command="{Binding #AnchorGrid.((vm:ConfiguratorViewModel)DataContext).SetAnchorCommand}"
+                                CommandParameter="{Binding}" />
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+
+                    <Border Width="1" Margin="14,2" Background="{DynamicResource BorderBrush}" />
+
+                    <StackPanel VerticalAlignment="Center">
+                      <TextBlock Text="{loc:T ColumnLabel}" Classes="muted" FontSize="{DynamicResource FontSmall}" Margin="2,0,0,2" />
+                      <StackPanel Orientation="Horizontal">
+                        <Button Theme="{StaticResource IconButton}" Width="28" Height="26" Margin="0,0,2,0"
+                                Command="{Binding ColumnLeftCommand}" ToolTip.Tip="{loc:T ColumnLeftTip}">
+                          <Path Data="M 9.5,3.5 L 5.5,7.5 L 9.5,11.5 M 5.5,7.5 H 13 M 2.5,2.5 V 12.5" StrokeThickness="1.6" StrokeLineCap="Round" StrokeJoin="Round"
+                                Stroke="{Binding $parent[Button].Foreground}" />
+                        </Button>
+                        <Button Theme="{StaticResource IconButton}" Width="28" Height="26"
+                                Command="{Binding ColumnRightCommand}" ToolTip.Tip="{loc:T ColumnRightTip}">
+                          <Path Data="M 5.5,3.5 L 9.5,7.5 L 5.5,11.5 M 9.5,7.5 H 2 M 12.5,2.5 V 12.5" StrokeThickness="1.6" StrokeLineCap="Round" StrokeJoin="Round"
+                                Stroke="{Binding $parent[Button].Foreground}" />
+                        </Button>
+                      </StackPanel>
+                      <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                        <Button Theme="{StaticResource IconButton}" Width="28" Height="26" Margin="0,0,2,0"
+                                Command="{Binding RowTopCommand}" ToolTip.Tip="{loc:T RowTopTip}">
+                          <Path Data="M 3.5,9.5 L 7.5,5.5 L 11.5,9.5 M 7.5,5.5 V 13 M 2.5,2.5 H 12.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                Stroke="{Binding $parent[Button].Foreground}" />
+                        </Button>
+                        <Button Theme="{StaticResource IconButton}" Width="28" Height="26"
+                                Command="{Binding RowBottomCommand}" ToolTip.Tip="{loc:T RowBottomTip}">
+                          <Path Data="M 3.5,5.5 L 7.5,9.5 L 11.5,5.5 M 7.5,9.5 V 2 M 2.5,12.5 H 12.5" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                Stroke="{Binding $parent[Button].Foreground}" />
+                        </Button>
+                      </StackPanel>
+                      <TextBlock Text="{loc:T NudgeStepLabel}" Classes="muted" FontSize="{DynamicResource FontSmall}" Margin="2,4,0,2" />
+                      <ComboBox ItemsSource="{Binding NudgeSteps}" SelectedItem="{Binding NudgeStep}"
+                                MinWidth="72" HorizontalAlignment="Left" ToolTip.Tip="{loc:T NudgeStepTip}">
+                        <ComboBox.ItemTemplate>
+                          <DataTemplate x:DataType="sys:Int32">
+                            <TextBlock Text="{Binding StringFormat='{}{0} px'}" />
+                          </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                      </ComboBox>
+                    </StackPanel>
+
+                    <Border Width="1" Margin="14,2" Background="{DynamicResource BorderBrush}" />
+
+                    <StackPanel VerticalAlignment="Center">
+                      <TextBlock Text="{loc:T NudgeLabel}" Classes="muted" FontSize="{DynamicResource FontSmall}" Margin="2,0,0,2" HorizontalAlignment="Center" />
+                      <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,2">
+                        <RadioButton GroupName="NudgeTarget" Content="{loc:T NudgeTargetColumn}" FontSize="{DynamicResource FontSmall}" Margin="0,0,8,0"
+                                     IsChecked="{Binding NudgeColumn}" ToolTip.Tip="{loc:T NudgeTargetColumnTip}" />
+                        <RadioButton GroupName="NudgeTarget" Content="{loc:T NudgeTargetWindow}" FontSize="{DynamicResource FontSmall}"
+                                     IsChecked="{Binding NudgeOneWindow}" ToolTip.Tip="{loc:T NudgeTargetWindowTip}" />
+                      </StackPanel>
+                      <Grid HorizontalAlignment="Center">
+                        <Grid.RowDefinitions>
+                          <RowDefinition Height="Auto" />
+                          <RowDefinition Height="Auto" />
+                          <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="Auto" />
+                          <ColumnDefinition Width="Auto" />
+                          <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Button Theme="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="0" Grid.Column="1"
+                                Command="{Binding NudgeUpCommand}" ToolTip.Tip="{loc:T NudgeTip}">
+                          <Path Data="M 3.5,9.5 L 7.5,5.5 L 11.5,9.5" StrokeThickness="1.6" StrokeLineCap="Round" StrokeJoin="Round"
+                                Stroke="{Binding $parent[Button].Foreground}" />
+                        </Button>
+                        <Button Theme="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="1" Grid.Column="0"
+                                Command="{Binding NudgeLeftCommand}" ToolTip.Tip="{loc:T NudgeTip}">
+                          <Path Data="M 9.5,3.5 L 5.5,7.5 L 9.5,11.5" StrokeThickness="1.6" StrokeLineCap="Round" StrokeJoin="Round"
+                                Stroke="{Binding $parent[Button].Foreground}" />
+                        </Button>
+                        <Button Theme="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="1" Grid.Column="2"
+                                Command="{Binding NudgeRightCommand}" ToolTip.Tip="{loc:T NudgeTip}">
+                          <Path Data="M 5.5,3.5 L 9.5,7.5 L 5.5,11.5" StrokeThickness="1.6" StrokeLineCap="Round" StrokeJoin="Round"
+                                Stroke="{Binding $parent[Button].Foreground}" />
+                        </Button>
+                        <Button Theme="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="2" Grid.Column="1"
+                                Command="{Binding NudgeDownCommand}" ToolTip.Tip="{loc:T NudgeTip}">
+                          <Path Data="M 3.5,5.5 L 7.5,9.5 L 11.5,5.5" StrokeThickness="1.6" StrokeLineCap="Round" StrokeJoin="Round"
+                                Stroke="{Binding $parent[Button].Foreground}" />
+                        </Button>
+                      </Grid>
+                    </StackPanel>
+                  </StackPanel>
+                </StackPanel>
+              </Border>
+
+              <Border Classes="card">
+                <StackPanel>
+                  <TextBlock Text="{loc:T WindowSizeHeading}" Classes="section" />
+
+                  <TextBlock Text="{loc:T SizeLockHint}" Classes="muted" TextWrapping="Wrap" />
+
+                  <!-- Same principle as the placement: the step, then the
+                       Column / Window choice and the arrows, which move the
+                       right edge (left, right) or the bottom (up, down). -->
+                  <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                    <StackPanel VerticalAlignment="Center">
+                      <TextBlock Text="{loc:T NudgeStepLabel}" Classes="muted" FontSize="{DynamicResource FontSmall}" Margin="2,0,0,2" />
+                      <ComboBox ItemsSource="{Binding NudgeSteps}" SelectedItem="{Binding ResizeStep}"
+                                MinWidth="72" HorizontalAlignment="Left" ToolTip.Tip="{loc:T ResizeStepTip}">
+                        <ComboBox.ItemTemplate>
+                          <DataTemplate x:DataType="sys:Int32">
+                            <TextBlock Text="{Binding StringFormat='{}{0} px'}" />
+                          </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                      </ComboBox>
+                    </StackPanel>
+                    <Border Width="1" Margin="14,2" Background="{DynamicResource BorderBrush}" />
+                    <StackPanel VerticalAlignment="Center">
+                      <TextBlock Text="{loc:T ResizeLabel}" Classes="muted" FontSize="{DynamicResource FontSmall}" Margin="2,0,0,2" HorizontalAlignment="Center" />
+                      <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,2">
+                        <RadioButton GroupName="ResizeTarget" Content="{loc:T NudgeTargetColumn}" FontSize="{DynamicResource FontSmall}" Margin="0,0,8,0"
+                                     IsChecked="{Binding ResizeColumn}" ToolTip.Tip="{loc:T ResizeTargetColumnTip}" />
+                        <RadioButton GroupName="ResizeTarget" Content="{loc:T NudgeTargetWindow}" FontSize="{DynamicResource FontSmall}"
+                                     IsChecked="{Binding ResizeOneWindow}" ToolTip.Tip="{loc:T ResizeTargetWindowTip}" />
+                      </StackPanel>
+                      <Grid HorizontalAlignment="Center">
+                        <Grid.RowDefinitions>
+                          <RowDefinition Height="Auto" />
+                          <RowDefinition Height="Auto" />
+                          <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="Auto" />
+                          <ColumnDefinition Width="Auto" />
+                          <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Button Theme="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="0" Grid.Column="1"
+                                Command="{Binding ShorterCommand}" ToolTip.Tip="{loc:T ResizeArrowTip}">
+                          <Path Data="M 3.5,9.5 L 7.5,5.5 L 11.5,9.5" StrokeThickness="1.6" StrokeLineCap="Round" StrokeJoin="Round"
+                                Stroke="{Binding $parent[Button].Foreground}" />
+                        </Button>
+                        <Button Theme="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="1" Grid.Column="0"
+                                Command="{Binding NarrowerCommand}" ToolTip.Tip="{loc:T ResizeArrowTip}">
+                          <Path Data="M 9.5,3.5 L 5.5,7.5 L 9.5,11.5" StrokeThickness="1.6" StrokeLineCap="Round" StrokeJoin="Round"
+                                Stroke="{Binding $parent[Button].Foreground}" />
+                        </Button>
+                        <Button Theme="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="1" Grid.Column="2"
+                                Command="{Binding WiderCommand}" ToolTip.Tip="{loc:T ResizeArrowTip}">
+                          <Path Data="M 5.5,3.5 L 9.5,7.5 L 5.5,11.5" StrokeThickness="1.6" StrokeLineCap="Round" StrokeJoin="Round"
+                                Stroke="{Binding $parent[Button].Foreground}" />
+                        </Button>
+                        <Button Theme="{StaticResource IconButton}" Width="28" Height="26" Grid.Row="2" Grid.Column="1"
+                                Command="{Binding TallerCommand}" ToolTip.Tip="{loc:T ResizeArrowTip}">
+                          <Path Data="M 3.5,5.5 L 7.5,9.5 L 11.5,5.5" StrokeThickness="1.6" StrokeLineCap="Round" StrokeJoin="Round"
+                                Stroke="{Binding $parent[Button].Foreground}" />
+                        </Button>
+                      </Grid>
+                    </StackPanel>
+                  </StackPanel>
+
+                  <CheckBox Content="{loc:T FreeWindowShape}" Margin="0,8,0,0"
+                            IsChecked="{Binding FreeWindowShape}"
+                            ToolTip.Tip="{loc:T FreeWindowShapeTip}" />
+                </StackPanel>
+              </Border>
+
+              <Border Classes="card">
+                <StackPanel>
+                  <!-- The gear on the title's line, within the height the
+                       subheading already takes up. -->
+                  <Panel>
+                    <TextBlock Text="{loc:T QualityHeading}" Classes="section" />
+
+                    <Button Theme="{StaticResource GearButton}"
+                            HorizontalAlignment="Right" VerticalAlignment="Top"
+                            Margin="0,-3,0,0"
+                            ToolTip.Tip="{loc:T CustomQualityTip}"
+                            IsVisible="{Binding IsCustomQuality}">
+                      <Path Width="15" Height="15" Stretch="Uniform"
+                            Fill="{DynamicResource AccentBrush}" Data="F0 M 18.18,8.11 L 18.18,11.89 L 15.64,12.05 L 15.44,12.54 L 17.12,14.45 L 14.45,17.12 L 12.54,15.44 L 12.05,15.64 L 11.89,18.18 L 8.11,18.18 L 7.95,15.64 L 7.46,15.44 L 5.55,17.12 L 2.88,14.45 L 4.56,12.54 L 4.36,12.05 L 1.82,11.89 L 1.82,8.11 L 4.36,7.95 L 4.56,7.46 L 2.88,5.55 L 5.55,2.88 L 7.46,4.56 L 7.95,4.36 L 8.11,1.82 L 11.89,1.82 L 12.05,4.36 L 12.54,4.56 L 14.45,2.88 L 17.12,5.55 L 15.44,7.46 L 15.64,7.95 Z M 7.10,10.00 A 2.90,2.90 0 1 0 12.90,10.00 A 2.90,2.90 0 1 0 7.10,10.00 Z" />
+
+                      <Button.Flyout>
+                        <Flyout Placement="BottomEdgeAlignedRight" FlyoutPresenterClasses="bare">
+                          <Border Classes="bubble" Width="330" Margin="0,4,0,0" Padding="14,12,14,12">
+                            <StackPanel>
+                              <TextBlock Text="{loc:T FineSettingsHeading}" Classes="section" />
+
+                              <Grid Margin="0,0,0,7" ColumnDefinitions="118,*">
+                                <TextBlock Text="{loc:T MaxResolution}" VerticalAlignment="Center"
+                                           Classes="muted" ToolTip.Tip="{loc:T MaxResolutionTip}" />
+                                <ComboBox Grid.Column="1" HorizontalAlignment="Stretch"
+                                          ItemsSource="{Binding HeightChoices}"
+                                          SelectedValueBinding="{ReflectionBinding Value}"
+                                          SelectedValue="{Binding CustomHeight, Mode=TwoWay}" />
+                              </Grid>
+
+                              <Grid Margin="0,0,0,7" ColumnDefinitions="118,*">
+                                <TextBlock Text="{loc:T FrameRate}" VerticalAlignment="Center" Classes="muted" />
+                                <ComboBox Grid.Column="1" HorizontalAlignment="Stretch"
+                                          ItemsSource="{Binding FpsChoices}"
+                                          SelectedValueBinding="{ReflectionBinding Value}"
+                                          SelectedValue="{Binding CustomFps, Mode=TwoWay}" />
+                              </Grid>
+
+                              <Grid Margin="0,0,0,7" ColumnDefinitions="118,*">
+                                <TextBlock Text="{loc:T ImageDetail}" VerticalAlignment="Center"
+                                           Classes="muted" ToolTip.Tip="{loc:T ImageDetailTip}" />
+                                <ComboBox Grid.Column="1" HorizontalAlignment="Stretch"
+                                          ItemsSource="{Binding FinesseChoices}"
+                                          SelectedValueBinding="{ReflectionBinding Value}"
+                                          SelectedValue="{Binding CustomBitsPerPixel, Mode=TwoWay}" />
+                              </Grid>
+
+                              <Grid Margin="0,0,0,7" ColumnDefinitions="118,*">
+                                <TextBlock Text="{loc:T VideoCodec}" VerticalAlignment="Center"
+                                           Classes="muted" ToolTip.Tip="{loc:T VideoCodecTip}" />
+                                <ComboBox Grid.Column="1" HorizontalAlignment="Stretch"
+                                          ItemsSource="{Binding CodecChoices}"
+                                          SelectedValueBinding="{ReflectionBinding Value}"
+                                          SelectedValue="{Binding CustomCodec, Mode=TwoWay}" />
+                              </Grid>
+
+                              <!-- The density, typed or picked; it applies
+                                   once picked, or typed and confirmed. -->
+                              <Grid Margin="0,0,0,7" ColumnDefinitions="118,*">
+                                <TextBlock Text="{loc:T Density}" VerticalAlignment="Center"
+                                           Classes="muted" ToolTip.Tip="{loc:T DensityTip}" />
+                                <!-- No text search, as the PC's: typing "1" must not
+                                     jump to the first density starting with 1. Enter is
+                                     caught in the tunnel (code-behind), before the box
+                                     takes it. -->
+                                <ComboBox Name="DensityBox" Grid.Column="1" HorizontalAlignment="Stretch" IsEditable="True"
+                                          IsTextSearchEnabled="False"
+                                          ItemsSource="{Binding DensityChoices}"
+                                          Text="{Binding DensityText, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                          DropDownClosed="OnDensityPicked"
+                                          ToolTip.Tip="{loc:T DensityTip}" />
+                              </Grid>
+                              <TextBlock Text="{Binding DensityDetail}" Classes="muted"
+                                         FontSize="{DynamicResource FontSmall}" Margin="118,-3,0,7" TextWrapping="Wrap"
+                                         IsVisible="{Binding DensityDetail, Converter={StaticResource EmptyToVisibility}, ConverterParameter=inverse}" />
+
+                              <TextBlock Text="{Binding BitrateSummary}" FontWeight="SemiBold"
+                                         FontFamily="{DynamicResource MonoFont}" FontSize="{DynamicResource FontSmall}"
+                                         TextWrapping="Wrap" Margin="0,4,0,0"
+                                         Foreground="{DynamicResource AccentBrush}"
+                                         ToolTip.Tip="{loc:T BitsPerPixelTip}" />
+
+                              <!-- Several open accounts mean several streams
+                                   over the same link and encoder. -->
+                              <TextBlock Text="{Binding LinkSummary}" Classes="muted"
+                                         FontFamily="{DynamicResource MonoFont}" FontSize="{DynamicResource FontSmall}"
+                                         TextWrapping="Wrap"
+                                         ToolTip.Tip="{loc:T BitrateTip}" />
+
+                              <!-- The tier chosen is the first one above the
+                                   window. -->
+                              <TextBlock Text="{Binding DisplayFitSummary}" Classes="muted"
+                                         FontFamily="{DynamicResource MonoFont}" FontSize="{DynamicResource FontSmall}"
+                                         TextWrapping="Wrap"
+                                         ToolTip.Tip="{loc:T ResolutionAdviceTip}" />
+                            </StackPanel>
+                          </Border>
+                        </Flyout>
+                      </Button.Flyout>
+                    </Button>
+                  </Panel>
+
+                  <!-- Wrapped: five tiers do not fit across the window. -->
+                  <WrapPanel Margin="0,0,0,5">
+                    <RadioButton Theme="{StaticResource Tab}" GroupName="Quality" Content="{loc:T QualityLow}"
+                                 Margin="0,0,5,0"
+                                 ToolTip.Tip="{Binding QualityTips[Low]}"
+                                 IsChecked="{Binding Quality, Converter={StaticResource EnumMatch}, ConverterParameter=Low}" />
+                    <RadioButton Theme="{StaticResource Tab}" GroupName="Quality" Content="{loc:T QualityMedium}"
+                                 Margin="0,0,5,0"
+                                 ToolTip.Tip="{Binding QualityTips[Medium]}"
+                                 IsChecked="{Binding Quality, Converter={StaticResource EnumMatch}, ConverterParameter=Medium}" />
+                    <RadioButton Theme="{StaticResource Tab}" GroupName="Quality" Content="{loc:T QualityElevated}"
+                                 Margin="0,0,5,0"
+                                 ToolTip.Tip="{Binding QualityTips[Elevated]}"
+                                 IsChecked="{Binding Quality, Converter={StaticResource EnumMatch}, ConverterParameter=Elevated}" />
+                    <RadioButton Theme="{StaticResource Tab}" GroupName="Quality" Content="{loc:T QualityMaximum}"
+                                 Margin="0,0,5,0"
+                                 ToolTip.Tip="{Binding QualityTips[Maximum]}"
+                                 IsChecked="{Binding Quality, Converter={StaticResource EnumMatch}, ConverterParameter=Maximum}" />
+                    <RadioButton Theme="{StaticResource Tab}" GroupName="Quality" Content="{loc:T QualityCustom}"
+                                 ToolTip.Tip="{Binding QualityTips[Custom]}"
+                                 IsChecked="{Binding Quality, Converter={StaticResource EnumMatch}, ConverterParameter=Custom}" />
+                  </WrapPanel>
+
+                  <CheckBox Content="{loc:T SharpImage}" Margin="0,0,0,5"
+                            IsChecked="{Binding SharpImage}"
+                            ToolTip.Tip="{loc:T SharpImageTip}" />
+                </StackPanel>
+              </Border>
+
+              <!-- The game distance is gone: PokeMMO draws the same whatever the density. -->
+
+              <StackPanel Margin="2,4,0,10">
+                <!-- The language follows the system; the choice is there to
+                     override it. -->
+                <TextBlock Text="{loc:T LanguageHeading}" Classes="section"
+                           ToolTip.Tip="{loc:T LanguageTip}" />
+
+                <ComboBox ItemsSource="{Binding LanguageChoices}" Margin="0,0,0,4"
+                          HorizontalAlignment="Left" MinWidth="150"
+                          SelectedValueBinding="{ReflectionBinding Value}"
+                          SelectedValue="{Binding Language, Mode=TwoWay}"
+                          ToolTip.Tip="{loc:T LanguageTip}">
+                  <!-- The PC names the system's language "Windows"; the
+                       Mac's system is macOS. -->
+                  <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:TextChoice">
+                      <TextBlock Text="{Binding Label, Converter={StaticResource SystemName}}" />
+                    </DataTemplate>
+                  </ComboBox.ItemTemplate>
+                </ComboBox>
+
+                <TextBlock Classes="muted" FontSize="{DynamicResource FontSmall}" Margin="0,0,0,10"
+                           Text="{loc:T LanguageRestart}"
+                           IsVisible="{Binding LanguageRestartNeeded}" />
+
+                <!-- The whole phone's sound, not one account's. -->
+                <CheckBox Content="{loc:T PhoneAudio}" Margin="0,0,0,8"
+                          IsChecked="{Binding AudioEnabled}"
+                          ToolTip.Tip="{loc:T PhoneAudioTip}" />
+
+                <CheckBox Content="{loc:T StopAppOnClose}" Margin="0,0,0,8"
+                          IsChecked="{Binding StopAppOnClose}"
+                          ToolTip.Tip="{loc:T StopAppOnCloseTip}" />
+
+
+                <CheckBox Content="{loc:T TitleShowsStatus}" Margin="0,0,0,8"
+                          IsChecked="{Binding TitleShowsStatus}"
+                          ToolTip.Tip="{loc:T TitleShowsStatusTip}" />
+
+                <!-- The layout's trap is stated under the box: it decides the
+                     setting. -->
+                <CheckBox Content="{loc:T SimulatedKeyboard}"
+                          IsChecked="{Binding SimulatedPhysicalKeyboard}"
+                          ToolTip.Tip="{loc:T SimulatedKeyboardTip}" />
+                <TextBlock Classes="muted" FontSize="{DynamicResource FontSmall}"
+                           TextWrapping="Wrap" Margin="24,2,0,8"
+                           Text="{loc:T SimulatedKeyboardHelp}" />
+
+                <!-- Last resort, only on a device where the refusal was
+                     observed; the key that gives the mouse back is stated. -->
+                <StackPanel IsVisible="{Binding ShowsSimulatedMouse}">
+                  <CheckBox Content="{loc:T SimulatedMouse}"
+                            IsChecked="{Binding SimulatedPhysicalMouse}"
+                            ToolTip.Tip="{loc:T SimulatedMouseTip}" />
+                  <TextBlock Classes="muted" FontSize="{DynamicResource FontSmall}"
+                             TextWrapping="Wrap" Margin="24,2,0,8"
+                             Foreground="{DynamicResource WarningBrush}"
+                             Text="{loc:T SimulatedMouseHelp}" />
+                </StackPanel>
+
+                <CheckBox Content="{loc:T AutomaticUpdates}" Margin="0,0,0,8"
+                          IsChecked="{Binding UpdatesAutomatic}"
+                          ToolTip.Tip="{loc:T AutomaticUpdatesTip}" />
+
+                <CheckBox Content="{loc:T ShowNotesAtStartup}" Margin="0,0,0,8"
+                          IsChecked="{Binding ShowNotesAtStartup}"
+                          ToolTip.Tip="{loc:T ShowNotesAtStartupTip}" />
+
+                <TextBlock Classes="muted" FontSize="{DynamicResource FontSmall}">
+                  <Run Text="{Binding ProductName, Mode=OneWay}" />
+                  <Run Text=" " />
+                  <Run Text="{Binding Version, Mode=OneWay}" />
+                </TextBlock>
+                <TextBlock Text="{Binding Disclaimer}" Classes="muted" FontSize="{DynamicResource FontSmall}" />
+
+                <!-- A fault outside the interface thread is counted, and
+                     this line is the only place where it shows. -->
+                <TextBlock Text="{loc:T IncidentNoticed}" Classes="muted"
+                           FontSize="{DynamicResource FontSmall}" TextWrapping="Wrap" Margin="0,8,0,0"
+                           Foreground="{DynamicResource WarningBrush}"
+                           IsVisible="{Binding HasIncident}" />
+
+                <WrapPanel Margin="-9,4,0,0">
+                  <Button Content="{loc:T SeeWhatsNew}" Theme="{StaticResource QuietButton}"
+                          Command="{Binding ChangelogCommand}"
+                          ToolTip.Tip="{loc:T AllVersionsTip}" />
+
+                  <Button Content="{loc:T OpenLogFolder}" Theme="{StaticResource QuietButton}"
+                          Command="{Binding OpenLogsCommand}" />
+
+                  <Button Content="{loc:T ReportProblem}" Theme="{StaticResource QuietButton}"
+                          Command="{Binding ReportProblemCommand}"
+                          ToolTip.Tip="{loc:T ReportProblemTip}" />
+
+                  <Button Content="{loc:T ExportSettings}" Theme="{StaticResource QuietButton}"
+                          Command="{Binding ExportSettingsCommand}"
+                          ToolTip.Tip="{loc:T ExportSettingsTip}" />
+
+                  <Button Content="{loc:T ImportSettings}" Theme="{StaticResource QuietButton}"
+                          Command="{Binding ImportSettingsCommand}"
+                          ToolTip.Tip="{loc:T ImportSettingsTip}" />
+                </WrapPanel>
+              </StackPanel>
+            </StackPanel>
+
+            <!-- Devices tab -->
+            <StackPanel IsVisible="{Binding #TabDevices.IsChecked}">
+
+              <!-- The connection's state, before anything is launched. It
+                   disappears once the phone answers. -->
+              <Border Classes="card" Padding="10,8" Margin="0,0,0,12"
+                      IsVisible="{Binding ShowsConnection}">
+                <StackPanel>
+                  <TextBlock Text="{loc:T ConnectionHeading}" Classes="section" />
+
+                  <TextBlock Text="{Binding ConnectionMessage}" TextWrapping="Wrap"
+                             Classes="muted" FontSize="{DynamicResource FontSmall}" />
+
+                  <ToggleButton Name="CableHelpToggle" Theme="{StaticResource OutlineToggleButton}"
+                                Content="{loc:T CableHelp}" HorizontalAlignment="Left"
+                                Margin="0,8,0,0"
+                                IsVisible="{Binding ShowsCableHelp}" />
+
+                  <StackPanel Margin="0,8,0,0"
+                              IsVisible="{Binding #CableHelpToggle.IsChecked}">
+                    <TextBlock Text="{loc:T CableHelpTitle}" Classes="section" />
+                    <TextBlock Text="{loc:T CableHelpIntro}" TextWrapping="Wrap"
+                               Classes="muted" FontSize="{DynamicResource FontSmall}" />
+                    <TextBlock Text="{loc:T CableHelpSteps}" TextWrapping="Wrap" Margin="0,8,0,0"
+                               Classes="muted" FontSize="{DynamicResource FontSmall}" />
+                  </StackPanel>
+                </StackPanel>
+              </Border>
+
+              <!-- Profiles share the pairing button's line. -->
+              <Grid Margin="0,0,0,2" ColumnDefinitions="Auto,*,Auto">
+
+                <Button Theme="{StaticResource OutlineButton}"
+                        ToolTip.Tip="{loc:T PairDeviceTip}"
+                        Click="OnAddDevice">
+                  <StackPanel Orientation="Horizontal">
+                    <Path Width="15" Height="15" Stretch="None" Margin="0,0,8,0"
+                          VerticalAlignment="Center"
+                          Stroke="{DynamicResource AccentBrush}" StrokeThickness="1.6"
+                          StrokeLineCap="Round"
+                          Data="M 7.5,2.2 V 12.8 M 2.2,7.5 H 12.8" />
+                    <TextBlock Text="{loc:T PairDevice}" VerticalAlignment="Center" />
+                  </StackPanel>
+                </Button>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,8,0">
+                  <!-- Performance test of every tablet. -->
+                  <Button Margin="0,0,6,0" Padding="6,3"
+                          Theme="{StaticResource OutlineButton}" VerticalAlignment="Center"
+                          Command="{Binding Instances.TestPerformanceCommand}" ToolTip.Tip="{loc:T PerfTip}">
+                    <StackPanel Orientation="Horizontal">
+                      <Path Width="16" Height="16" VerticalAlignment="Center" Data="M 2.5,11.5 A 5.5,5.5 0 1 1 13.5,11.5 M 8,11.5 L 10.8,6.6"
+                            Stroke="{DynamicResource AccentBrush}" StrokeThickness="1.6" StrokeLineCap="Round" />
+                    </StackPanel>
+                  </Button>
+
+                  <!-- General lightning: optimize every tablet. -->
+                  <Button Margin="0,0,6,0" Padding="6,3"
+                          Theme="{StaticResource OutlineButton}" VerticalAlignment="Center"
+                          Command="{Binding Instances.OptimizeAllCommand}" ToolTip.Tip="{loc:T OptimizeAllTip}">
+                    <Path Width="16" Height="16" Data="M 8.8,1.2 L 3.6,8.4 H 7.4 L 6.4,13.8 L 11.6,6.4 H 7.8 Z" Fill="#FFF2C94C" Stroke="#FFF2C94C" StrokeThickness="0.8" StrokeJoin="Round" />
+                  </Button>
+
+                  <!-- The general bulb: every tablet's screen in one click. -->
+                  <Button Padding="8,3"
+                          Theme="{StaticResource OutlineButton}" VerticalAlignment="Center"
+                          Command="{Binding Instances.ToggleAllPanelsCommand}" ToolTip.Tip="{loc:T AllScreensTip}">
+                    <StackPanel Orientation="Horizontal">
+                      <Panel Width="18" Height="18" Margin="0,0,6,0" VerticalAlignment="Center">
+                        <Viewbox Stretch="Uniform" IsVisible="{Binding !Instances.AllScreensDark}">
+                          <Canvas Width="16" Height="16">
+                            <Path Data="M 8,0.6 V 1.8 M 2.9,2.5 L 3.7,3.3 M 13.1,2.5 L 12.3,3.3 M 0.8,7.2 H 2.1 M 13.9,7.2 H 15.2" Stroke="#FFF2C94C" StrokeThickness="1.1" StrokeLineCap="Round" />
+                            <Path Data="M 8,3.5 C 5.8,3.5 4.2,5.1 4.2,7.2 C 4.2,8.6 4.9,9.5 5.7,10.2 C 6.2,10.6 6.4,11 6.4,11.6 V 12 H 9.6 V 11.6 C 9.6,11 9.8,10.6 10.3,10.2 C 11.1,9.5 11.8,8.6 11.8,7.2 C 11.8,5.1 10.2,3.5 8,3.5 Z" Fill="#FFF2C94C" Stroke="#FFF2C94C" StrokeThickness="1" StrokeLineJoin="Round" />
+                            <Path Data="M 6.6,13.3 H 9.4 M 7.1,14.6 H 8.9" Stroke="#FFF2C94C" StrokeThickness="1.2" StrokeLineCap="Round" />
+                          </Canvas>
+                        </Viewbox>
+                        <Viewbox Stretch="Uniform" IsVisible="{Binding Instances.AllScreensDark}">
+                          <Canvas Width="16" Height="16">
+                            <Path Data="M 8,3.5 C 5.8,3.5 4.2,5.1 4.2,7.2 C 4.2,8.6 4.9,9.5 5.7,10.2 C 6.2,10.6 6.4,11 6.4,11.6 V 12 H 9.6 V 11.6 C 9.6,11 9.8,10.6 10.3,10.2 C 11.1,9.5 11.8,8.6 11.8,7.2 C 11.8,5.1 10.2,3.5 8,3.5 Z" Stroke="{DynamicResource TextMutedBrush}" StrokeThickness="1.1" StrokeLineJoin="Round" />
+                            <Path Data="M 6.6,13.3 H 9.4 M 7.1,14.6 H 8.9" Stroke="{DynamicResource TextMutedBrush}" StrokeThickness="1.2" StrokeLineCap="Round" />
+                          </Canvas>
+                        </Viewbox>
+                      </Panel>
+                      <TextBlock Text="{loc:T AllScreens}" VerticalAlignment="Center" />
+                    </StackPanel>
+                  </Button>
+                </StackPanel>
+
+                <Button Grid.Column="2" Theme="{StaticResource OutlineToggle}"
+                        VerticalAlignment="Center"
+                        ToolTip.Tip="{Binding Instances.ProfilesTooltip}">
+                  <StackPanel Orientation="Horizontal">
+                    <!-- A bookmark, filled when a team is set for launch. -->
+                    <Panel Margin="0,0,8,0" VerticalAlignment="Center">
+                      <Path Width="11" Height="13" Stretch="None"
+                            StrokeJoin="Round"
+                            Stroke="{DynamicResource AccentBrush}" StrokeThickness="1.5"
+                            Data="M 1,1 H 10 V 12 L 5.5,8.6 L 1,12 Z"
+                            IsVisible="{Binding !Instances.HasActiveProfile}" />
+
+                      <Path Width="11" Height="13" Stretch="None"
+                            StrokeJoin="Round"
+                            Fill="{DynamicResource AccentBrush}"
+                            Stroke="{DynamicResource AccentBrush}" StrokeThickness="1.5"
+                            Data="M 1,1 H 10 V 12 L 5.5,8.6 L 1,12 Z"
+                            IsVisible="{Binding Instances.HasActiveProfile}" />
+                    </Panel>
+
+                    <!-- Truncated: a name can run up to forty characters. -->
+                    <TextBlock Text="{Binding Instances.ProfilesButtonText}"
+                               VerticalAlignment="Center"
+                               MaxWidth="150" TextTrimming="CharacterEllipsis" />
+                    <Path Width="9" Height="5" Margin="9,2,0,0" Stretch="None"
+                          VerticalAlignment="Center" StrokeJoin="Round"
+                          Stroke="{DynamicResource TextMutedBrush}" StrokeThickness="1.5"
+                          StrokeLineCap="Round"
+                          Data="M 0.8,0.8 L 4.5,4.2 L 8.2,0.8" />
+                  </StackPanel>
+
+                  <Button.Flyout>
+                    <Flyout Placement="BottomEdgeAlignedRight" FlyoutPresenterClasses="bare">
+                      <Border Classes="bubble" Width="340" Margin="0,4,0,0" Padding="14,12,14,12">
+                        <StackPanel>
+                          <TextBlock Text="{loc:T LaunchProfilesHeading}" Classes="section" />
+
+                          <!-- Every choice is written out. -->
+                          <Grid Margin="0,2,0,8" ColumnDefinitions="Auto,*">
+                            <TextBlock Text="{loc:T StartupLabel}" VerticalAlignment="Center"
+                                       Classes="muted" Margin="2,0,10,0" />
+                            <ComboBox Grid.Column="1" HorizontalAlignment="Stretch"
+                                      ItemsSource="{Binding Instances.StartupChoices}"
+                                      SelectedItem="{Binding Instances.StartupChoice, Mode=TwoWay}" />
+                          </Grid>
+
+                          <!-- "No profile" said, not an empty panel. -->
+                          <TextBlock Classes="muted" TextWrapping="Wrap" Margin="0,2,0,0"
+                                     Text="{loc:T NoProfilesYet}"
+                                     IsVisible="{Binding !Instances.HasProfiles}" />
+
+                          <!-- The list is shown: pointing at a row no longer
+                               opens it. -->
+                          <ItemsControl Name="ProfileList" ItemsSource="{Binding Instances.Profiles}" Margin="0,2,0,0">
+                            <ItemsControl.ItemTemplate>
+                              <DataTemplate x:DataType="vm:LaunchProfileRowViewModel">
+                                <Grid Margin="0,1" ColumnDefinitions="*,Auto,Auto,Auto">
+                                  <StackPanel VerticalAlignment="Center" Margin="2,0,8,0">
+                                    <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="{Binding Summary}" Classes="muted"
+                                               TextTrimming="CharacterEllipsis" />
+                                  </StackPanel>
+
+                                  <Button Grid.Column="1" Theme="{StaticResource IconButton}"
+                                          ToolTip.Tip="{loc:T LaunchProfileTip}"
+                                          Command="{Binding #ProfileList.((vm:ConfiguratorViewModel)DataContext).Instances.OpenProfileCommand}"
+                                          CommandParameter="{Binding}">
+                                    <Path Classes="rowGlyph"
+                                          Fill="{Binding $parent[Button].Foreground}"
+                                          Data="M 5.5,3.5 L 12,7.5 L 5.5,11.5 Z" />
+                                  </Button>
+
+                                  <!-- Takes what is open now. -->
+                                  <Button Grid.Column="2" Theme="{StaticResource IconButton}"
+                                          ToolTip.Tip="{loc:T UpdateProfileTip}"
+                                          Command="{Binding #ProfileList.((vm:ConfiguratorViewModel)DataContext).Instances.UpdateProfileCommand}"
+                                          CommandParameter="{Binding}">
+                                    <Path Classes="rowGlyph"
+                                          Data="M 11.9,8.6 A 4.5,4.5 0 1 1 10.6,4.2 M 11.2,1.8 V 4.6 H 8.4" />
+                                  </Button>
+
+                                  <Button Grid.Column="3" Theme="{StaticResource DangerIconButton}"
+                                          ToolTip.Tip="{loc:T DeleteProfileTip}"
+                                          Command="{Binding #ProfileList.((vm:ConfiguratorViewModel)DataContext).Instances.DeleteProfileCommand}"
+                                          CommandParameter="{Binding}">
+                                    <Path Classes="rowGlyph binGlyph" />
+                                  </Button>
+                                </Grid>
+                              </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                          </ItemsControl>
+
+                          <Button Content="{loc:T CreateProfile}" Theme="{StaticResource QuietButton}"
+                                  Padding="10,5" Margin="0,10,0,0" HorizontalAlignment="Left"
+                                  ToolTip.Tip="{loc:T CreateProfileTip}"
+                                  Command="{Binding Instances.CreateProfileCommand}" />
+                        </StackPanel>
+                      </Border>
+                    </Flyout>
+                  </Button.Flyout>
+                </Button>
+              </Grid>
+
+              <views:InstanceListControl DataContext="{Binding Instances}"
+                                         ShowDeviceStatus="True" />
+            </StackPanel>
+                      <!-- Shortcuts, read-only, at the bottom of the Settings tab -->
+            <StackPanel IsVisible="{Binding #TabGeneral.IsChecked}">
+              <Border Classes="card">
+                <StackPanel>
+                  <!-- Three sections, each series folded into one line. -->
+                  <ItemsControl ItemsSource="{Binding Hotkeys}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="vm:HotkeySectionViewModel">
+                        <StackPanel Margin="0,0,0,6">
+                          <TextBlock Text="{Binding Title}" Classes="section" Margin="0,0,0,3" />
+                          <ItemsControl ItemsSource="{Binding Entries}" />
+                        </StackPanel>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+
+                  <Button Content="{loc:T EditShortcuts}" HorizontalAlignment="Left" Margin="0,8,0,0"
+                          Click="OnEditHotkeys" />
+                </StackPanel>
+              </Border>
+            </StackPanel>
+
+</StackPanel>
+        </ScrollViewer>
+
+      </Grid>
+
+    </DockPanel>
+
+      <!-- Grips on every edge and corner, as on the PC. -->
+      <Thumb Classes="edge" Tag="L" Width="6" HorizontalAlignment="Left" VerticalAlignment="Stretch" Cursor="LeftSide" DragDelta="OnEdgeDrag" />
+      <Thumb Classes="edge" Tag="R" Width="6" HorizontalAlignment="Right" VerticalAlignment="Stretch" Cursor="RightSide" DragDelta="OnEdgeDrag" />
+      <Thumb Classes="edge" Tag="T" Height="6" HorizontalAlignment="Stretch" VerticalAlignment="Top" Cursor="TopSide" DragDelta="OnEdgeDrag" />
+      <Thumb Classes="edge" Tag="B" Height="6" HorizontalAlignment="Stretch" VerticalAlignment="Bottom" Cursor="BottomSide" DragDelta="OnEdgeDrag" />
+      <Thumb Classes="edge" Tag="TL" Width="10" Height="10" HorizontalAlignment="Left" VerticalAlignment="Top" Cursor="TopLeftCorner" DragDelta="OnEdgeDrag" />
+      <Thumb Classes="edge" Tag="TR" Width="10" Height="10" HorizontalAlignment="Right" VerticalAlignment="Top" Cursor="TopRightCorner" DragDelta="OnEdgeDrag" />
+      <Thumb Classes="edge" Tag="BL" Width="10" Height="10" HorizontalAlignment="Left" VerticalAlignment="Bottom" Cursor="BottomLeftCorner" DragDelta="OnEdgeDrag" />
+      <Thumb Classes="edge" Tag="BR" Width="10" Height="10" HorizontalAlignment="Right" VerticalAlignment="Bottom" Cursor="BottomRightCorner" DragDelta="OnEdgeDrag" />
+    </Grid>
+  </Border>
+</Window>

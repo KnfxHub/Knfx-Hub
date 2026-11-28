@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>KnfxHub.Core</RootNamespace>
+    <AssemblyName>KnfxHub.Core</AssemblyName>
+    <!-- Les textes de Localization/Strings.resx sont anglais : le déclarer
+         évite au runtime de chercher un satellite « en » qui n'existe pas. -->
+    <NeutralResourcesLanguage>en</NeutralResourcesLanguage>
+  </PropertyGroup>
+
+</Project>

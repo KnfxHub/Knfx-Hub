@@ -1,0 +1,76 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>KnfxHub.App</RootNamespace>
+    <AssemblyName>KnfxHub</AssemblyName>
+    <ApplicationIcon>..\..\assets\app.ico</ApplicationIcon>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <PlatformTarget>x64</PlatformTarget>
+    <!-- This filter is here so third-party packages do not scatter their
+         translations next to the executable. It also applies to our own:
+         omitting "fr" and "es" would drop them without a word. -->
+    <SatelliteResourceLanguages>en;fr;es</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <!-- The publish must produce only one file: that is what we hand to the
+       user, and six files used to trail alongside it, three of symbols and
+       three of documentation from a third-party package.
+
+       Symbols are embedded rather than dropped: one file fewer, and the
+       logs keep their line numbers, which they would lose with
+       "none". -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>embedded</DebugType>
+    <AllowedReferenceRelatedFileExtensions>none</AllowedReferenceRelatedFileExtensions>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The brand image is embedded as a resource so it can be addressed
+         by URI from the XAML. -->
+    <Resource Include="..\..\assets\app.png" Link="assets\app.png" />
+    <!-- The same figure without its transparent margin, so it fills the
+         tablet windows' small title bar icon. -->
+    <Resource Include="..\..\assets\app-window.png" Link="assets\app-window.png" />
+    <Resource Include="..\..\assets\berries\*.png" Link="assets\berries\%(Filename)%(Extension)" />
+
+  </ItemGroup>
+
+  <!-- These three show up nowhere if they disappear: the bridge and the
+       probe are only read when a guide opens, and the icon only on
+       scrcpy's first launch. A line dropped by mistake would only have
+       shown up for the person who downloaded the application. -->
+  <!-- After the XAML compilation and not before: WPF replays the project
+       in a temporary copy that does not carry the same items, and the
+       check used to misfire there. -->
+  <Target Name="ControlerLesRessourcesEmbarquees" BeforeTargets="Build"
+          Condition="'$(_TargetAssemblyProjectName)' == ''">
+    <Error Condition="'@(Resource->WithMetadataValue('Link', 'assets\app.png'))' == ''"
+           Text="The icon handed to scrcpy is no longer embedded: app.png is missing from Resource." />
+
+    <!-- The filter above drops the translations "without a word", and
+         nothing in the published binary lets you notice it: the embedded
+         deps.json cites the satellites even when they have been left
+         out. The check is therefore done here, on the property itself. -->
+    <Error Condition="!$(SatelliteResourceLanguages.Contains('fr')) or !$(SatelliteResourceLanguages.Contains('es'))"
+           Text="SatelliteResourceLanguages is &quot;$(SatelliteResourceLanguages)&quot;: the fr and es translations would not be published." />
+  </Target>
+
+  <ItemGroup>
+    <ProjectReference Include="..\KnfxHub.Core\KnfxHub.Core.csproj" />
+    <ProjectReference Include="..\KnfxHub.Infrastructure\KnfxHub.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+    <PackageReference Include="Microsoft.Web.WebView2" />
+    <PackageReference Include="Serilog.Extensions.Hosting" />
+    <PackageReference Include="Serilog.Sinks.Debug" />
+    <PackageReference Include="Serilog.Sinks.File" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,184 @@
+# Builds and tests on every push.
+#
+# The release pipeline only fires on a version tag. Between two releases, a
+# broken build or a red test was visible only on the machine of whoever had
+# written the code.
+#
+# Warnings are treated as errors: the repository has zero of them today, and
+# that is a state which only holds if it is demanded.
+name: Check
+
+# Every branch, and not the main one alone: a push on a working branch was
+# only checked at the moment a pull request was opened.
+on:
+  push:
+  pull_request:
+
+# The token has nothing to write. Without this block it inherits the
+# repository setting, which often grants write, and this pipeline fires on
+# contributor code.
+permissions:
+  contents: read
+
+# A push that follows another cancels the previous one: there is no point
+# testing a state that is already out of date.
+concurrency:
+  group: controle-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  controler:
+    runs-on: windows-latest
+
+    steps:
+      # Pinned by digest and not by tag: a tag moves, and the header of the
+      # release pipeline prides itself on borrowing code from nobody.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build
+        run: dotnet build KnfxHub.slnx --configuration Release --nologo -warnaserror
+
+      - name: Test
+        run: dotnet test KnfxHub.slnx --configuration Release --nologo --no-build
+
+      # A real phone's serial number lived for weeks in a decision and two
+      # test files, one of them the very test checking that the redaction of
+      # diagnostic reports wipes it.
+      #
+      # **The allow list is kept by hand, and that is deliberate.** No rule
+      # tells an invented serial from a recorded one reliably: the two have
+      # the same shape. Requiring every value to be declared here forces the
+      # question to be asked when a reading is added, which is the only
+      # moment the answer is known.
+      #
+      # The real serial is never written in this file: only what is allowed
+      # gets named.
+      - name: Check that no device serial is left lying around
+        shell: pwsh
+        run: |
+          $connus = @(
+            'SERIAL0123456789'
+            'MATERIEL123'
+            'MATERIEL456'
+            'ABC-DEF-123'
+            '0123456789ABCDEF'
+            'R58M12ABCDE'
+          )
+
+          $motif = 'adb-(?!' + ($connus -join '|') + ')[A-Z0-9]{10,}-'
+
+          $fautifs = git ls-files |
+            Where-Object { $_ -notmatch '\.(png|ico|exe|dll)$' } |
+            Where-Object { (Get-Content $_ -Raw -ErrorAction SilentlyContinue) -cmatch $motif }
+
+          if ($fautifs) {
+            Write-Error "Undeclared device serial number in: $($fautifs -join ', ')"
+            exit 1
+          }
+
+          Write-Host 'No undeclared device serial number in the tracked files.'
+
+      # Dependabot reports once a month, this one reports on every push. The
+      # two complete each other: one proposes an upgrade, the other refuses
+      # to let through what is already known to be vulnerable.
+      - name: Check the dependencies
+        shell: pwsh
+        run: |
+          $sortie = dotnet list KnfxHub.slnx package --vulnerable --include-transitive 2>&1 | Out-String
+          Write-Host $sortie
+
+          if ($sortie -match 'has the following vulnerable packages') {
+            Write-Error 'Vulnerable dependency.'
+            exit 1
+          }
+
+      # Last: a formatting difference must not hide a red test. The
+      # .editorconfig described a project that did not exist, and this check
+      # would have failed on one thousand nine hundred and fifty-six false
+      # positives before it was put right.
+      - name: Check the formatting
+        run: dotnet format KnfxHub.slnx --verify-no-changes --no-restore
+
+  # The Mac's front-end on GitHub's own Mac, so a change made from a PC
+  # says whether it breaks the Mac without a Mac at hand: the tests only a
+  # Mac runs (ditto, codesign, Unix paths), the app built as the release
+  # builds it, and what it shows at first start, captured. The Windows job
+  # above already compiles KnfxHub.Mac; this one runs it.
+  mac:
+    runs-on: macos-15
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Test
+        run: dotnet test tests/KnfxHub.Tests --configuration Release --nologo
+
+      - name: Build the app
+        run: dotnet publish src/KnfxHub.Mac -c Release -r osx-arm64 -warnaserror --nologo
+
+      # A first start on a Mac that has never seen KnfxHub: the preparation
+      # of the tools, the Accessibility request, the main window and the
+      # pairing window. Captured twice, the tools being downloaded in
+      # between, and joined to the run with the log ("Artifacts" on the
+      # run's page). No phone here: what needs one stays to be tried on a
+      # real Mac. A capture that fails is not a fault; an app that is no
+      # longer running is, and fails the job: left optional, the 0.14.3
+      # crash at startup showed here as a green check.
+      - name: Start it and capture the screen
+        run: |
+          mkdir -p captures
+          open "src/KnfxHub.Mac/bin/Release/net10.0/osx-arm64/KnfxHub.app"
+          sleep 20
+          screencapture -x captures/1-demarrage.png || true
+          sleep 40
+          screencapture -x captures/2-apres-preparation.png || true
+          pgrep -x KnfxHub.Mac > /dev/null && echo "KnfxHub is running." || { echo "KnfxHub is not running."; exit 1; }
+
+      - name: Join the captures and the log
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mac-captures
+          path: |
+            captures/
+            ~/Library/Application Support/KnfxHub/logs/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # Linux, as the Mac above: the tests where only the Windows ones are
+  # skipped, the self-contained build players install, and a first start on
+  # a virtual screen. No phone here either: that was tried by hand (D228).
+  linux:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Test
+        run: dotnet test tests/KnfxHub.Tests --configuration Release --nologo
+
+      - name: Build the app
+        run: dotnet publish src/KnfxHub.Mac -c Release -r linux-x64 --self-contained true -warnaserror -o "$RUNNER_TEMP/KnfxHub" --nologo
+
+      - name: Check the install scripts
+        run: bash -n site/install-linux.sh && bash -n site/install-mac.sh
+
+      # What a player's first start shows, checked by
+      # .github/linux-first-start.sh: the panel and the pairing window on
+      # screen and no error in the log, not only a process still alive.
+      - name: Start it on a virtual screen
+        run: |
+          sudo apt-get install -y -q xvfb xdotool > /dev/null
+          xvfb-run -a bash .github/linux-first-start.sh "$RUNNER_TEMP/KnfxHub/KnfxHub.Mac"
