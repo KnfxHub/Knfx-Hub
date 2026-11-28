@@ -21,7 +21,7 @@ public class HotkeyLayoutTests
         // Leaving fullscreen with Escape is not edited: it only exists while
         // in fullscreen, on top of the player's own keys.
         Assert.Equal(
-            Enum.GetValues<HotkeyAction>().Where(a => a != HotkeyAction.LeaveFullscreen).Order(),
+            Enum.GetValues<HotkeyAction>().Where(a => a != HotkeyAction.LeaveFullscreen && !HotkeySet.IsRetired(a)).Order(),
             placed.Order());
     }
 
@@ -53,7 +53,7 @@ public class HotkeyLayoutTests
         Assert.Equal(2, series.Count);
         Assert.Equal(HotkeySection.Switching, series[0].Section);
         Assert.Equal(
-            Enumerable.Range(0, 8).Select(i => HotkeyAction.Account1 + i),
+            Enumerable.Range(0, 4).Select(i => HotkeyAction.Account1 + i),
             series[0].Entry);
         Assert.Equal(HotkeySection.Arranging, series[1].Section);
         Assert.Equal(
@@ -66,15 +66,15 @@ public class HotkeyLayoutTests
     {
         var set = HotkeySet.Default;
 
-        Assert.Equal("F1 … F8", HotkeyLayout.RunText(Series(set, HotkeyAction.Account1, 8)));
+        Assert.Equal("F1 … F4", HotkeyLayout.RunText(Series(set, HotkeyAction.Account1, 4)));
         Assert.Equal("Ctrl + 1 … Ctrl + 4", HotkeyLayout.RunText(Series(set, HotkeyAction.Size1, 4)));
     }
 
     [Fact]
     public void Une_touche_sortie_de_la_suite_ne_se_resume_plus()
     {
-        // "F1 … F8" would then lie about the key that was changed.
-        var bindings = Series(HotkeySet.Default, HotkeyAction.Account1, 8).ToList();
+        // "F1 … F4" would then lie about the key that was changed.
+        var bindings = Series(HotkeySet.Default, HotkeyAction.Account1, 4).ToList();
         bindings[2] = bindings[2] with { VirtualKey = VirtualKeys.D1 };
 
         Assert.Null(HotkeyLayout.RunText(bindings));
@@ -83,8 +83,8 @@ public class HotkeyLayoutTests
     [Fact]
     public void Une_touche_retiree_ne_se_resume_plus()
     {
-        var bindings = Series(HotkeySet.Default, HotkeyAction.Account1, 8).ToList();
-        bindings[7] = bindings[7] with { VirtualKey = 0 };
+        var bindings = Series(HotkeySet.Default, HotkeyAction.Account1, 4).ToList();
+        bindings[3] = bindings[3] with { VirtualKey = 0 };
 
         Assert.Null(HotkeyLayout.RunText(bindings));
     }

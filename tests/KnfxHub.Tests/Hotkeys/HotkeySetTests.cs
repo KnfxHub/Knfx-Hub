@@ -36,11 +36,14 @@ public class HotkeySetTests
     }
 
     [Fact]
-    public void Les_touches_f1_a_f8_vont_aux_huit_premiers_comptes_de_la_liste()
+    public void Les_touches_f1_a_f4_vont_aux_quatre_premiers_comptes_de_la_liste()
     {
         var set = HotkeySet.Default;
 
-        for (var i = 0; i < 8; i++)
+        // Windows 5 to 8 went on 2026-11-28: F5 to F8 are left to the game.
+        Assert.Null(set.For(HotkeyAction.Account5));
+
+        for (var i = 0; i < 4; i++)
         {
             var action = HotkeyAction.Account1 + i;
 
@@ -84,7 +87,7 @@ public class HotkeySetTests
     {
         var set = HotkeySet.Default;
 
-        foreach (var action in Enum.GetValues<HotkeyAction>().Where(a => a != HotkeyAction.LeaveFullscreen))
+        foreach (var action in Enum.GetValues<HotkeyAction>().Where(a => a != HotkeyAction.LeaveFullscreen && !HotkeySet.IsRetired(a)))
         {
             Assert.NotNull(set.For(action));
             Assert.True(set.For(action)!.IsAssigned, $"{action} n'a pas de raccourci.");
@@ -341,7 +344,7 @@ public class HotkeySetTests
         var set = HotkeySet.FromBindings(null);
 
         Assert.Equal("Ctrl + Tab", set.For(HotkeyAction.NextInstance)!.DisplayText);
-        Assert.Equal(Enum.GetValues<HotkeyAction>().Length - 1, set.Bindings.Count);
+        Assert.Equal(Enum.GetValues<HotkeyAction>().Length - 5, set.Bindings.Count);
     }
 
     [Fact]

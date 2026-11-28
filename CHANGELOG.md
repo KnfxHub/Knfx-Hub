@@ -6,6 +6,7 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ### Added
 
+- Automatic updates from GitHub, with a box in the settings to turn them on or off. Unticked, the app only says a version exists.
 - Berries: a Watering column with a timer. Blue, the time before watering opens; orange, the time left to water; red, late.
 - Shortcuts: they also work while PokeMMO on the PC is in front, not only from a Knfx-Hub window. Escape stays the game's. New F9 shortcut to go back to PokeMMO on the PC, editable like the others.
 - Notices: a right click closes them as read, without opening the tab. For the Event, the red badge drops by one callout.

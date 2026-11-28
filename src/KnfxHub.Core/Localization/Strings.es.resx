@@ -526,7 +526,7 @@
     <value>↳ {0} · continuación</value>
   </data>
   <data name="DeviceContinuedTip" xml:space="preserve">
-    <value>Mismo teléfono que más arriba: el orden de la lista también fija el arranque, las pestañas y F1 a F8. Arrastra sus cuentas juntas para reagruparlas.</value>
+    <value>Mismo teléfono que más arriba: el orden de la lista también fija el arranque, las pestañas y F1 a F4. Arrastra sus cuentas juntas para reagruparlas.</value>
   </data>
   <data name="ForgetDeviceShortTip" xml:space="preserve">
     <value>Olvida este teléfono en este PC: sus cuentas y ajustes se borran. El teléfono no se toca. Pide confirmación.</value>
@@ -3050,5 +3050,14 @@ Un teléfono ya vinculado por Wi-Fi vuelve solo.</value>
   </data>
   <data name="NothingToLaunch" xml:space="preserve">
     <value>Nada que abrir: todo lo marcado ya está abierto.</value>
+  </data>
+  <data name="UiUpdatesHeading" xml:space="preserve">
+    <value>ACTUALIZACIONES</value>
+  </data>
+  <data name="UiUpdatesAutomatic" xml:space="preserve">
+    <value>Actualizar automáticamente</value>
+  </data>
+  <data name="UiUpdatesAutomaticTip" xml:space="preserve">
+    <value>La nueva versión se descarga en segundo plano y se instala al salir de la app. Desmarcado, la app solo avisa de que existe.</value>
   </data>
 </root>

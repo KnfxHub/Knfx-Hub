@@ -18,6 +18,7 @@ using KnfxHub.Core.Updates;
 using KnfxHub.Core.Windows;
 using KnfxHub.Infrastructure.Processes;
 using KnfxHub.Infrastructure.Storage;
+using KnfxHub.Infrastructure.Updates;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -328,9 +329,33 @@ public partial class App : Application, IDisposable
             _configurator.HideNow();
         }
 
-        // No updates in Knfx-Hub (2026-11-25): a new version comes as a new
-        // zip, nothing is looked for online, and the update service is no
-        // longer registered on the PC (the Mac keeps its own).
+        // Updates (back on 2026-11-28): cleanup first, then what was just
+        // installed announces itself, then we look for something newer.
+        // The check is not awaited: the application must not start at the
+        // pace of the network.
+        var updates = services.GetRequiredService<UpdateService>();
+        var configuratorModel = services.GetRequiredService<ConfiguratorViewModel>();
+
+        updates.Sweep();
+        updates.Changed += (_, _) => Dispatcher.Invoke(() => ShowUpdateState(updates, configuratorModel));
+        configuratorModel.UpdateNotesRequested += (_, _) => Dispatcher.Invoke(
+            () => ShowNotes(
+                $"{ProductInfo.Name} {updates.Available?.Version}",
+                updates.Ready
+                    ? Strings.Get("UpdateReadyNotes")
+                    : Strings.Get("UpdateAvailableNotes"),
+                ReleaseNotes.Readable(updates.Available?.Notes)));
+
+        // Taken even when hidden: the notes are the installer's, kept for one start.
+        if (updates.TakeNotes() is { Length: > 0 } installed && document.ShowNotesAtStartup)
+        {
+            ShowNotes(
+                $"{ProductInfo.Name} {updates.Running}",
+                Strings.Get("UpdateJustInstalled"),
+                installed);
+        }
+
+        _ = CheckUpdatesAsync(updates, configuratorModel);
 
         // Only from here on does hiding the panel count as the
         // user's decision: the startup hiding, meanwhile, follows the
@@ -999,6 +1024,63 @@ public partial class App : Application, IDisposable
         }
     }
 
+    /// <summary>
+    /// Looks for a newer release a minute after startup, then every six
+    /// hours. With the box ticked it downloads in the background and
+    /// installs on quitting; unticked, the banner only says it exists.
+    /// </summary>
+    private async Task CheckUpdatesAsync(UpdateService updates, ConfiguratorViewModel model)
+    {
+        try
+        {
+            await Task.Delay(TimeSpan.FromMinutes(1)).ConfigureAwait(true);
+
+            while (!_quitting)
+            {
+                await updates.CheckAsync(model.UpdatesAutomatic).ConfigureAwait(true);
+                await Task.Delay(TimeSpan.FromHours(6)).ConfigureAwait(true);
+            }
+        }
+        catch (Exception exception) when (exception is not OutOfMemoryException)
+        {
+            // No network, no release yet: the version in hand keeps going.
+            Log.Warning(exception, "Recherche de mise à jour impossible.");
+        }
+    }
+
+    /// <summary>
+    /// States in one line where the update stands. The banner only
+    /// appears when there is something to say.
+    /// </summary>
+    private static void ShowUpdateState(UpdateService updates, ConfiguratorViewModel model)
+    {
+        model.UpdateText = updates.Available is not { } release
+            ? string.Empty
+            : updates.Ready
+                ? Strings.Format("UpdateReadyBanner", release.Version)
+                : Strings.Format("UpdateAvailableBanner", release.Version);
+    }
+
+    /// <summary>
+    /// Opens the release note, placed on the panel if it is there.
+    /// </summary>
+    private void ShowNotes(string heading, string lead, string notes)
+    {
+        if (notes.Length == 0)
+        {
+            return;
+        }
+
+        var window = new UpdateWindow(heading, lead, notes);
+
+        if (_configurator?.IsVisible == true)
+        {
+            window.Owner = _configurator;
+        }
+
+        window.Show();
+    }
+
     private void ToggleConfigurator()
     {
         if (_configurator is null)
@@ -1086,6 +1168,11 @@ public partial class App : Application, IDisposable
                     start.ElapsedMilliseconds);
 
                 await _host.StopAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
+
+                // Once nothing runs any more: the new version takes the old
+                // one's place, and starts next time. The box as it stands now.
+                _ = _host.Services.GetRequiredService<UpdateService>()
+                    .Apply(_host.Services.GetRequiredService<ConfiguratorViewModel>().UpdatesAutomatic);
             }
             catch (Exception exception) when (exception is not OutOfMemoryException)
             {

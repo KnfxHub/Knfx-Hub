@@ -1,6 +1,7 @@
 ﻿using System.IO;
 using System.Net;
 using System.Net.Http;
+using System.Reflection;
 using KnfxHub.App.Services;
 using KnfxHub.App.ViewModels;
 using KnfxHub.App.Windows;
@@ -15,6 +16,7 @@ using KnfxHub.Core.Scrcpy;
 using KnfxHub.Core.Sessions;
 using KnfxHub.Core.Settings;
 using KnfxHub.Core.Storage;
+using KnfxHub.Core.Updates;
 using KnfxHub.Core.Users;
 using KnfxHub.Core.Windows;
 using KnfxHub.Infrastructure.Adb;
@@ -25,6 +27,7 @@ using KnfxHub.Infrastructure.Hotkeys;
 using KnfxHub.Infrastructure.Processes;
 using KnfxHub.Infrastructure.Scrcpy;
 using KnfxHub.Infrastructure.Storage;
+using KnfxHub.Infrastructure.Updates;
 using KnfxHub.Infrastructure.Windows;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -62,7 +65,22 @@ public static class AppServices
         services.AddSingleton(_ => new HttpClient { Timeout = TimeSpan.FromMinutes(10) });
         services.AddSingleton<IDependencyProvisioner, ArchiveDependencyProvisioner>();
 
-        // No update service on the PC: a new version comes as a new zip.
+        // Updates, from the repository's releases (back on 2026-11-28, once
+        // the repository existed). Its own client: a sixty-megabyte
+        // executable does not download in the time allotted to a web page.
+        services.AddSingleton<IReleaseSource>(provider => new GitHubReleaseSource(
+            new HttpClient { Timeout = TimeSpan.FromMinutes(10) },
+            ReleaseChannel.Owner,
+            ReleaseChannel.Repository,
+            provider.GetRequiredService<ILogger<GitHubReleaseSource>>()));
+        services.AddSingleton(_ => new UpdateTarget(
+            ReleaseParser.Normalize(ReleaseParser.VersionOf(
+                Assembly.GetEntryAssembly()
+                    ?.GetCustomAttribute<AssemblyInformationalVersionAttribute>()
+                    ?.InformationalVersion
+                    .Split('+')[0])),
+            Environment.ProcessPath ?? string.Empty));
+        services.AddSingleton<UpdateService>();
         services.AddSingleton<WebViewEnvironment>();
         services.AddSingleton<IShortcutWriter, Win32ShortcutWriter>();
 

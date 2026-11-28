@@ -356,7 +356,7 @@ public sealed partial class SwarmsViewModel : ObservableObject, IDisposable
     }
 
     /// <summary>Where the callouts come from, said under the list's title.</summary>
-    public string SetupText => "Annonces de pokemmotools.org, lues toutes les 30 s.";
+    public string SetupText => "Annonces de pokemmotools.org.";
 
     /// <summary>The small round arrow: read now, without waiting for the 30 s.</summary>
     [RelayCommand]

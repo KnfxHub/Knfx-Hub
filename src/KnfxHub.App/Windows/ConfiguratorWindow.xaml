@@ -1990,6 +1990,26 @@
                   <TextBlock Text="{Binding SetupText}" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,8,0,0" />
                 </StackPanel>
               </Border>
+
+              <!-- Updates, from the repository's releases (2026-11-28): the
+                   player chooses whether they install on their own. -->
+              <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                <StackPanel>
+                  <TextBlock Text="{loc:T UiUpdatesHeading}" Style="{StaticResource SectionLabel}" />
+                  <CheckBox Content="{loc:T UiUpdatesAutomatic}" IsChecked="{Binding UpdatesAutomatic}" Margin="0,8,0,0"
+                            ToolTip="{loc:T UiUpdatesAutomaticTip}" />
+                  <CheckBox Content="{loc:T ShowNotesAtStartup}" IsChecked="{Binding ShowNotesAtStartup}" Margin="0,6,0,0" />
+                  <TextBlock Text="{loc:T UiUpdatesAutomaticTip}" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,8,0,0" />
+                  <!-- Only when a newer version was found. -->
+                  <StackPanel Orientation="Horizontal" Margin="0,8,0,0"
+                              Visibility="{Binding UpdateText, Converter={StaticResource EmptyToVisibility}, ConverterParameter=inverse}">
+                    <TextBlock Text="{Binding UpdateText}" FontWeight="SemiBold" VerticalAlignment="Center"
+                               Foreground="{DynamicResource AccentBrush}" />
+                    <Button Content="{loc:T SeeWhatsNew}" Margin="12,0,0,0" Padding="10,3" Style="{StaticResource OutlineButton}"
+                            Command="{Binding UpdateNotesCommand}" />
+                  </StackPanel>
+                </StackPanel>
+              </Border>
             </StackPanel>
 
             <!-- About, at the very bottom of the Settings tab: the version,

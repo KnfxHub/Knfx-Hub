@@ -710,4 +710,7 @@
   <data name="Verrou de position non appliqué." xml:space="preserve">
     <value>Bloqueo de posición no aplicado.</value>
   </data>
+  <data name="Recherche de mise à jour impossible." xml:space="preserve">
+    <value>No se pudo buscar una actualización.</value>
+  </data>
 </root>

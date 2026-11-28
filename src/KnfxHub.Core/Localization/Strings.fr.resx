@@ -526,7 +526,7 @@
     <value>↳ {0} · suite</value>
   </data>
   <data name="DeviceContinuedTip" xml:space="preserve">
-    <value>Même téléphone que plus haut : l'ordre de la liste règle aussi le démarrage, les onglets et F1 à F8. Glissez ses comptes ensemble pour les regrouper.</value>
+    <value>Même téléphone que plus haut : l'ordre de la liste règle aussi le démarrage, les onglets et F1 à F4. Glissez ses comptes ensemble pour les regrouper.</value>
   </data>
   <data name="ForgetDeviceShortTip" xml:space="preserve">
     <value>Oublie ce téléphone sur ce PC : ses comptes et réglages sont effacés. Le téléphone n'est pas touché. Confirmation demandée.</value>
@@ -3050,5 +3050,14 @@ Un téléphone déjà associé en Wi-Fi revient tout seul.</value>
   </data>
   <data name="NothingToLaunch" xml:space="preserve">
     <value>Rien à lancer : tout ce qui est coché est déjà ouvert.</value>
+  </data>
+  <data name="UiUpdatesHeading" xml:space="preserve">
+    <value>MISES À JOUR</value>
+  </data>
+  <data name="UiUpdatesAutomatic" xml:space="preserve">
+    <value>Mettre à jour automatiquement</value>
+  </data>
+  <data name="UiUpdatesAutomaticTip" xml:space="preserve">
+    <value>La nouvelle version se télécharge en arrière-plan et s'installe quand tu quittes l'appli. Décoché, l'appli dit seulement qu'elle existe.</value>
   </data>
 </root>

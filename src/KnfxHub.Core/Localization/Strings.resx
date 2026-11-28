@@ -3051,4 +3051,13 @@ A phone already paired over Wi-Fi comes back on its own.</value>
   <data name="NothingToLaunch" xml:space="preserve">
     <value>Nothing to launch: everything ticked is already open.</value>
   </data>
+  <data name="UiUpdatesHeading" xml:space="preserve">
+    <value>UPDATES</value>
+  </data>
+  <data name="UiUpdatesAutomatic" xml:space="preserve">
+    <value>Update automatically</value>
+  </data>
+  <data name="UiUpdatesAutomaticTip" xml:space="preserve">
+    <value>The new version downloads in the background and installs when you quit the app. Unticked, the app only says that one exists.</value>
+  </data>
 </root>
