@@ -69,15 +69,17 @@ lue.
 
 ## Installer et lancer
 
-- **Pour toi** : double-clique sur `Lancer-KnfxHub.bat`. Il vérifie le SDK
-  .NET 10, construit l'appli dans `programme\` et met à jour le raccourci
-  « Knfx-Hub » du bureau. Ferme Knfx-Hub avant de relancer le `.bat`.
-- **Pour un ami** : `Creer-version-a-partager.bat` fabrique
-  `KnfxHub-a-partager.zip`, une version autonome qui n'a besoin de rien
-  d'installer, pas même .NET.
-
-Il n'y a pas de mise à jour automatique sur PC : une nouvelle version arrive
-sous forme de zip.
+- **Pour jouer** : télécharge `KnfxHub.exe` sur la
+  [page de la dernière version](https://github.com/KnfxHub/Knfx-Hub/releases/latest)
+  et lance-le. Il n'y a rien à installer, pas même .NET. Au premier
+  lancement, Windows peut afficher « Windows a protégé votre ordinateur » :
+  clique sur **Informations complémentaires**, puis **Exécuter quand même**.
+- **Les mises à jour** arrivent toutes seules : la nouvelle version se
+  télécharge en arrière-plan et s'installe quand tu quittes l'appli. Une case
+  dans les réglages permet de les couper.
+- **Pour modifier l'appli** : double-clique sur `Lancer-KnfxHub.bat`. Il
+  vérifie le SDK .NET 10, construit l'appli dans `programme\` et met à jour
+  le raccourci « Knfx-Hub » du bureau.
 
 En ligne de commande :
 
