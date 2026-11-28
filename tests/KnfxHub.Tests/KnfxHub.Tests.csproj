@@ -18,8 +18,6 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\KnfxHub.Core\KnfxHub.Core.csproj" />
     <ProjectReference Include="..\..\src\KnfxHub.Infrastructure\KnfxHub.Infrastructure.csproj" />
-    <!-- The Mac and Linux app, for its composition (MacServicesTests) and its key translation. -->
-    <ProjectReference Include="..\..\src\KnfxHub.Mac\KnfxHub.Mac.csproj" />
   </ItemGroup>
 
   <ItemGroup>

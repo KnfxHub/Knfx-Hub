@@ -1,8 +1,7 @@
 ﻿# KnfxHub - consignes agent
 
-**Sur un Mac ou un PC Linux**, les règles WSL et rtk ci-dessous ne s'appliquent pas : lire
-`docs/superpowers/specs/2026-11-04-macos-design.md` avant tout, puis travailler
-sur la branche `feat/macos`.
+L'appli ne vise que Windows : la version Mac et Linux a été retirée le
+28/11/2026. Les contrôles tournent sur GitHub (`.github/workflows/controle.yml`).
 
 Dépôt .NET 10 sous WSL, binaire Windows. Les règles rtk globales
 (`~/.claude/RTK.md`) s'appliquent, avec les exceptions ci-dessous.

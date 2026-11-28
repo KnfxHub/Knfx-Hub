@@ -20,6 +20,8 @@ namespace KnfxHub.App.Windows;
 /// The configurator: a floating window, above the game windows, that the
 /// shortcut shows or hides. Closing it does not quit the application.
 /// </summary>
+[System.Diagnostics.CodeAnalysis.SuppressMessage(
+    "Design", "CA1001", Justification = "The Event's reader is disposed when the window closes, as a window ends.")]
 public partial class ConfiguratorWindow : Window
 {
     private readonly ConfiguratorViewModel _viewModel;
@@ -154,7 +156,6 @@ public partial class ConfiguratorWindow : Window
         TabGuide.Unchecked += (_, _) =>
         {
             _heightBeforeCatalog = null;
-            _heightBeforeGuides = null;
 
             // Back to the size it had before the Guides tab.
             if (_guidesBase is { } size)
@@ -704,8 +705,6 @@ public partial class ConfiguratorWindow : Window
 
     private double? _heightBeforeCatalog;
 
-    private double? _heightBeforeGuides;
-
     private Size? _originalSize;
 
     private readonly KnfxHub.App.Discord.SwarmsViewModel _swarms = new();
@@ -765,7 +764,6 @@ public partial class ConfiguratorWindow : Window
 
         Width = size.Width;
         Height = size.Height;
-        _heightBeforeGuides = null;
         _heightBeforeCatalog = null;
 
         if (_viewModel.Guides.IsPageShown)

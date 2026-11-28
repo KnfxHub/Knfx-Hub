@@ -751,7 +751,8 @@ public sealed partial class BerriesViewModel : ObservableObject
         }
     }
 
-    private CancellationTokenSource? _searchPause;
+    /// <summary>Bumped on every key: a wait that finds it moved was overtaken.</summary>
+    private int _searchTicket;
 
     /// <summary>
     /// The search waits for a pause in typing before rebuilding the lists:
@@ -761,19 +762,14 @@ public sealed partial class BerriesViewModel : ObservableObject
 
     private async Task FilterSoonAsync()
     {
-        _searchPause?.Cancel();
-        var pause = _searchPause = new CancellationTokenSource();
+        var ticket = ++_searchTicket;
 
-        try
-        {
-            await Task.Delay(220, pause.Token).ConfigureAwait(true);
-        }
-        catch (TaskCanceledException)
-        {
-            return;
-        }
+        await Task.Delay(220).ConfigureAwait(true);
 
-        Filter();
+        if (ticket == _searchTicket)
+        {
+            Filter();
+        }
     }
 
     private void Filter()

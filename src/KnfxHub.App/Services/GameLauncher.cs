@@ -2238,7 +2238,7 @@ public sealed partial class GameLauncher : IAsyncDisposable
         }
         catch (Exception exception) when (exception is not OutOfMemoryException)
         {
-            _logger.LogWarning(exception, "The screens were not lit at startup.");
+            LogScreensNotLit(exception);
         }
     }
 
@@ -2254,7 +2254,7 @@ public sealed partial class GameLauncher : IAsyncDisposable
         }
         catch (Exception exception) when (exception is not OutOfMemoryException)
         {
-            _logger.LogWarning(exception, "The screen of {DeviceId} was not switched off.", deviceId);
+            LogScreenNotOff(exception, deviceId);
         }
     }
 
@@ -2278,7 +2278,7 @@ public sealed partial class GameLauncher : IAsyncDisposable
         }
         catch (Exception exception) when (exception is not OutOfMemoryException)
         {
-            _logger.LogWarning(exception, "The screen of {DeviceId} was not checked after opening.", deviceId);
+            LogScreenNotChecked(exception, deviceId);
         }
     }
 
@@ -2491,7 +2491,7 @@ public sealed partial class GameLauncher : IAsyncDisposable
         }
         catch (Exception exception) when (exception is not OutOfMemoryException)
         {
-            _logger.LogWarning(exception, "Optimizing {DeviceId} failed.", deviceId);
+            LogOptimizeFailed(exception, deviceId);
             return false;
         }
     }
@@ -2553,7 +2553,7 @@ public sealed partial class GameLauncher : IAsyncDisposable
             }
             catch (Exception exception) when (exception is not OutOfMemoryException)
             {
-                _logger.LogWarning(exception, "Restarting {Key} from its title bar failed.", key);
+                LogTitleRestartFailed(exception, key);
             }
         }
     }
@@ -4555,7 +4555,7 @@ public sealed partial class GameLauncher : IAsyncDisposable
                 var monitor = monitors.FirstOrDefault(m =>
                         rect.CenterX >= m.Bounds.X && rect.CenterX < m.Bounds.Right
                         && rect.CenterY >= m.Bounds.Y && rect.CenterY < m.Bounds.Bottom)
-                    ?? monitors.FirstOrDefault();
+                    ?? (monitors.Count > 0 ? monitors[0] : null);
 
                 if (monitor is null)
                 {
@@ -4614,7 +4614,7 @@ public sealed partial class GameLauncher : IAsyncDisposable
                 var monitor = monitors.FirstOrDefault(m =>
                         rect.CenterX >= m.Bounds.X && rect.CenterX < m.Bounds.Right
                         && rect.CenterY >= m.Bounds.Y && rect.CenterY < m.Bounds.Bottom)
-                    ?? monitors.FirstOrDefault();
+                    ?? (monitors.Count > 0 ? monitors[0] : null);
 
                 if (monitor is null)
                 {
@@ -4679,7 +4679,7 @@ public sealed partial class GameLauncher : IAsyncDisposable
         var monitor = monitors.FirstOrDefault(m =>
                 first.CenterX >= m.Bounds.X && first.CenterX < m.Bounds.Right
                 && first.CenterY >= m.Bounds.Y && first.CenterY < m.Bounds.Bottom)
-            ?? monitors.FirstOrDefault();
+            ?? (monitors.Count > 0 ? monitors[0] : null);
 
         if (monitor is null)
         {
@@ -4877,7 +4877,7 @@ public sealed partial class GameLauncher : IAsyncDisposable
         }
         catch (Exception exception) when (exception is not OutOfMemoryException)
         {
-            _logger.LogDebug(exception, "PC game placement skipped.");
+            LogPcPlacementSkipped(exception);
         }
     }
 
@@ -4903,7 +4903,7 @@ public sealed partial class GameLauncher : IAsyncDisposable
             var monitor = monitors.FirstOrDefault(m =>
                     rect.CenterX >= m.Bounds.X && rect.CenterX < m.Bounds.Right
                     && rect.CenterY >= m.Bounds.Y && rect.CenterY < m.Bounds.Bottom)
-                ?? monitors.FirstOrDefault();
+                ?? (monitors.Count > 0 ? monitors[0] : null);
 
             if (monitor is null)
             {
@@ -5048,7 +5048,7 @@ public sealed partial class GameLauncher : IAsyncDisposable
         }
         catch (Exception exception) when (exception is not OutOfMemoryException)
         {
-            _logger.LogWarning(exception, "The PC game could not be started from {Path}.", path);
+            LogPcGameNotStarted(exception, path);
             return PcGameResult.Failed;
         }
     }
@@ -5131,14 +5131,14 @@ public sealed partial class GameLauncher : IAsyncDisposable
                     }
                     catch (Exception exception) when (exception is InvalidOperationException or System.ComponentModel.Win32Exception)
                     {
-                        _logger.LogWarning(exception, "The PC game's process {Id} could not be ended.", process.Id);
+                        LogPcProcessNotEnded(exception, process.Id);
                     }
                 }
             }
         }
         catch (Exception exception) when (exception is not OutOfMemoryException)
         {
-            _logger.LogWarning(exception, "The PC game was not closed with KnfxHub.");
+            LogPcGameNotClosed(exception);
         }
     }
 
@@ -5171,7 +5171,7 @@ public sealed partial class GameLauncher : IAsyncDisposable
         }
         catch (Exception exception) when (exception is not OutOfMemoryException)
         {
-            _logger.LogWarning(exception, "The PC game was not started with KnfxHub.");
+            LogPcGameNotStartedWithHub(exception);
         }
     }
 
@@ -5221,7 +5221,7 @@ public sealed partial class GameLauncher : IAsyncDisposable
         var monitor = monitors.FirstOrDefault(m =>
                 first.CenterX >= m.Bounds.X && first.CenterX < m.Bounds.Right
                 && first.CenterY >= m.Bounds.Y && first.CenterY < m.Bounds.Bottom)
-            ?? monitors.FirstOrDefault();
+            ?? (monitors.Count > 0 ? monitors[0] : null);
 
         if (monitor is null)
         {
@@ -5293,7 +5293,7 @@ public sealed partial class GameLauncher : IAsyncDisposable
         var monitor = monitors.FirstOrDefault(m =>
                 rect.CenterX >= m.Bounds.X && rect.CenterX < m.Bounds.Right
                 && rect.CenterY >= m.Bounds.Y && rect.CenterY < m.Bounds.Bottom)
-            ?? monitors.FirstOrDefault();
+            ?? (monitors.Count > 0 ? monitors[0] : null);
 
         if (monitor is null)
         {
@@ -5914,7 +5914,7 @@ public sealed partial class GameLauncher : IAsyncDisposable
         }
         catch (Exception exception) when (exception is not OutOfMemoryException)
         {
-            _logger.LogDebug(exception, "Place padlock not applied.");
+            LogPadlockNotApplied(exception);
         }
     }
 
@@ -7079,7 +7079,7 @@ public sealed partial class GameLauncher : IAsyncDisposable
     /// the moment of launch. Empty if the user removed it.
     /// </summary>
     /// <summary>False: the window titles carry no shortcut reminder in brackets.</summary>
-    private const bool ShowTitleHint = false;
+    private static bool ShowTitleHint => false;
 
     private async Task<string?> BuildTitleHintAsync(CancellationToken cancellationToken)
     {
@@ -8328,4 +8328,59 @@ public sealed partial class GameLauncher : IAsyncDisposable
         Level = LogLevel.Information,
         Message = "Association rompue avec {device} : ses comptes et ses réglages sont effacés.")]
     private partial void LogDeviceForgotten(string device);
+
+    [LoggerMessage(
+        Level = LogLevel.Warning,
+        Message = "Les écrans ne se sont pas allumés au démarrage.")]
+    private partial void LogScreensNotLit(Exception exception);
+
+    [LoggerMessage(
+        Level = LogLevel.Warning,
+        Message = "L'écran de {DeviceId} ne s'est pas éteint.")]
+    private partial void LogScreenNotOff(Exception exception, string deviceId);
+
+    [LoggerMessage(
+        Level = LogLevel.Warning,
+        Message = "L'écran de {DeviceId} n'a pas été vérifié après l'ouverture.")]
+    private partial void LogScreenNotChecked(Exception exception, string deviceId);
+
+    [LoggerMessage(
+        Level = LogLevel.Warning,
+        Message = "L'optimisation de {DeviceId} a échoué.")]
+    private partial void LogOptimizeFailed(Exception exception, string deviceId);
+
+    [LoggerMessage(
+        Level = LogLevel.Warning,
+        Message = "La relance de {Key} depuis sa barre de titre a échoué.")]
+    private partial void LogTitleRestartFailed(Exception exception, string key);
+
+    [LoggerMessage(
+        Level = LogLevel.Debug,
+        Message = "Placement du jeu PC ignoré.")]
+    private partial void LogPcPlacementSkipped(Exception exception);
+
+    [LoggerMessage(
+        Level = LogLevel.Warning,
+        Message = "Le jeu PC n'a pas pu être lancé depuis {Path}.")]
+    private partial void LogPcGameNotStarted(Exception exception, string path);
+
+    [LoggerMessage(
+        Level = LogLevel.Warning,
+        Message = "Le processus {Id} du jeu PC n'a pas pu être arrêté.")]
+    private partial void LogPcProcessNotEnded(Exception exception, int id);
+
+    [LoggerMessage(
+        Level = LogLevel.Warning,
+        Message = "Le jeu PC n'a pas été fermé avec KnfxHub.")]
+    private partial void LogPcGameNotClosed(Exception exception);
+
+    [LoggerMessage(
+        Level = LogLevel.Warning,
+        Message = "Le jeu PC n'a pas été lancé avec KnfxHub.")]
+    private partial void LogPcGameNotStartedWithHub(Exception exception);
+
+    [LoggerMessage(
+        Level = LogLevel.Debug,
+        Message = "Verrou de position non appliqué.")]
+    private partial void LogPadlockNotApplied(Exception exception);
 }

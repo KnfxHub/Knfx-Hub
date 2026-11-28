@@ -677,4 +677,37 @@
   <data name="Lieu à traduire : {Place}" xml:space="preserve">
     <value>Lugar por traducir: {Place}</value>
   </data>
+  <data name="Les écrans ne se sont pas allumés au démarrage." xml:space="preserve">
+    <value>Las pantallas no se encendieron al arrancar.</value>
+  </data>
+  <data name="L'écran de {DeviceId} ne s'est pas éteint." xml:space="preserve">
+    <value>La pantalla de {DeviceId} no se apagó.</value>
+  </data>
+  <data name="L'écran de {DeviceId} n'a pas été vérifié après l'ouverture." xml:space="preserve">
+    <value>La pantalla de {DeviceId} no se comprobó tras la apertura.</value>
+  </data>
+  <data name="L'optimisation de {DeviceId} a échoué." xml:space="preserve">
+    <value>La optimización de {DeviceId} falló.</value>
+  </data>
+  <data name="La relance de {Key} depuis sa barre de titre a échoué." xml:space="preserve">
+    <value>Reiniciar {Key} desde su barra de título falló.</value>
+  </data>
+  <data name="Placement du jeu PC ignoré." xml:space="preserve">
+    <value>Colocación del juego del PC omitida.</value>
+  </data>
+  <data name="Le jeu PC n'a pas pu être lancé depuis {Path}." xml:space="preserve">
+    <value>El juego del PC no pudo iniciarse desde {Path}.</value>
+  </data>
+  <data name="Le processus {Id} du jeu PC n'a pas pu être arrêté." xml:space="preserve">
+    <value>El proceso {Id} del juego del PC no pudo finalizarse.</value>
+  </data>
+  <data name="Le jeu PC n'a pas été fermé avec KnfxHub." xml:space="preserve">
+    <value>El juego del PC no se cerró con KnfxHub.</value>
+  </data>
+  <data name="Le jeu PC n'a pas été lancé avec KnfxHub." xml:space="preserve">
+    <value>El juego del PC no se inició con KnfxHub.</value>
+  </data>
+  <data name="Verrou de position non appliqué." xml:space="preserve">
+    <value>Bloqueo de posición no aplicado.</value>
+  </data>
 </root>

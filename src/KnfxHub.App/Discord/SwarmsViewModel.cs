@@ -737,6 +737,9 @@ public sealed partial class SwarmsViewModel : ObservableObject, IDisposable
             var stored = JsonSerializer.Deserialize<Stored>(File.ReadAllText(SettingsFile)) ?? new Stored();
             _token = stored.Token.Length == 0 ? string.Empty
                 : Encoding.UTF8.GetString(ProtectedData.Unprotect(Convert.FromBase64String(stored.Token), null, DataProtectionScope.CurrentUser));
+            // The fields, not the properties: loading must not save again
+            // nor read the channels before everything is in place.
+#pragma warning disable MVVMTK0034
             _swarmChannel = stored.Swarm;
             _alphaChannel = stored.Alpha;
             _phenoChannel = stored.Pheno;
@@ -747,6 +750,7 @@ public sealed partial class SwarmsViewModel : ObservableObject, IDisposable
             _showSwarms = stored.ShowSwarms;
             _showAlphas = stored.ShowAlphas;
             _showPhenos = stored.ShowPhenos;
+#pragma warning restore MVVMTK0034
         }
         catch (Exception ex) when (ex is IOException or JsonException or CryptographicException or FormatException or UnauthorizedAccessException)
         {

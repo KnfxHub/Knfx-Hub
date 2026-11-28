@@ -677,4 +677,37 @@
   <data name="Lieu à traduire : {Place}" xml:space="preserve">
     <value>Place to translate: {Place}</value>
   </data>
+  <data name="Les écrans ne se sont pas allumés au démarrage." xml:space="preserve">
+    <value>The screens were not lit at startup.</value>
+  </data>
+  <data name="L'écran de {DeviceId} ne s'est pas éteint." xml:space="preserve">
+    <value>The screen of {DeviceId} was not switched off.</value>
+  </data>
+  <data name="L'écran de {DeviceId} n'a pas été vérifié après l'ouverture." xml:space="preserve">
+    <value>The screen of {DeviceId} was not checked after opening.</value>
+  </data>
+  <data name="L'optimisation de {DeviceId} a échoué." xml:space="preserve">
+    <value>Optimizing {DeviceId} failed.</value>
+  </data>
+  <data name="La relance de {Key} depuis sa barre de titre a échoué." xml:space="preserve">
+    <value>Restarting {Key} from its title bar failed.</value>
+  </data>
+  <data name="Placement du jeu PC ignoré." xml:space="preserve">
+    <value>PC game placement skipped.</value>
+  </data>
+  <data name="Le jeu PC n'a pas pu être lancé depuis {Path}." xml:space="preserve">
+    <value>The PC game could not be started from {Path}.</value>
+  </data>
+  <data name="Le processus {Id} du jeu PC n'a pas pu être arrêté." xml:space="preserve">
+    <value>The PC game's process {Id} could not be ended.</value>
+  </data>
+  <data name="Le jeu PC n'a pas été fermé avec KnfxHub." xml:space="preserve">
+    <value>The PC game was not closed with KnfxHub.</value>
+  </data>
+  <data name="Le jeu PC n'a pas été lancé avec KnfxHub." xml:space="preserve">
+    <value>The PC game was not started with KnfxHub.</value>
+  </data>
+  <data name="Verrou de position non appliqué." xml:space="preserve">
+    <value>Place padlock not applied.</value>
+  </data>
 </root>

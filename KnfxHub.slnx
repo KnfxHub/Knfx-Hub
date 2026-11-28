@@ -3,7 +3,6 @@
     <Project Path="src/KnfxHub.App/KnfxHub.App.csproj" />
     <Project Path="src/KnfxHub.Core/KnfxHub.Core.csproj" />
     <Project Path="src/KnfxHub.Infrastructure/KnfxHub.Infrastructure.csproj" />
-    <Project Path="src/KnfxHub.Mac/KnfxHub.Mac.csproj" />
   </Folder>
   <!-- The launcher and the seven probes are in the solution so that they are
        at least built: outside it, sonde-icone rotted with nobody watching the
