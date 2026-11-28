@@ -4,9 +4,12 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-11-28
+
 ### Changed
 
 - Berries: a click on the "Watering" or "Ready" title switches the column between the time left and the clock time. The choice is kept.
+- Berries: "Ready in:" on two lines, like "Watering in:".
 
 ## [1.1.0] - 2026-11-28
 
