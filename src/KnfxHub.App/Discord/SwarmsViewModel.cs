@@ -441,6 +441,15 @@ public sealed partial class SwarmsViewModel : ObservableObject, IDisposable
                 }
             }
 
+            // One alpha at a time in the game: a second ping is the site
+            // correcting the first, so the newest stays (2026-11-29). Two
+            // were shown together, one of them a ping the site took back.
+            foreach (var replaced in Calls.Where(c => c.Kind == "Alpha").OrderByDescending(c => c.Post.Id).Skip(1).ToList())
+            {
+                _gone.Add(replaced.Post.Id);
+                Calls.Remove(replaced);
+            }
+
             // The same callout posted twice (a short line and a card): one kept, with the end time either gives.
             foreach (var twins in Calls.GroupBy(c => (c.Kind, c.Title)).Where(g => g.Count() > 1).ToList())
             {

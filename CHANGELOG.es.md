@@ -4,6 +4,12 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ## [Unreleased]
 
+## [1.1.3] - 2026-11-29
+
+### Corregido
+
+- Event: un solo alfa a la vez, como en el juego. Un nuevo anuncio de alfa sustituye al anterior, un error que el sitio corrigió.
+
 ## [1.1.2] - 2026-11-28
 
 ### Corregido

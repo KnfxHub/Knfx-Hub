@@ -4,6 +4,12 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
+## [1.1.3] - 2026-11-29
+
+### Fixed
+
+- Event: one alpha at a time, as in the game. A new alpha callout replaces the previous one, a mistake the site corrected.
+
 ## [1.1.2] - 2026-11-28
 
 ### Fixed
