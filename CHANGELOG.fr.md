@@ -4,6 +4,8 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-11-28
+
 ### Ajouté
 
 - Baies : un lien vers PokeMMO Hub, d'où viennent les durées et les récoltes. Les sources sont aussi citées dans le README.

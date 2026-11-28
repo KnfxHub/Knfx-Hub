@@ -4,6 +4,8 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-11-28
+
 ### Added
 
 - Berries: a link to PokeMMO Hub, where the times and yields come from. The sources are also credited in the README.

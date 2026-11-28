@@ -1,10 +1,11 @@
 ﻿# Ship a release
 
-> **Knfx-Hub on the PC (since 1.0.0):** there is no automatic update. The
-> update service is no longer registered by the Windows app, and a new
-> version is handed out as a zip (`Creer-version-a-partager.bat`). What
-> follows still describes the release pipeline, and the Mac build, which
-> keeps its own update check.
+> **Knfx-Hub (since 1.1.0):** Windows only, updated from
+> github.com/KnfxHub/Knfx-Hub. To try a version before the players get it,
+> publish it as a pre-release (`gh release edit vX.Y.Z --draft=false
+> --prerelease`): the application only follows `releases/latest`, which
+> skips pre-releases. Once tried, `gh release edit vX.Y.Z --prerelease=false`
+> hands it to everyone.
 
 KnfxHub updates itself from the repository's releases. The application asks
 for the latest one at startup, downloads it in the background if the

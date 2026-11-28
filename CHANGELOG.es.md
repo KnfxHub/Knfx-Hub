@@ -4,6 +4,8 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-11-28
+
 ### Añadido
 
 - Bayas: un enlace a PokeMMO Hub, de donde vienen los tiempos y las cosechas. Las fuentes también se citan en el README.
