@@ -3300,6 +3300,7 @@ public sealed partial class GameLauncher : IAsyncDisposable
         }
         catch (Exception exception) when (exception is InvalidOperationException or ArgumentException)
         {
+            // Best effort: a failure here changes nothing the player could act on.
             return null;
         }
     }

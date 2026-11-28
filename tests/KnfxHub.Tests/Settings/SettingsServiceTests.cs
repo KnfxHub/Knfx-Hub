@@ -1084,17 +1084,15 @@ public sealed class SettingsServiceTests : IDisposable
     }
 
     [Fact]
-    public async Task L_ecran_eteint_se_demande_et_arrive_jusqu_aux_sessions()
+    public async Task L_ecran_eteint_n_arrive_plus_jusqu_aux_sessions()
     {
-        var before = await _service.GetScrcpyOptionsAsync(CancellationToken.None);
-
-        Assert.False(before.TurnScreenOff);
-
+        // The screens are the bulb's alone: an old setting asking for the
+        // automatic switch-off no longer reaches scrcpy.
         await _service.SetTurnScreenOffAsync(true, CancellationToken.None);
 
         var options = await _service.GetScrcpyOptionsAsync(CancellationToken.None);
 
-        Assert.True(options.TurnScreenOff);
+        Assert.False(options.TurnScreenOff);
     }
 
     [Fact]

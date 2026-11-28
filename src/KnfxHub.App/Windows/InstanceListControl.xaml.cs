@@ -607,6 +607,7 @@ public partial class InstanceListControl : UserControl
         }
         catch (Exception exception) when (exception is not OutOfMemoryException)
         {
+            // Best effort: a failure here changes nothing the player could act on.
             _grabCursor = Cursors.Hand;
         }
 

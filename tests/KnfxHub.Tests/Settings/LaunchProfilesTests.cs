@@ -138,8 +138,8 @@ public class LaunchProfilesTests
         var phrase = LaunchProfiles.Announce(2, StreamQuality.Maximum, GameZoom.Wide, 0, audio: true);
 
         Assert.Equal(
-            "Cette team retiendra les 2 comptes ouverts, la position et la taille de leurs "
-            + "fenêtres, la qualité très haute, la distance éloignée et le son renvoyé sur le "
+            "Ce groupe retiendra les 2 comptes ouverts, la position et la taille de leurs "
+            + "fenêtres, la qualité très haute et le son renvoyé sur le "
             + (OperatingSystem.IsMacOS() ? "Mac." : "PC."),
             phrase);
     }
@@ -147,7 +147,7 @@ public class LaunchProfilesTests
     [Fact]
     public void L_annonce_nomme_le_palier_eleve() =>
         Assert.Contains(
-            "la qualité haute,",
+            "la qualité haute et",
             LaunchProfiles.Announce(1, StreamQuality.Elevated, GameZoom.Normal, 0, audio: false),
             StringComparison.Ordinal);
 
@@ -165,8 +165,8 @@ public class LaunchProfilesTests
     {
         var phrase = LaunchProfiles.Announce(1, StreamQuality.Medium, GameZoom.Normal, 0, audio: false);
 
-        Assert.StartsWith("Cette team retiendra le compte ouvert,", phrase, StringComparison.Ordinal);
-        Assert.Contains("la qualité moyenne, la distance normale", phrase, StringComparison.Ordinal);
+        Assert.StartsWith("Ce groupe retiendra le compte ouvert,", phrase, StringComparison.Ordinal);
+        Assert.Contains("la qualité moyenne et le son", phrase, StringComparison.Ordinal);
     }
 
     [Fact]

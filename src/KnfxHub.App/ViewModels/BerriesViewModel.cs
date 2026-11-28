@@ -550,6 +550,7 @@ public sealed partial class BerriesViewModel : ObservableObject
         }
         catch (Exception exception) when (exception is System.IO.IOException or UnauthorizedAccessException)
         {
+            // Best effort: a failure here changes nothing the player could act on.
             System.Diagnostics.Debug.WriteLine(exception);
         }
         Filter();
@@ -1170,6 +1171,7 @@ public sealed partial class BerriesViewModel : ObservableObject
         }
         catch (Exception exception) when (exception is System.IO.IOException or UnauthorizedAccessException or ArgumentException)
         {
+            // Best effort: a failure here changes nothing the player could act on.
             System.Diagnostics.Debug.WriteLine(exception);
         }
 

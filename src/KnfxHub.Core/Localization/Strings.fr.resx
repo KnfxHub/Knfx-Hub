@@ -3069,4 +3069,10 @@ Un téléphone déjà associé en Wi-Fi revient tout seul.</value>
   <data name="GameSessionMinutes" xml:space="preserve">
     <value>{0}min</value>
   </data>
+  <data name="AllAlreadyOpen" xml:space="preserve">
+    <value>Tout est déjà lancé.</value>
+  </data>
+  <data name="NothingToLaunch" xml:space="preserve">
+    <value>Rien à lancer : tout ce qui est coché est déjà ouvert.</value>
+  </data>
 </root>

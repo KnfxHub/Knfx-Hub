@@ -1503,7 +1503,7 @@ public sealed partial class InstanceListViewModel : ObservableObject
 
         if (closed.Count == 0)
         {
-            ShowBanner("Tout est déjà lancé.");
+            ShowBanner(Strings.Get("AllAlreadyOpen"));
             return;
         }
 

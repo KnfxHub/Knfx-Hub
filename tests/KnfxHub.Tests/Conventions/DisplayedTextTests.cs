@@ -32,7 +32,14 @@ public partial class DisplayedTextTests
     /// The date format reads like text but is meant for <c>ToString</c>,
     /// and it is the displayed culture that translates it.
     /// </summary>
-    private static readonly string[] Tolerees = ["MMMM yyyy", "Français", "Español"];
+    private static readonly string[] Tolerees = ["MMMM yyyy", "Français", "Español", "._adb-tls", "gym-rerun-veteran"];
+
+    /// <summary>
+    /// The berries and the guides speak of the game's French content (the
+    /// berry names, the guides' steps): written in French on purpose, the
+    /// player reads them in French whatever the language (2026-11-28).
+    /// </summary>
+    private static readonly string[] EnFrancais = ["BerriesViewModel.cs", "GuideViewModel.cs"];
 
     [Fact]
     public void Aucune_phrase_en_dur_dans_une_vue_modele()
@@ -44,6 +51,11 @@ public partial class DisplayedTextTests
             "*.cs",
             SearchOption.AllDirectories))
         {
+            if (EnFrancais.Contains(Path.GetFileName(file), StringComparer.Ordinal))
+            {
+                continue;
+            }
+
             var lines = File.ReadAllLines(file);
             var inLogger = false;
 

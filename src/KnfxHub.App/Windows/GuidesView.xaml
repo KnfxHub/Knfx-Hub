@@ -337,7 +337,7 @@
                           <TextBlock Text="{Binding Text}" TextWrapping="Wrap"
                                      Visibility="{Binding IsPlain, Converter={StaticResource BoolToVisibility}}">
                             <TextBlock.Style>
-                              <Style TargetType="TextBlock">
+                              <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
                                 <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
                                 <Setter Property="Grid.Column" Value="1" />
                                 <Style.Triggers>
@@ -503,7 +503,7 @@
                                        TextTrimming="CharacterEllipsis"
                                        Visibility="{Binding Guide.HasCooldown, Converter={StaticResource BoolToVisibility}}">
                               <TextBlock.Style>
-                                <Style TargetType="TextBlock">
+                                <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
                                   <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
                                   <Style.Triggers>
                                     <DataTrigger Binding="{Binding Guide.IsCoolingDown}" Value="True">
@@ -546,7 +546,7 @@
                       <TextBlock Text="{Binding CooldownText}" Margin="0,3,0,0" HorizontalAlignment="Right" FontWeight="SemiBold"
                                  Visibility="{Binding HasCooldown, Converter={StaticResource BoolToVisibility}}">
                         <TextBlock.Style>
-                          <Style TargetType="TextBlock">
+                          <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
                             <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
                             <Style.Triggers>
                               <DataTrigger Binding="{Binding IsCoolingDown}" Value="True">
@@ -742,7 +742,7 @@
                     <TextBlock Grid.Column="1" Text="{loc:T UiFirstPokemon}" Margin="3,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"
                                Foreground="{DynamicResource TextMutedBrush}">
                       <TextBlock.Style>
-                        <Style TargetType="TextBlock">
+                        <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
                           <Setter Property="Visibility" Value="Collapsed" />
                           <Style.Triggers>
                             <MultiDataTrigger>

@@ -79,7 +79,13 @@ public static class PerformanceText
                 MemoryPressure.Moderate => Watch,
                 _ => Bad,
             };
-            Line(text, mark, Strings.Format("PerfMemory", Gigabytes(memory.AvailableBytes), Strings.Get("PerfLevel" + memory.Level)));
+            Line(text, mark, Strings.Format("PerfMemory", Gigabytes(memory.AvailableBytes), Strings.Get(memory.Level switch
+            {
+                MemoryPressure.Normal => "PerfLevelNormal",
+                MemoryPressure.Moderate => "PerfLevelModerate",
+                MemoryPressure.Low => "PerfLevelLow",
+                _ => "PerfLevelCritical",
+            })));
 
             if (mark != Good && !advice.Contains(Strings.Get("PerfAdviceMemory")))
             {

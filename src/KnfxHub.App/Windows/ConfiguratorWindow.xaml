@@ -752,7 +752,7 @@
                             <TextBlock Grid.Column="2" Text="{Binding ShortWater}" VerticalAlignment="Center" HorizontalAlignment="Center"
                                        ToolTip="{Binding WaterText}" ToolTipService.InitialShowDelay="150">
                               <TextBlock.Style>
-                                <Style TargetType="TextBlock">
+                                <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
                                   <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
                                   <Style.Triggers>
                                     <DataTrigger Binding="{Binding WaterTone}" Value="Wait">
@@ -860,7 +860,7 @@
                                     CommandParameter="{Binding}">
                               <TextBlock Text="♥" FontSize="15">
                                 <TextBlock.Style>
-                                  <Style TargetType="TextBlock">
+                                  <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
                                     <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
                                     <Style.Triggers>
                                       <DataTrigger Binding="{Binding IsFavorite}" Value="True">
@@ -1079,7 +1079,7 @@
                       <TextBlock Grid.Column="1" Text="{loc:T UiBerrySearch}" Margin="3,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"
                                  Foreground="{DynamicResource TextMutedBrush}">
                         <TextBlock.Style>
-                          <Style TargetType="TextBlock">
+                          <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
                             <Setter Property="Visibility" Value="Collapsed" />
                             <Style.Triggers>
                               <MultiDataTrigger>

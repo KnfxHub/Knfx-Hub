@@ -1620,7 +1620,7 @@ public sealed partial class ConfiguratorViewModel : ObservableObject
 
         if (rows.Count == 0 && !pc)
         {
-            Instances.ShowBanner("Rien à lancer : tout ce qui est coché est déjà ouvert.");
+            Instances.ShowBanner(Strings.Get("NothingToLaunch"));
             return;
         }
 

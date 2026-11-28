@@ -302,6 +302,7 @@ public sealed partial class DiscordChannelReader : IDisposable
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or JsonException)
         {
+            // Best effort: a failure here changes nothing the player could act on.
             return null;
         }
     }

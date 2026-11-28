@@ -1509,6 +1509,7 @@ public sealed class ScrcpySessionManager : IAsyncDisposable
         }
         catch (Exception exception) when (exception is not OperationCanceledException and not OutOfMemoryException)
         {
+            // Best effort: a failure here changes nothing the player could act on.
             return false;
         }
 
@@ -1525,6 +1526,7 @@ public sealed class ScrcpySessionManager : IAsyncDisposable
         }
         catch (ProcessLaunchException)
         {
+            // Best effort: a failure here changes nothing the player could act on.
             return false;
         }
 

@@ -865,6 +865,7 @@ public sealed class DeviceDiscoveryService : IDisposable
             }
             catch (AdbException)
             {
+                // Best effort: a failure here changes nothing the player could act on.
             }
         }
 
@@ -1165,6 +1166,7 @@ public sealed class DeviceDiscoveryService : IDisposable
         }
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
+            // Best effort: a failure here changes nothing the player could act on.
         }
 
         var memory = await GetMemoryAsync(serial, cancellationToken).ConfigureAwait(false);

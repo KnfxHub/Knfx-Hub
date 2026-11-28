@@ -36,6 +36,7 @@ internal static class BerryToast
         }
         catch (Exception exception) when (exception is not OutOfMemoryException)
         {
+            // Best effort: a failure here changes nothing the player could act on.
             System.Diagnostics.Debug.WriteLine(exception);
             return null;
         }

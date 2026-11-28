@@ -31,7 +31,8 @@ public class GuideParserTests
     {
         var hoenn = GymRerunVeteran.Load().Regions[0].Steps;
 
-        Assert.Equal(GuideStepKind.Swap, hoenn[1].Kind);
-        Assert.Contains(hoenn, s => s.Kind == GuideStepKind.Heal);
+        // A heal now comes before the first swap, as in the guide.
+        Assert.Equal(GuideStepKind.Heal, hoenn[1].Kind);
+        Assert.Equal(GuideStepKind.Swap, hoenn[2].Kind);
     }
 }

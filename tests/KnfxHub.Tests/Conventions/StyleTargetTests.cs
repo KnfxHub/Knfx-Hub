@@ -18,6 +18,12 @@ namespace KnfxHub.Tests.Conventions;
 /// </summary>
 public partial class StyleTargetTests
 {
+    /// <summary>
+    /// An element that derives from the style's type, which WPF accepts:
+    /// the tabs are radio buttons wearing a toggle's style.
+    /// </summary>
+    private static readonly HashSet<(string Element, string Target)> Derived = [("RadioButton", "ToggleButton")];
+
     [Fact]
     public void Chaque_style_nomme_vise_le_type_qui_le_porte()
     {
@@ -47,7 +53,8 @@ public partial class StyleTargetTests
                 // A style we cannot find is defined elsewhere, in the
                 // window itself for instance: we judge only what we see.
                 if (targets.TryGetValue(key, out var target)
-                    && !string.Equals(element, target, StringComparison.Ordinal))
+                    && !string.Equals(element, target, StringComparison.Ordinal)
+                    && !Derived.Contains((element, target)))
                 {
                     wrong.Add($"{Path.GetFileName(file)} : <{element}> porte « {key} », qui vise {target}.");
                 }

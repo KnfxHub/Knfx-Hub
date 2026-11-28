@@ -473,10 +473,11 @@ public class ScrcpyCommandBuilderTests
     }
 
     [Fact]
-    public void Le_titre_commence_par_la_touche_du_compte()
+    public void Le_titre_ne_porte_plus_la_touche_du_compte()
     {
+        // The name alone, asked by the player: the key still works.
         Assert.Equal(
-            "[F2] XSpace  (Ctrl + Tab : fenêtre suivante)",
+            "XSpace  (Ctrl + Tab : fenêtre suivante)",
             ScrcpyCommandBuilder.BuildWindowTitle("XSpace", "Ctrl + Tab : fenêtre suivante", "F2"));
         Assert.Equal("XSpace", ScrcpyCommandBuilder.BuildWindowTitle("XSpace", null, null));
     }
@@ -596,10 +597,10 @@ public class ScrcpyCommandBuilderTests
     public void Le_statut_du_titre_donne_la_batterie_sans_temps_de_jeu()
     {
         Assert.Equal(
-            "batterie 64 %",
+            "🔋 64 %",
             ScrcpyCommandBuilder.BuildTitleStatus(new BatteryReading(64, false, null), new ThermalReading(0, null), false));
         Assert.Equal(
-            "batterie 64 % en charge",
+            "🔋 64 % ⚡",
             ScrcpyCommandBuilder.BuildTitleStatus(new BatteryReading(64, true, null), null, false));
     }
 
@@ -615,13 +616,13 @@ public class ScrcpyCommandBuilderTests
         var battery = new BatteryReading(64, false, null);
 
         Assert.Equal(
-            "batterie 64 % · chauffe · lag",
+            "🔋 64 % · chauffe · lag",
             ScrcpyCommandBuilder.BuildTitleStatus(battery, new ThermalReading(ThermalReading.Throttling, null), true));
         Assert.Equal(
-            "batterie 64 % · surchauffe",
+            "🔋 64 % · surchauffe",
             ScrcpyCommandBuilder.BuildTitleStatus(battery, new ThermalReading(ThermalReading.Severe, null), false));
         Assert.Equal(
-            "batterie 64 %",
+            "🔋 64 %",
             ScrcpyCommandBuilder.BuildTitleStatus(battery, new ThermalReading(1, null), false));
     }
 }
