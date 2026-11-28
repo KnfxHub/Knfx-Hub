@@ -20,10 +20,13 @@ on:
       version:
         description: 'Version, as in Directory.Build.props (1.1.0)'
         required: true
-      prerelease:
-        description: 'Pre-release: only whoever downloads it gets it'
-        type: boolean
-        default: true
+      mode:
+        description: 'draft: seen by the owner alone; prerelease: seen on the page, sent to nobody'
+        type: choice
+        options:
+          - draft
+          - prerelease
+        default: draft
 
 permissions:
   contents: write
@@ -216,7 +219,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.version.outputs.numero }}
-          PRERELEASE: ${{ github.event_name == 'workflow_dispatch' && inputs.prerelease }}
+          MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'draft' }}
         # **As a draft, and that is the antivirus inspection window.**
         # The application queries "/releases/latest", which ignores drafts:
         # nothing reaches anyone until it has been published. That is the only
@@ -230,7 +233,7 @@ jobs:
           # A pre-release is published at once, to be tried: the application
           # follows "/releases/latest", which skips pre-releases. Anything
           # else stays a draft until published by hand.
-          $mode = if ($env:PRERELEASE -eq 'true') { '--prerelease' } else { '--draft' }
+          $mode = if ($env:MODE -eq 'prerelease') { '--prerelease' } else { '--draft' }
 
           gh release create $env:ETIQUETTE `
             publication/KnfxHub.exe `
