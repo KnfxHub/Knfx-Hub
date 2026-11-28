@@ -1,4 +1,4 @@
-namespace KnfxHub.Core.Guides;
+﻿namespace KnfxHub.Core.Guides;
 
 /// <summary>
 /// "Meloetta": the 6-star raid, from Phobos's "Starfall" guide (PDF, English

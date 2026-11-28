@@ -1,4 +1,4 @@
-namespace KnfxHub.Core.Guides;
+﻿namespace KnfxHub.Core.Guides;
 
 /// <summary>
 /// "Dresseur Red": the Chinese guide "斩魄赤" as laid out in the English

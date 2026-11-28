@@ -1,5 +1,5 @@
-﻿using KnfxHub.Core.Adb;
-using KnfxHub.Core.Accounts;
+﻿using KnfxHub.Core.Accounts;
+using KnfxHub.Core.Adb;
 using KnfxHub.Core.Users;
 using KnfxHub.Tests.Fakes;
 

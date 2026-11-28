@@ -1,4 +1,4 @@
-namespace KnfxHub.Core.Berries;
+﻿namespace KnfxHub.Core.Berries;
 
 /// <summary>The five seed flavours a berry is planted from.</summary>
 public enum Seed

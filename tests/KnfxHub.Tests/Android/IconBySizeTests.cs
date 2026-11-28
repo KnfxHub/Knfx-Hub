@@ -1,4 +1,4 @@
-using KnfxHub.Core.Android;
+﻿using KnfxHub.Core.Android;
 
 namespace KnfxHub.Tests.Android;
 

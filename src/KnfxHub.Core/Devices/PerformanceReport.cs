@@ -1,4 +1,4 @@
-namespace KnfxHub.Core.Devices;
+﻿namespace KnfxHub.Core.Devices;
 
 /// <summary>
 /// One tablet's performance test: how fast it answers, how busy its

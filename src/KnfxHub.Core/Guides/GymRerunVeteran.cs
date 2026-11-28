@@ -1,4 +1,4 @@
-namespace KnfxHub.Core.Guides;
+﻿namespace KnfxHub.Core.Guides;
 
 /// <summary>
 /// The player's own run, "Gym Rerun 6 Pillars - Vétéran", written by Knifx

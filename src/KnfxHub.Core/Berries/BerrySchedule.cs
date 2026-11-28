@@ -1,4 +1,4 @@
-namespace KnfxHub.Core.Berries;
+﻿namespace KnfxHub.Core.Berries;
 
 /// <summary>Where a planted berry stands at a given moment.</summary>
 public enum BerryState

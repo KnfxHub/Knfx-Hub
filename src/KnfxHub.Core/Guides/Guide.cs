@@ -1,4 +1,4 @@
-namespace KnfxHub.Core.Guides;
+﻿namespace KnfxHub.Core.Guides;
 
 /// <summary>A written run: what it needs, the team, then the regions in order.</summary>
 public sealed record Guide(

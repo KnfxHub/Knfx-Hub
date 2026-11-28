@@ -1,7 +1,7 @@
-﻿using KnfxHub.Core.Adb;
+﻿using KnfxHub.Core.Accounts;
+using KnfxHub.Core.Adb;
 using KnfxHub.Core.Android;
 using KnfxHub.Core.Devices;
-using KnfxHub.Core.Accounts;
 using KnfxHub.Core.Users;
 using KnfxHub.Tests.Fakes;
 

@@ -1,4 +1,4 @@
-namespace KnfxHub.Core.Berries;
+﻿namespace KnfxHub.Core.Berries;
 
 /// <summary>
 /// What each berry does when held or used, as in the 5th-generation games

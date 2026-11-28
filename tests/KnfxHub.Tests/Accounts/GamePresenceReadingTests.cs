@@ -1,6 +1,6 @@
-﻿using KnfxHub.Core.Adb;
+﻿using KnfxHub.Core.Accounts;
+using KnfxHub.Core.Adb;
 using KnfxHub.Core.Devices;
-using KnfxHub.Core.Accounts;
 
 namespace KnfxHub.Tests.Accounts;
 

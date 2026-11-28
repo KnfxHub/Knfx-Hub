@@ -1,4 +1,4 @@
-using KnfxHub.Core.Guides;
+﻿using KnfxHub.Core.Guides;
 
 namespace KnfxHub.Tests.Guides;
 

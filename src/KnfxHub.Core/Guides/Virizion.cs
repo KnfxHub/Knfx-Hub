@@ -1,4 +1,4 @@
-namespace KnfxHub.Core.Guides;
+﻿namespace KnfxHub.Core.Guides;
 
 /// <summary>
 /// "Viridium": the 6-star raid, from "Bird Up 3.0" by Jejgunz (The Council),

@@ -1,4 +1,4 @@
-using KnfxHub.Core.Discord;
+﻿using KnfxHub.Core.Discord;
 
 namespace KnfxHub.Tests.Discord;
 

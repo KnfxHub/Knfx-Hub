@@ -1,4 +1,4 @@
-namespace KnfxHub.Core.Guides;
+﻿namespace KnfxHub.Core.Guides;
 
 /// <summary>
 /// "Heatran": the 6-star raid, from "Cloud Five" v0.74 by Cadoiz (The

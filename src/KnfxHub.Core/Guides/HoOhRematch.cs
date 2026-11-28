@@ -1,4 +1,4 @@
-namespace KnfxHub.Core.Guides;
+﻿namespace KnfxHub.Core.Guides;
 
 /// <summary>
 /// "Ho-Oh Rematch": Biel's guide on the PokeMMO forum (topic 186374),

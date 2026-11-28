@@ -1,4 +1,4 @@
-namespace KnfxHub.Core.Guides;
+﻿namespace KnfxHub.Core.Guides;
 
 /// <summary>
 /// "Terrakium": the 6-star raid, from "Lucid Clay" by Jejgunz, Chaz,

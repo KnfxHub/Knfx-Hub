@@ -1,4 +1,4 @@
-namespace KnfxHub.Core.Guides;
+﻿namespace KnfxHub.Core.Guides;
 
 /// <summary>
 /// "Cobaltium": the 6-star raid, from "GOAT of All Time" by Jejgunz

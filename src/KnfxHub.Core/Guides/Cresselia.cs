@@ -1,4 +1,4 @@
-namespace KnfxHub.Core.Guides;
+﻿namespace KnfxHub.Core.Guides;
 
 /// <summary>
 /// "Cresselia": the 6-star raid, from "The Three Musketeers" v2.1 by Cadoiz

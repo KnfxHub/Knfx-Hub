@@ -1,4 +1,4 @@
-namespace KnfxHub.Core.Guides;
+﻿namespace KnfxHub.Core.Guides;
 
 /// <summary>One guide on offer: what the list shows, and how to read it.</summary>
 /// <remarks>
