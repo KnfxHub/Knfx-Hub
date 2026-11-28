@@ -2923,7 +2923,7 @@ A phone already paired over Wi-Fi comes back on its own.</value>
     <value>Watering</value>
   </data>
   <data name="UiWateringTip" xml:space="preserve">
-    <value>Blue: the time from which to water. Orange: water before this time. Red: late. The countdown shows on hover.</value>
+    <value>Click to switch between the time left and the clock time. Blue: from when to water. Orange: before when to water. Red: late.</value>
   </data>
   <data name="UiStatus" xml:space="preserve">
     <value>Status</value>
@@ -3062,5 +3062,8 @@ A phone already paired over Wi-Fi comes back on its own.</value>
   </data>
   <data name="UiBerriesSource" xml:space="preserve">
     <value>Times and yields: PokeMMO Hub</value>
+  </data>
+  <data name="UiReadyTip" xml:space="preserve">
+    <value>Click to switch between the time left and the clock time.</value>
   </data>
 </root>

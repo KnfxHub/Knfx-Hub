@@ -4,6 +4,10 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ## [Unreleased]
 
+### Cambiado
+
+- Bayas: un clic en el título «Riego» o «Lista» pasa la columna del tiempo restante a la hora, y al revés. La elección se guarda.
+
 ## [1.1.0] - 2026-11-28
 
 ### Añadido

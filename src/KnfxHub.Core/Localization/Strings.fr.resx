@@ -2923,7 +2923,7 @@ Un téléphone déjà associé en Wi-Fi revient tout seul.</value>
     <value>Arrosage</value>
   </data>
   <data name="UiWateringTip" xml:space="preserve">
-    <value>Bleu : l'heure à partir de laquelle arroser. Orange : arroser avant cette heure. Rouge : en retard. Le compte à rebours s'affiche au survol.</value>
+    <value>Clique pour passer du temps restant à l'heure. Bleu : à partir de quand arroser. Orange : avant quand arroser. Rouge : en retard.</value>
   </data>
   <data name="UiStatus" xml:space="preserve">
     <value>Statut</value>
@@ -3062,5 +3062,8 @@ Un téléphone déjà associé en Wi-Fi revient tout seul.</value>
   </data>
   <data name="UiBerriesSource" xml:space="preserve">
     <value>Durées et récoltes : PokeMMO Hub</value>
+  </data>
+  <data name="UiReadyTip" xml:space="preserve">
+    <value>Clique pour passer du temps restant à l'heure.</value>
   </data>
 </root>

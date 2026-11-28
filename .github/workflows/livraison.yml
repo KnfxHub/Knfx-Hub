@@ -12,6 +12,18 @@ on:
   push:
     tags:
       - 'v*'
+  # Or by hand, from the Actions tab: "Run workflow", the version, and
+  # whether it is a pre-release to try before the players get it. The
+  # release then creates its own tag (2026-11-28).
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version, as in Directory.Build.props (1.1.0)'
+        required: true
+      prerelease:
+        description: 'Pre-release: only whoever downloads it gets it'
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -24,6 +36,8 @@ jobs:
     # context. Empty, the signing step is skipped.
     env:
       SIGNING_COMMAND: ${{ secrets.SIGNING_COMMAND }}
+      # The tag: the one pushed, or the one the hand-run release creates.
+      ETIQUETTE: ${{ github.event_name == 'workflow_dispatch' && format('v{0}', inputs.version) || github.ref_name }}
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -40,8 +54,6 @@ jobs:
       - name: Version carried by the tag
         id: version
         shell: pwsh
-        env:
-          ETIQUETTE: ${{ github.ref_name }}
         run: |
           $version = $env:ETIQUETTE -replace '^v', ''
 
@@ -203,8 +215,8 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-          ETIQUETTE: ${{ github.ref_name }}
           VERSION: ${{ steps.version.outputs.numero }}
+          PRERELEASE: ${{ github.event_name == 'workflow_dispatch' && inputs.prerelease }}
         # **As a draft, and that is the antivirus inspection window.**
         # The application queries "/releases/latest", which ignores drafts:
         # nothing reaches anyone until it has been published. That is the only
@@ -214,13 +226,20 @@ jobs:
         #
         # Publishing is then one line, recorded in docs/LIVRAISON.md:
         # gh release edit <tag> --draft=false
-        run: >
-          gh release create $env:ETIQUETTE
-          publication/KnfxHub.exe
-          publication/KnfxHub.exe.sha256
-          notes.en.md
-          notes.fr.md
-          notes.es.md
-          --title "KnfxHub $env:VERSION"
-          --notes-file corps.md
-          --draft
+        shell: pwsh
+        run: |
+          # A pre-release is published at once, to be tried: the application
+          # follows "/releases/latest", which skips pre-releases. Anything
+          # else stays a draft until published by hand.
+          $mode = if ($env:PRERELEASE -eq 'true') { '--prerelease' } else { '--draft' }
+
+          gh release create $env:ETIQUETTE `
+            publication/KnfxHub.exe `
+            publication/KnfxHub.exe.sha256 `
+            notes.en.md `
+            notes.fr.md `
+            notes.es.md `
+            --target $env:GITHUB_SHA `
+            --title "KnfxHub $env:VERSION" `
+            --notes-file corps.md `
+            $mode

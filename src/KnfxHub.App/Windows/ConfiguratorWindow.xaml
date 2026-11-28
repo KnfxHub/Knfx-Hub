@@ -630,17 +630,30 @@
 
                     <Grid Margin="0,0,0,4">
                       <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="160" />
-                        <ColumnDefinition Width="88" />
-                        <ColumnDefinition Width="80" />
-                        <ColumnDefinition Width="76" />
+                        <ColumnDefinition Width="150" />
+                        <ColumnDefinition Width="84" />
+                        <ColumnDefinition Width="92" />
+                        <ColumnDefinition Width="86" />
                         <ColumnDefinition Width="124" />
                       </Grid.ColumnDefinitions>
                       <TextBlock Text="{loc:T UiBerry}" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" Margin="24,0,0,0" />
                       <TextBlock Grid.Column="1" Text="{loc:T UiStatus}" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" HorizontalAlignment="Center" />
-                      <TextBlock Grid.Column="2" Text="{loc:T UiWatering}" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" HorizontalAlignment="Center"
-                                 ToolTip="{loc:T UiWateringTip}" />
-                      <TextBlock Grid.Column="3" Text="{loc:T UiReady}" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" HorizontalAlignment="Center" />
+                      <!-- A click on either title switches its column between a
+                           countdown and a clock time (2026-11-28). -->
+                      <TextBlock Grid.Column="2" Text="{Binding WaterHeader}" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}"
+                                 HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" Cursor="Hand" Background="Transparent"
+                                 ToolTip="{loc:T UiWateringTip}">
+                        <TextBlock.InputBindings>
+                          <MouseBinding Gesture="LeftClick" Command="{Binding ToggleWaterClockCommand}" />
+                        </TextBlock.InputBindings>
+                      </TextBlock>
+                      <TextBlock Grid.Column="3" Text="{Binding ReadyHeader}" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}"
+                                 HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" Cursor="Hand" Background="Transparent"
+                                 ToolTip="{loc:T UiReadyTip}">
+                        <TextBlock.InputBindings>
+                          <MouseBinding Gesture="LeftClick" Command="{Binding ToggleReadyClockCommand}" />
+                        </TextBlock.InputBindings>
+                      </TextBlock>
                       <TextBlock Grid.Column="4" Text="{loc:T UiActions}" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" HorizontalAlignment="Center" />
                     </Grid>
 
@@ -649,10 +662,10 @@
                         <DataTemplate>
                           <Grid Margin="0,4,0,2">
                             <Grid.ColumnDefinitions>
-                              <ColumnDefinition Width="160" />
-                              <ColumnDefinition Width="88" />
-                              <ColumnDefinition Width="80" />
-                              <ColumnDefinition Width="76" />
+                              <ColumnDefinition Width="150" />
+                              <ColumnDefinition Width="84" />
+                              <ColumnDefinition Width="92" />
+                              <ColumnDefinition Width="86" />
                               <ColumnDefinition Width="124" />
                             </Grid.ColumnDefinitions>
                             <Grid.RowDefinitions>
@@ -750,7 +763,7 @@
                             <!-- The watering timer (2026-11-28): grey while it waits for
                                  its window, orange once it is time, red when late. -->
                             <TextBlock Grid.Column="2" Text="{Binding ShortWater}" VerticalAlignment="Center" HorizontalAlignment="Center"
-                                       ToolTip="{Binding WaterText}" ToolTipService.InitialShowDelay="150">
+>
                               <TextBlock.Style>
                                 <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
                                   <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
@@ -771,8 +784,7 @@
                               </TextBlock.Style>
                             </TextBlock>
                             <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
-                              <TextBlock Text="{Binding ShortReady}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" ToolTip="{Binding ReadyText}"
-                                         ToolTipService.InitialShowDelay="150" />
+                              <TextBlock Text="{Binding ShortReady}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" />
                             </StackPanel>
                             <StackPanel Grid.Column="4" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
                               <!-- Plant again: a sprout. -->

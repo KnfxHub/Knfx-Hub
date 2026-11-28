@@ -4,6 +4,10 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ## [Unreleased]
 
+### Modifié
+
+- Baies : un clic sur le titre « Arrosage » ou « Prête » passe la colonne du temps restant à l'heure, et inversement. Le choix est gardé.
+
 ## [1.1.0] - 2026-11-28
 
 ### Ajouté

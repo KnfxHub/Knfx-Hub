@@ -301,6 +301,12 @@ public sealed class AppSettingsDocument
     /// <summary>The plots there are to fill: Unys's 156, shared between the berries of the list.</summary>
     public int BerryPlots { get; set; } = 156;
 
+    /// <summary>The Watering column as a clock time ("Arroser à :") rather than a countdown.</summary>
+    public bool BerryWaterClock { get; set; }
+
+    /// <summary>The Ready column as a clock time ("Prête à :") rather than a countdown.</summary>
+    public bool BerryReadyClock { get; set; }
+
     // Hotkeys
     public List<StoredHotkey> Hotkeys { get; set; } = [];
 }

@@ -465,10 +465,10 @@ public sealed partial class BerryPlotViewModel : ObservableObject
             return;
         }
 
-        // The cells show the clock time, the tooltips the live countdown
-        // (2026-11-28): the other way round before.
+        // A countdown or a clock time, as the column's title was clicked
+        // (2026-11-28); the tooltip says the other one.
         ShortReady = State != BerryState.Ready
-            ? $"{ready.ToLocalTime():HH:mm}"
+            ? ReadyClock ? $"{ready.ToLocalTime():HH:mm}" : Countdown(ready - now)
             : now < by ? $"avant {by.ToLocalTime():HH:mm}" : "⚠ en retard";
 
         ReadyText = State != BerryState.Ready
@@ -483,9 +483,9 @@ public sealed partial class BerryPlotViewModel : ObservableObject
         {
             BerryState.Ready => ("--:--", "None"),
             BerryState.NeedsWater when now > water => ("⚠ en retard", "Late"),
-            BerryState.NeedsWater => ($"avant {water.ToLocalTime():HH:mm}", "Now"),
+            BerryState.NeedsWater => (WaterClock ? $"avant {water.ToLocalTime():HH:mm}" : Countdown(water - now), "Now"),
             _ when water >= ready => ("--:--", "None"),
-            _ => ($"{from.ToLocalTime():HH:mm}", "Wait"),
+            _ => (WaterClock ? $"{from.ToLocalTime():HH:mm}" : Countdown(from - now), "Wait"),
         };
 
         WaterText = State switch
@@ -497,6 +497,12 @@ public sealed partial class BerryPlotViewModel : ObservableObject
             _ => $"💧 Arroser dans {Countdown(from - now)}, jusqu'à {water.ToLocalTime():HH:mm}",
         };
     }
+
+    /// <summary>The Watering column as a clock time, shared by every line.</summary>
+    internal static bool WaterClock { get; set; }
+
+    /// <summary>The Ready column as a clock time, shared by every line.</summary>
+    internal static bool ReadyClock { get; set; }
 
     /// <summary>The ready cell's live countdown, down to the second: "9:40:12".</summary>
     internal static string Countdown(TimeSpan span)
@@ -535,8 +541,16 @@ public sealed partial class BerriesViewModel : ObservableObject
     private List<BerryPlotSetting> _plots = [];
     private readonly List<string> _favoriteOrder = [];
 
-    public BerriesViewModel(Func<List<BerryPlotSetting>, Task> save, Func<List<string>, Task> saveFavorites, Func<bool, Task> saveWaterOnPlant, Func<int, Task> savePlantsEach)
+    private readonly Func<bool, bool, Task> _saveClocks;
+
+    public BerriesViewModel(
+        Func<List<BerryPlotSetting>, Task> save,
+        Func<List<string>, Task> saveFavorites,
+        Func<bool, Task> saveWaterOnPlant,
+        Func<int, Task> savePlantsEach,
+        Func<bool, bool, Task> saveClocks)
     {
+        _saveClocks = saveClocks;
         _savePlantsEach = savePlantsEach;
         _save = save;
         _saveFavorites = saveFavorites;
@@ -862,6 +876,42 @@ public sealed partial class BerriesViewModel : ObservableObject
 
         // The list of every berry opens by itself while nothing is planted.
         IsCatalogShown = Plots.Count == 0;
+    }
+
+    /// <summary>"Arrosage dans :" over countdowns, "Arroser à :" over clock times.</summary>
+    public string WaterHeader => BerryPlotViewModel.WaterClock ? "Arroser à :" : "Arrosage dans :";
+
+    /// <summary>"Prête dans :" over countdowns, "Prête à :" over clock times.</summary>
+    public string ReadyHeader => BerryPlotViewModel.ReadyClock ? "Prête à :" : "Prête dans :";
+
+    /// <summary>Restores the two columns' choice, saved with the settings.</summary>
+    public void RestoreClocks(bool water, bool ready)
+    {
+        BerryPlotViewModel.WaterClock = water;
+        BerryPlotViewModel.ReadyClock = ready;
+        OnPropertyChanged(nameof(WaterHeader));
+        OnPropertyChanged(nameof(ReadyHeader));
+        Tick();
+    }
+
+    /// <summary>A click on the Watering title: countdown or clock time, the player's choice.</summary>
+    [RelayCommand]
+    private void ToggleWaterClock()
+    {
+        BerryPlotViewModel.WaterClock = !BerryPlotViewModel.WaterClock;
+        OnPropertyChanged(nameof(WaterHeader));
+        Tick();
+        _ = _saveClocks(BerryPlotViewModel.WaterClock, BerryPlotViewModel.ReadyClock);
+    }
+
+    /// <summary>A click on the Ready title, the same.</summary>
+    [RelayCommand]
+    private void ToggleReadyClock()
+    {
+        BerryPlotViewModel.ReadyClock = !BerryPlotViewModel.ReadyClock;
+        OnPropertyChanged(nameof(ReadyHeader));
+        Tick();
+        _ = _saveClocks(BerryPlotViewModel.WaterClock, BerryPlotViewModel.ReadyClock);
     }
 
     /// <summary>The clock: refreshes the cooldowns and says what has just come due.</summary>

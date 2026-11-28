@@ -49,7 +49,11 @@ public sealed partial class ConfiguratorViewModel : ObservableObject
     {
         Instances = instances;
         Guides = new GuidesViewModel(done => SaveAsync(s => s.GuidesDone = done));
-        Berries = new BerriesViewModel(plots => SaveAsync(s => s.Berries = plots), favorites => SaveAsync(s => s.BerryFavorites = favorites), water => SaveAsync(s => s.BerryWaterOnPlant = water), each => SaveAsync(s => s.BerryPlots = each));
+        Berries = new BerriesViewModel(plots => SaveAsync(s => s.Berries = plots), favorites => SaveAsync(s => s.BerryFavorites = favorites), water => SaveAsync(s => s.BerryWaterOnPlant = water), each => SaveAsync(s => s.BerryPlots = each), (water, ready) => SaveAsync(s =>
+        {
+            s.BerryWaterClock = water;
+            s.BerryReadyClock = ready;
+        }));
         Instances.RunningStateRefreshed += (_, _) => RaiseSelectionShown();
         _settings = settings;
         _launcher = launcher;
@@ -883,6 +887,7 @@ public sealed partial class ConfiguratorViewModel : ObservableObject
             Guides.Restore(settings.GuidesDone, settings.GuideDone);
             Berries.Restore(settings.Berries, settings.BerryFavorites);
             Berries.PlantsEach = Math.Clamp(settings.BerryPlots, 1, 999);
+            Berries.RestoreClocks(settings.BerryWaterClock, settings.BerryReadyClock);
             PcGamePath = string.IsNullOrWhiteSpace(settings.PcGamePath)
                 ? GameLauncher.DetectPcGamePath() ?? string.Empty
                 : settings.PcGamePath;

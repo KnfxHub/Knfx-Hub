@@ -2923,7 +2923,7 @@ Un teléfono ya vinculado por Wi-Fi vuelve solo.</value>
     <value>Riego</value>
   </data>
   <data name="UiWateringTip" xml:space="preserve">
-    <value>Azul: la hora a partir de la cual regar. Naranja: regar antes de esa hora. Rojo: con retraso. La cuenta atrás se muestra al pasar el ratón.</value>
+    <value>Haz clic para pasar del tiempo restante a la hora. Azul: desde cuándo regar. Naranja: antes de cuándo regar. Rojo: con retraso.</value>
   </data>
   <data name="UiStatus" xml:space="preserve">
     <value>Estado</value>
@@ -3062,5 +3062,8 @@ Un teléfono ya vinculado por Wi-Fi vuelve solo.</value>
   </data>
   <data name="UiBerriesSource" xml:space="preserve">
     <value>Tiempos y cosechas: PokeMMO Hub</value>
+  </data>
+  <data name="UiReadyTip" xml:space="preserve">
+    <value>Haz clic para pasar del tiempo restante a la hora.</value>
   </data>
 </root>
