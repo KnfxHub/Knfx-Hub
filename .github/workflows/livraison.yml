@@ -226,7 +226,6 @@ jobs:
         #
         # Publishing is then one line, recorded in docs/LIVRAISON.md:
         # gh release edit <tag> --draft=false
-        shell: pwsh
         run: |
           # A pre-release is published at once, to be tried: the application
           # follows "/releases/latest", which skips pre-releases. Anything
