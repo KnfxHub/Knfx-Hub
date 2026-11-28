@@ -1107,7 +1107,7 @@ On a {0} device, the manual copy goes through: {1}.</value>
     <value>PokeMMO on the PC</value>
   </data>
   <data name="ActionPcGameDetail" xml:space="preserve">
-    <value>Brings the PokeMMO game running on this PC to the front, as F1 to F8 do for the tablets. Does nothing while it is not open.</value>
+    <value>Brings the PokeMMO game running on this PC to the front, as F1 to F4 do for the tablets. Does nothing while it is not open.</value>
   </data>
   <data name="ActionScreenOff" xml:space="preserve">
     <value>Phone screen off or on</value>

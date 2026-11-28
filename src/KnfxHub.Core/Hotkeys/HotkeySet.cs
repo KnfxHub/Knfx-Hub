@@ -28,10 +28,6 @@ public sealed class HotkeySet
         [HotkeyAction.Account2] = Bind(HotkeyAction.Account2, VirtualKeys.F1 + 1, HotkeyModifiers.None),
         [HotkeyAction.Account3] = Bind(HotkeyAction.Account3, VirtualKeys.F1 + 2, HotkeyModifiers.None),
         [HotkeyAction.Account4] = Bind(HotkeyAction.Account4, VirtualKeys.F1 + 3, HotkeyModifiers.None),
-        [HotkeyAction.Account5] = Bind(HotkeyAction.Account5, VirtualKeys.F5, HotkeyModifiers.None),
-        [HotkeyAction.Account6] = Bind(HotkeyAction.Account6, VirtualKeys.F5 + 1, HotkeyModifiers.None),
-        [HotkeyAction.Account7] = Bind(HotkeyAction.Account7, VirtualKeys.F5 + 2, HotkeyModifiers.None),
-        [HotkeyAction.Account8] = Bind(HotkeyAction.Account8, VirtualKeys.F5 + 3, HotkeyModifiers.None),
 
         // F9, right after the tablets' keys. A player who already gave it to
         // another action keeps it there: the PC game is then left without one.
@@ -69,7 +65,7 @@ public sealed class HotkeySet
     /// the eighth line or when the player removed the key.
     /// </summary>
     public string? AccountKeyText(int line) =>
-        line is >= 0 and < 8 && For(HotkeyAction.Account1 + line) is { IsAssigned: true } binding
+        line is >= 0 and < 4 && For(HotkeyAction.Account1 + line) is { IsAssigned: true } binding
             ? binding.DisplayText
             : null;
 
@@ -170,6 +166,12 @@ public sealed class HotkeySet
     /// duplicate entries are replaced with the default value: a file
     /// edited by hand must not make the application unusable.
     /// </summary>
+    /// <summary>
+    /// Windows 5 to 8, taken out on 2026-11-28: four tablets at most, and F5
+    /// to F8 went back to the game. A saved one is dropped as it is read.
+    /// </summary>
+    public static bool IsRetired(HotkeyAction action) => action is >= HotkeyAction.Account5 and <= HotkeyAction.Account8;
+
     public static HotkeySet FromBindings(IEnumerable<HotkeyBinding>? bindings)
     {
         var result = new Dictionary<HotkeyAction, HotkeyBinding>();
@@ -179,7 +181,7 @@ public sealed class HotkeySet
         {
             // Never saved: from a hand-edited file, it would hold Escape
             // away from the game at all times.
-            if (result.ContainsKey(binding.Action) || binding.Action == HotkeyAction.LeaveFullscreen)
+            if (result.ContainsKey(binding.Action) || binding.Action == HotkeyAction.LeaveFullscreen || IsRetired(binding.Action))
             {
                 continue;
             }

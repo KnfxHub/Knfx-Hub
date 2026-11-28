@@ -1107,7 +1107,7 @@ En un dispositivo {0}, la copia manual se hace por: {1}.</value>
     <value>Juego PokeMMO del PC</value>
   </data>
   <data name="ActionPcGameDetail" xml:space="preserve">
-    <value>Pone en primer plano el juego PokeMMO abierto en este PC, como F1 a F8 con las tabletas. No hace nada mientras no está abierto.</value>
+    <value>Pone en primer plano el juego PokeMMO abierto en este PC, como F1 a F4 con las tabletas. No hace nada mientras no está abierto.</value>
   </data>
   <data name="ActionScreenOff" xml:space="preserve">
     <value>Apagar o encender la pantalla</value>

@@ -32,7 +32,7 @@ public static class HotkeyLayout
         [
             [HotkeyAction.NextInstance],
             [HotkeyAction.PreviousInstance],
-            Run(HotkeyAction.Account1, HotkeyAction.Account8),
+            Run(HotkeyAction.Account1, HotkeyAction.Account4),
             [HotkeyAction.PcGame],
         ]),
         (HotkeySection.Arranging,

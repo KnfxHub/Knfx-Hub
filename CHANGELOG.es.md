@@ -16,6 +16,7 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ### Cambiado
 
+- Atajos: «Ventanas 1 a 4» en lugar de 1 a 8. Knfx-Hub ya no ocupa F5 a F8.
 - Event: los enjambres y los alfas vienen ahora de pokemmotools.org. Ya no hay bot ni clave de Discord que configurar: la pestaña funciona sola, para todos los jugadores. Se quitan los fenómenos y se borra de los ajustes la antigua clave del bot.
 - El repositorio es ahora github.com/KnfxHub/Knfx-Hub: actualizaciones automáticas y botón «Informar de un problema» activos.
 - Bayas: las columnas Riego y Lista muestran la hora (regar desde, lista a las). La cuenta atrás pasa a la burbuja de ayuda.

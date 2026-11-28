@@ -16,6 +16,7 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ### Modifié
 
+- Raccourcis : « Fenêtres 1 à 4 » au lieu de 1 à 8. F5 à F8 ne sont plus pris par Knfx-Hub.
 - Event : les essaims et les alphas viennent maintenant de pokemmotools.org. Plus de bot ni de clé Discord à régler : l'onglet marche tout seul, pour tous les joueurs. Les phénos sont retirés, et l'ancienne clé du bot est effacée des réglages.
 - Le dépôt est maintenant github.com/KnfxHub/Knfx-Hub : mises à jour automatiques et bouton « Signaler un problème » actifs.
 - Baies : les colonnes Arrosage et Prête affichent l'heure (arroser à partir de, prête à). Le compte à rebours qui défile passe dans l'infobulle.

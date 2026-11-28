@@ -16,6 +16,7 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ### Changed
 
+- Shortcuts: "Windows 1 to 4" instead of 1 to 8. F5 to F8 are no longer taken by Knfx-Hub.
 - Event: swarms and alphas now come from pokemmotools.org. No Discord bot or key to set any more: the tab works on its own, for every player. Phenos are removed, and the old bot key is erased from the settings.
 - The repository is now github.com/KnfxHub/Knfx-Hub: automatic updates and the "Report a problem" button are on.
 - Berries: the Watering and Ready columns show the clock time (water from, ready at). The running countdown moves to the tooltip.

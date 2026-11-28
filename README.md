@@ -41,8 +41,8 @@ La barre du haut garde quatre onglets toujours visibles.
   à la souris. Les flèches déplacent toutes les fenêtres, ou une seule, par
   pas de 2 à 16 pixels.
 - PokeMMO PC est mis à sa place dès que sa fenêtre apparaît.
-- Raccourcis globaux modifiables : fenêtre suivante ou précédente, compte 1 à 8
-  (`F1`…`F8`), jeu PokeMMO du PC (`F9`), replacer, tailles, plein écran, éteindre l'écran de la
+- Raccourcis globaux modifiables : fenêtre suivante ou précédente, fenêtre 1 à 4
+  (`F1`…`F4`), jeu PokeMMO du PC (`F9`), replacer, tailles, plein écran, éteindre l'écran de la
   tablette, afficher ou masquer le panneau, quitter. Ils marchent quand une
   fenêtre de Knfx-Hub ou le jeu PokeMMO du PC est au premier plan.
 
