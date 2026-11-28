@@ -864,14 +864,6 @@ public partial class ConfiguratorWindow : Window
     }
 
 
-    /// <summary>The Event bot's key goes from the password box to the model, then the box is emptied.</summary>
-    private void OnSaveEvent(object sender, RoutedEventArgs e)
-    {
-        _swarms.NewToken = EventTokenBox.Password;
-        EventTokenBox.Clear();
-        _swarms.SaveSettingsCommand.Execute(null);
-    }
-
     /// <summary>The player's own notification sound: a .wav or .mp3 file from this PC.</summary>
     private void OnPickSound(object sender, RoutedEventArgs e)
     {

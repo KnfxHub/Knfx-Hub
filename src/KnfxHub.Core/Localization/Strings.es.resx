@@ -2850,9 +2850,6 @@ Un teléfono ya vinculado por Wi-Fi vuelve solo.</value>
   <data name="UiEventHeading" xml:space="preserve">
     <value>ENJAMBRES, ALFAS Y FENÓMENOS</value>
   </data>
-  <data name="UiEventNoBot" xml:space="preserve">
-    <value>Bot de Discord por configurar en los Ajustes.</value>
-  </data>
   <data name="UiEventRefreshNow" xml:space="preserve">
     <value>Actualizar ahora</value>
   </data>
@@ -3006,15 +3003,6 @@ Un teléfono ya vinculado por Wi-Fi vuelve solo.</value>
   <data name="UiEventSettingsHeading" xml:space="preserve">
     <value>EVENTO</value>
   </data>
-  <data name="UiBotKey" xml:space="preserve">
-    <value>Clave del bot</value>
-  </data>
-  <data name="UiSaved" xml:space="preserve">
-    <value>✓ Guardada</value>
-  </data>
-  <data name="UiChangeKey" xml:space="preserve">
-    <value>Cambiar la clave</value>
-  </data>
   <data name="UiEventShow" xml:space="preserve">
     <value>Mostrar y notificar:</value>
   </data>
@@ -3023,18 +3011,6 @@ Un teléfono ya vinculado por Wi-Fi vuelve solo.</value>
   </data>
   <data name="UiShowAlphas" xml:space="preserve">
     <value>Alfas</value>
-  </data>
-  <data name="UiShowPhenos" xml:space="preserve">
-    <value>Fenómenos</value>
-  </data>
-  <data name="UiSwarmChannel" xml:space="preserve">
-    <value>Canal de enjambres</value>
-  </data>
-  <data name="UiAlphaChannel" xml:space="preserve">
-    <value>Canal de alfas</value>
-  </data>
-  <data name="UiPhenoChannel" xml:space="preserve">
-    <value>Canal de fenómenos</value>
   </data>
   <data name="UiPreviousTurn" xml:space="preserve">
     <value>← Turno anterior</value>

@@ -1976,76 +1976,18 @@
               <Button Content="{loc:T ShortcutsButton}" HorizontalAlignment="Left" Margin="0,0,0,12" Padding="10,3"
                       Style="{StaticResource OutlineButton}" Click="OnShortcutsOpen" />
 
-              <!-- The Event tab's bot and channels, set here with the rest of the settings (2026-11-25). -->
-              <!-- Setting it up: the bot's key and the three channels' ids. -->
+              <!-- What the Event tab shows: swarms and alphas, read from
+                   pokemmotools.org with nothing to set (2026-11-28). -->
               <Border Style="{StaticResource Card}" Margin="0,0,0,12" DataContext="{Binding DataContext, ElementName=SwarmsPage}">
                 <StackPanel>
-                  <!-- Folded once set: "Modifier" opens it, "Fermer" folds it back. -->
-                  <Grid>
-                    <TextBlock Text="{loc:T UiEventSettingsHeading}" Style="{StaticResource SectionLabel}" VerticalAlignment="Center" Margin="0" />
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                      <Button Content="{loc:T Edit}" Padding="10,3" Style="{StaticResource OutlineButton}" Command="{Binding EditCommand}"
-                              Visibility="{Binding ShowsSetup, Converter={StaticResource InverseBoolToVisibility}}" />
-                      <Button Content="{loc:T Close}" Padding="10,3" Style="{StaticResource OutlineButton}" Command="{Binding CancelEditCommand}"
-                              Visibility="{Binding IsEditing, Converter={StaticResource BoolToVisibility}}" />
-                    </StackPanel>
-                  </Grid>
-
-                  <!-- What the Event tab shows and notifies, ticked one by one:
-                       an unticked channel is no longer read (2026-11-27). -->
+                  <TextBlock Text="{loc:T UiEventSettingsHeading}" Style="{StaticResource SectionLabel}" />
+                  <!-- Ticked one by one: an unticked kind is no longer read (2026-11-27). -->
                   <WrapPanel Orientation="Horizontal" Margin="0,10,0,0">
                     <TextBlock Text="{loc:T UiEventShow}" VerticalAlignment="Center" Margin="0,0,12,0" />
                     <CheckBox Content="{loc:T UiShowSwarms}" IsChecked="{Binding ShowSwarms}" Margin="0,0,16,0" />
-                    <CheckBox Content="{loc:T UiShowAlphas}" IsChecked="{Binding ShowAlphas}" Margin="0,0,16,0" />
-                    <CheckBox Content="{loc:T UiShowPhenos}" IsChecked="{Binding ShowPhenos}" />
+                    <CheckBox Content="{loc:T UiShowAlphas}" IsChecked="{Binding ShowAlphas}" />
                   </WrapPanel>
-
-                  <StackPanel Visibility="{Binding ShowsSetup, Converter={StaticResource BoolToVisibility}}">
-
-                  <Grid Margin="0,10,0,0">
-                    <Grid.ColumnDefinitions>
-                      <ColumnDefinition Width="Auto" />
-                      <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-                    <Grid.RowDefinitions>
-                      <RowDefinition Height="Auto" />
-                      <RowDefinition Height="Auto" />
-                      <RowDefinition Height="Auto" />
-                      <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
-
-                    <TextBlock Grid.Row="0" Text="{loc:T UiBotKey}" VerticalAlignment="Center" Margin="0,0,12,6" />
-                    <!-- A saved key stays hidden: "Enregistrée", and a button to paste another. -->
-                    <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,0,6">
-                      <PasswordBox x:Name="EventTokenBox" MinHeight="30" VerticalContentAlignment="Center"
-                                   Visibility="{Binding ShowsTokenBox, Converter={StaticResource BoolToVisibility}}" />
-                      <StackPanel Orientation="Horizontal"
-                                  Visibility="{Binding ShowsTokenBox, Converter={StaticResource InverseBoolToVisibility}}">
-                        <TextBlock Text="{loc:T UiSaved}" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#FF6FCF7F" />
-                        <Button Content="{loc:T UiChangeKey}" Margin="12,0,0,0" Padding="10,3" Style="{StaticResource OutlineButton}"
-                                Command="{Binding ChangeTokenCommand}" />
-                      </StackPanel>
-                    </StackPanel>
-
-                    <TextBlock Grid.Row="1" Text="{loc:T UiSwarmChannel}" VerticalAlignment="Center" Margin="0,0,12,6" />
-                    <TextBox Grid.Row="1" Grid.Column="1" MinHeight="30" VerticalContentAlignment="Center" Margin="0,0,0,6"
-                             Text="{Binding SwarmChannel, UpdateSourceTrigger=PropertyChanged}" />
-
-                    <TextBlock Grid.Row="2" Text="{loc:T UiAlphaChannel}" VerticalAlignment="Center" Margin="0,0,12,6" />
-                    <TextBox Grid.Row="2" Grid.Column="1" MinHeight="30" VerticalContentAlignment="Center" Margin="0,0,0,6"
-                             Text="{Binding AlphaChannel, UpdateSourceTrigger=PropertyChanged}" />
-
-                    <TextBlock Grid.Row="3" Text="{loc:T UiPhenoChannel}" VerticalAlignment="Center" Margin="0,0,12,0" />
-                    <TextBox Grid.Row="3" Grid.Column="1" MinHeight="30" VerticalContentAlignment="Center"
-                             Text="{Binding PhenoChannel, UpdateSourceTrigger=PropertyChanged}" />
-                  </Grid>
-
-
-                  <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
-
-                    <Button Content="{loc:T Save}" Padding="14,4" Click="OnSaveEvent" />
-                  </StackPanel>
-                  </StackPanel>
+                  <TextBlock Text="{Binding SetupText}" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,8,0,0" />
                 </StackPanel>
               </Border>
             </StackPanel>

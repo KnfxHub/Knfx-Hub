@@ -2850,9 +2850,6 @@ Un téléphone déjà associé en Wi-Fi revient tout seul.</value>
   <data name="UiEventHeading" xml:space="preserve">
     <value>ESSAIMS, ALPHAS ET PHÉNOS</value>
   </data>
-  <data name="UiEventNoBot" xml:space="preserve">
-    <value>Bot Discord à régler dans les Réglages.</value>
-  </data>
   <data name="UiEventRefreshNow" xml:space="preserve">
     <value>Actualiser maintenant</value>
   </data>
@@ -3006,15 +3003,6 @@ Un téléphone déjà associé en Wi-Fi revient tout seul.</value>
   <data name="UiEventSettingsHeading" xml:space="preserve">
     <value>EVENT</value>
   </data>
-  <data name="UiBotKey" xml:space="preserve">
-    <value>Clé du bot</value>
-  </data>
-  <data name="UiSaved" xml:space="preserve">
-    <value>✓ Enregistrée</value>
-  </data>
-  <data name="UiChangeKey" xml:space="preserve">
-    <value>Changer la clé</value>
-  </data>
   <data name="UiEventShow" xml:space="preserve">
     <value>Afficher et notifier :</value>
   </data>
@@ -3023,18 +3011,6 @@ Un téléphone déjà associé en Wi-Fi revient tout seul.</value>
   </data>
   <data name="UiShowAlphas" xml:space="preserve">
     <value>Alphas</value>
-  </data>
-  <data name="UiShowPhenos" xml:space="preserve">
-    <value>Phénos</value>
-  </data>
-  <data name="UiSwarmChannel" xml:space="preserve">
-    <value>Salon essaims</value>
-  </data>
-  <data name="UiAlphaChannel" xml:space="preserve">
-    <value>Salon alphas</value>
-  </data>
-  <data name="UiPhenoChannel" xml:space="preserve">
-    <value>Salon phénos</value>
   </data>
   <data name="UiPreviousTurn" xml:space="preserve">
     <value>← Tour précédent</value>

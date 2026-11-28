@@ -60,23 +60,17 @@ Knfx-Hub ne fonctionne qu'avec des appareils Android.
 
 ## L'onglet Event
 
-Knfx-Hub lit les salons de ton serveur avec **ton propre bot Discord**. Il ne
-poste rien.
+L'onglet Event affiche les essaims et les alphas annoncés par
+[pokemmotools.org](https://pokemmotools.org), avec une notification et un son
+pour chaque nouvelle annonce, traduite en français. Il n'y a rien à régler :
+Knfx-Hub s'abonne lui-même aux deux flux publics que le site propose à tous
+les joueurs (`ntfy.pokemmotools.org/swarmpings` et `/alphapings`).
 
-1. Sur le [portail des développeurs Discord](https://discord.com/developers/applications),
-   crée une application, puis un bot. Active **Message Content Intent** et
-   copie sa clé (**Reset Token**).
-2. Invite le bot sur ton serveur avec les droits **Voir le salon** et
-   **Voir les anciens messages** sur les salons d'Alphapedia.
-3. Dans l'onglet Event, colle la clé et l'identifiant de chaque salon
-   (clic droit sur le salon, **Copier l'identifiant**, avec le mode
-   développeur de Discord activé).
-
-La clé est chiffrée pour ton compte Windows et n'est jamais réaffichée. Les
-salons sont relus toutes les 30 s. Si Discord demande de ralentir, Knfx-Hub
-attend le délai qu'il indique. La dernière réponse de chaque salon est gardée
-dans `%LOCALAPPDATA%\KnfxHub\event-*.json`. C'est le fichier à regarder, ou à
-joindre à un signalement, quand une annonce est mal lue.
+Dans les réglages, deux cases choisissent ce qui s'affiche : Essaims et
+Alphas. Les annonces sont relues toutes les 30 s. La dernière réponse de
+chaque flux est gardée dans `%LOCALAPPDATA%\KnfxHub\event-*.json` : c'est le
+fichier à regarder, ou à joindre à un signalement, quand une annonce est mal
+lue.
 
 ## Installer et lancer
 

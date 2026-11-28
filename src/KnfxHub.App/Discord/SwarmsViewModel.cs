@@ -1,8 +1,6 @@
 ﻿using System.Collections.ObjectModel;
 using System.IO;
 using System.Net.Http;
-using System.Security.Cryptography;
-using System.Text;
 using System.Text.Json;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -11,7 +9,7 @@ using Serilog;
 
 namespace KnfxHub.App.Discord;
 
-/// <summary>A callout read from one of the player's channels: swarm, alpha or pheno.</summary>
+/// <summary>A callout read from pokemmotools.org: a swarm or an alpha.</summary>
 public sealed partial class SwarmCall(string kind, DiscordPost post) : ObservableObject
 {
     public string Kind { get; } = kind;
@@ -118,17 +116,17 @@ public sealed partial class SwarmCall(string kind, DiscordPost post) : Observabl
 }
 
 /// <summary>
-/// The Essaims tab: the swarms, alphas and phenos that Alphapedia posts in
-/// the player's own channels, read every 30 s by the player's own bot, with a
-/// sound for each new one. The bot's key is kept encrypted for this Windows
-/// account only (2026-11-25).
+/// The Event tab: the swarms and alphas of pokemmotools.org, read every 30 s
+/// from its public ntfy topics, with a notice and a sound for each new one.
+/// No bot and no key since 2026-11-28: every player gets them as they are.
 /// </summary>
 public sealed partial class SwarmsViewModel : ObservableObject, IDisposable
 {
     private static readonly string Folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "KnfxHub");
     private static readonly string SettingsFile = Path.Combine(Folder, "essaims.json");
 
-    private readonly Dictionary<ulong, ulong?> _last = [];
+    /// <summary>The topics read at least once: the first read only fills the list, without sound.</summary>
+    private readonly HashSet<string> _readOnce = new(StringComparer.Ordinal);
 
     /// <summary>Callouts already taken off once over: not brought back by the next read.</summary>
     private readonly HashSet<ulong> _gone = [];
@@ -136,26 +134,15 @@ public sealed partial class SwarmsViewModel : ObservableObject, IDisposable
     /// <summary>A swarm lasts about 18 min (2026-11-25); its message gives no end, so it is counted from the post.</summary>
     private static readonly TimeSpan SwarmLasts = TimeSpan.FromMinutes(18);
 
-    /// <summary>
-    /// A pheno's card gives no end either, and stayed in the list for good:
-    /// it goes 15 min after its ping (asked on 2026-11-25).
-    /// </summary>
-    private static readonly TimeSpan PhenoLasts = TimeSpan.FromMinutes(15);
-
     /// <summary>When a callout leaves the list, for those whose message gives no end.</summary>
     private static DiscordPost WithEnd(string kind, DiscordPost post) =>
         post.Ends is not null ? post
         : kind == "Essaim" ? post with { Ends = post.At + SwarmLasts }
-        : kind == "Phéno" || CalloutFrench.IsPheno(post.Title) ? post with { Ends = post.At + PhenoLasts }
         : post;
     private readonly System.Windows.Threading.DispatcherTimer _clock = new() { Interval = TimeSpan.FromSeconds(30) };
     private readonly System.Windows.Threading.DispatcherTimer _minute = new() { Interval = TimeSpan.FromMinutes(1) };
-    private DiscordChannelReader? _reader;
-    private string _token = string.Empty;
+    private NtfyFeed? _reader;
     private bool _reading;
-
-    /// <summary>Set by a 429: no read before this time, as Discord asks.</summary>
-    private DateTimeOffset _pausedUntil = DateTimeOffset.MinValue;
 
     public SwarmsViewModel()
     {
@@ -179,18 +166,10 @@ public sealed partial class SwarmsViewModel : ObservableObject, IDisposable
 
     public bool HasCalls => Calls.Count > 0;
 
-    [ObservableProperty]
-    private string _swarmChannel = string.Empty;
-
-    [ObservableProperty]
-    private string _alphaChannel = string.Empty;
-
-    [ObservableProperty]
-    private string _phenoChannel = string.Empty;
-
-    // ---- Which channels are shown (2026-11-27) ---------------------------
-    // Unticked, a channel is no longer read: its callouts leave the list,
-    // and neither notice nor sound comes for it. Its id stays saved.
+    // ---- What is shown (2026-11-27) ---------------------------------------
+    // Unticked, a kind is no longer read: its callouts leave the list, and
+    // neither notice nor sound comes for it. The phenos went on 2026-11-28,
+    // with the Discord bot: pokemmotools.org has no topic for them.
 
     [ObservableProperty]
     private bool _showSwarms = true;
@@ -198,23 +177,15 @@ public sealed partial class SwarmsViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     private bool _showAlphas = true;
 
-    [ObservableProperty]
-    private bool _showPhenos = true;
+    partial void OnShowSwarmsChanged(bool value) => ShownChanged("Essaim");
 
-    partial void OnShowSwarmsChanged(bool value) => ShownChanged("Essaim", SwarmChannel);
+    partial void OnShowAlphasChanged(bool value) => ShownChanged("Alpha");
 
-    partial void OnShowAlphasChanged(bool value) => ShownChanged("Alpha", AlphaChannel);
-
-    partial void OnShowPhenosChanged(bool value) => ShownChanged("Phéno", PhenoChannel);
-
-    private void ShownChanged(string kind, string channel)
+    private void ShownChanged(string kind)
     {
         // Read again from scratch when ticked back: the first read only fills
         // the list, so what came while it was unticked does not ring at once.
-        if (ulong.TryParse(channel.Trim(), out var id))
-        {
-            _last.Remove(id);
-        }
+        _readOnce.Remove(kind);
 
         foreach (var call in Calls.Where(c => c.Kind == kind).ToList())
         {
@@ -225,19 +196,19 @@ public sealed partial class SwarmsViewModel : ObservableObject, IDisposable
         _ = RefreshAsync();
     }
 
-    private bool IsShown(string kind) => kind switch
+    /// <summary>The two topics, and the kind each one's pings are.</summary>
+    private IEnumerable<(string Topic, string Kind)> Topics()
     {
-        "Essaim" => ShowSwarms,
-        "Alpha" => ShowAlphas,
-        _ => ShowPhenos,
-    };
+        if (ShowSwarms)
+        {
+            yield return (NtfyFeed.SwarmTopic, "Essaim");
+        }
 
-    /// <summary>Typed into the box only when changing it; the stored key is never shown back.</summary>
-    [ObservableProperty]
-    private string _newToken = string.Empty;
-
-    [ObservableProperty]
-    private bool _isEditing;
+        if (ShowAlphas)
+        {
+            yield return (NtfyFeed.AlphaTopic, "Alpha");
+        }
+    }
 
     [ObservableProperty]
     private string _status = string.Empty;
@@ -251,16 +222,6 @@ public sealed partial class SwarmsViewModel : ObservableObject, IDisposable
     private int _unseen;
 
     public bool HasUnseen => Unseen > 0;
-
-    public bool IsConfigured => _token.Length > 0 && Channels(onlyShown: false).Any();
-
-    public bool ShowsSetup => IsEditing || !IsConfigured;
-
-    public bool ShowsList => !ShowsSetup;
-
-    public bool HasToken => _token.Length > 0;
-
-    partial void OnIsEditingChanged(bool value) => Notify();
 
     partial void OnSoundOnChanged(bool value) => Save();
 
@@ -388,45 +349,16 @@ public sealed partial class SwarmsViewModel : ObservableObject, IDisposable
     public void Start()
     {
         _reader?.Dispose();
-        _reader = null;
-        _clock.Stop();
-
-        if (!IsConfigured)
-        {
-            Status = "À régler : la clé du bot et au moins un salon.";
-            return;
-        }
-
-        _reader = new DiscordChannelReader(_token);
+        _reader = new NtfyFeed();
         _clock.Start();
         _minute.Start();
         _ = ReadAsync();
-        _ = ReadServerNameAsync(_reader);
     }
 
-    /// <summary>The Discord server the channels are on, by name, for the settings' text.</summary>
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(SetupText))]
-    private string _serverName = string.Empty;
+    /// <summary>Where the callouts come from, said under the list's title.</summary>
+    public string SetupText => "Annonces de pokemmotools.org, lues toutes les 30 s.";
 
-    /// <summary>What the settings say Knfx-Hub reads: the server by its name once known.</summary>
-    public string SetupText => ServerName.Length > 0
-        ? $"Annonces d'Alphapedia du serveur Discord « {ServerName} »."
-        : "Annonces d'Alphapedia.";
-
-    private async Task ReadServerNameAsync(DiscordChannelReader reader)
-    {
-        foreach (var (channel, _) in Channels(onlyShown: false))
-        {
-            if (await reader.ServerNameAsync(channel, CancellationToken.None).ConfigureAwait(true) is { } name)
-            {
-                ServerName = name;
-                return;
-            }
-        }
-    }
-
-    /// <summary>The small round arrow: read the channels now, without waiting for the 30 s.</summary>
+    /// <summary>The small round arrow: read now, without waiting for the 30 s.</summary>
     [RelayCommand]
     private async Task RefreshAsync()
     {
@@ -440,72 +372,10 @@ public sealed partial class SwarmsViewModel : ObservableObject, IDisposable
         await ReadAsync().ConfigureAwait(true);
     }
 
-    [RelayCommand]
-    private void Edit() => IsEditing = true;
-
-    [RelayCommand]
-    private void SaveSettings()
-    {
-        if (NewToken.Trim().Length > 0)
-        {
-            _token = NewToken.Trim();
-            NewToken = string.Empty;
-        }
-
-        SwarmChannel = SwarmChannel.Trim();
-        AlphaChannel = AlphaChannel.Trim();
-        PhenoChannel = PhenoChannel.Trim();
-        _last.Clear();
-        Calls.Clear();
-        Save();
-        IsEditing = false;
-        ChangingToken = false;
-        Notify();
-        Start();
-    }
-
-    [RelayCommand]
-    private void CancelEdit()
-    {
-        NewToken = string.Empty;
-        IsEditing = false;
-        ChangingToken = false;
-    }
-
-    /// <summary>True once "Changer la clé" is clicked: the box to paste a new key shows.</summary>
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ShowsTokenBox))]
-    private bool _changingToken;
-
-    /// <summary>The key's box only when there is none yet, or to change it: a saved key stays out of sight.</summary>
-    public bool ShowsTokenBox => !HasToken || ChangingToken;
-
-    [RelayCommand]
-    private void ChangeToken() => ChangingToken = true;
-
-    /// <param name="onlyShown">False to count the channels unticked in the settings too.</param>
-    private IEnumerable<(ulong Id, string Kind)> Channels(bool onlyShown = true)
-    {
-        foreach (var (text, kind) in new[] { (SwarmChannel, "Essaim"), (AlphaChannel, "Alpha"), (PhenoChannel, "Phéno") })
-        {
-            if (ulong.TryParse(text.Trim(), out var id) && id > 0 && (!onlyShown || IsShown(kind)))
-            {
-                yield return (id, kind);
-            }
-        }
-    }
-
     private async Task ReadAsync()
     {
         if (_reader is not { } reader || _reading)
         {
-            return;
-        }
-
-        if (DateTimeOffset.UtcNow < _pausedUntil)
-        {
-            var wait = (int)Math.Ceiling((_pausedUntil - DateTimeOffset.UtcNow).TotalSeconds);
-            Status = $"Discord demande de ralentir, nouvel essai dans {Math.Max(1, wait)} s.";
             return;
         }
 
@@ -524,80 +394,50 @@ public sealed partial class SwarmsViewModel : ObservableObject, IDisposable
             // place without sounding again.
             var shown = Calls.Select(c => (c.Kind, c.Title)).ToHashSet();
 
-            foreach (var (channel, kind) in Channels())
+            foreach (var (topic, kind) in Topics())
             {
                 try
                 {
-                    var first = !_last.ContainsKey(channel);
+                    var first = _readOnce.Add(kind);
 
-                    // The latest messages each time, not only the new ones: Alphapedia
-                    // edits its posts (the despawn time), and the edits must come through.
-                    var read = await reader.ReadAsync(channel, null, CancellationToken.None).ConfigureAwait(true);
+                    var read = await reader.ReadAsync(topic, kind, CancellationToken.None).ConfigureAwait(true);
 
-                    // The settings were saved meanwhile: this reader and its channels are no longer the ones in use.
+                    // Restarted meanwhile: this reader is no longer the one in use.
                     if (!ReferenceEquals(reader, _reader))
                     {
                         return;
                     }
 
                     var posts = read.Select(p => WithEnd(kind, p)).ToList();
-                    _last[channel] = posts.Count > 0 ? posts[^1].Id : null;
                     KeepRaw(kind, reader.LastRaw);
-
-                    // A message the bot deleted (its callout over) goes too.
-                    if (posts.Count > 0)
-                    {
-                        var oldest = posts[0].Id;
-                        var still = posts.Select(p => p.Id).ToHashSet();
-
-                        foreach (var deleted in Calls.Where(c => c.Kind == kind && c.Post.Id >= oldest && !still.Contains(c.Post.Id)).ToList())
-                        {
-                            Calls.Remove(deleted);
-                        }
-                    }
 
                     foreach (var post in posts)
                     {
-                        var known = Calls.FirstOrDefault(c => c.Post.Id == post.Id);
-
-                        if (known is not null)
+                        if (Calls.Any(c => c.Post.Id == post.Id) || _gone.Contains(post.Id))
                         {
-                            if (known.Post != post)
-                            {
-                                Calls[Calls.IndexOf(known)] = new SwarmCall(kind, post);
-                            }
-
                             continue;
                         }
 
-                        if (!_gone.Contains(post.Id))
-                        {
-                            NoteUntranslated(post);
-                            Calls.Insert(0, new SwarmCall(kind, post));
+                        NoteUntranslated(post);
+                        Calls.Insert(0, new SwarmCall(kind, post));
 
-                            // The first read only fills the list: no sound for what was already there.
-                            if (!first)
-                            {
-                                added.Add(post.Id);
-                            }
+                        // The first read only fills the list: no sound for what was already there.
+                        if (!first)
+                        {
+                            added.Add(post.Id);
                         }
                     }
                 }
-                catch (DiscordSlowDownException slow)
-                {
-                    // The other channels would get the same answer: wait as asked.
-                    _pausedUntil = DateTimeOffset.UtcNow + slow.RetryAfter;
-                    trouble.Add(slow.Message);
-                    break;
-                }
                 catch (ObjectDisposedException)
                 {
-                    // The reader was replaced while it read (settings saved): the new one takes over.
+                    // The reader was replaced while it read: the new one takes over.
                     return;
                 }
-                catch (Exception ex) when (ex is HttpRequestException or InvalidOperationException or TaskCanceledException or JsonException)
+                catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or JsonException)
                 {
-                    trouble.Add(kind + " : " + (ex is InvalidOperationException ? ex.Message : "Discord injoignable, nouvel essai dans 30 s."));
+                    // Read again on the next round, as if never read.
+                    _readOnce.Remove(kind);
+                    trouble.Add(kind + " : pokemmotools.org injoignable, nouvel essai dans 30 s.");
                 }
             }
 
@@ -617,7 +457,7 @@ public sealed partial class SwarmsViewModel : ObservableObject, IDisposable
                 Calls.Add(kept.Post.Ends == ends ? kept : new SwarmCall(kept.Kind, kept.Post with { Ends = ends }));
             }
 
-            // Newest first across the three channels, at most 60, those gone from the game left out.
+            // Newest first across the two topics, at most 60, those gone from the game left out.
             foreach (var over in Calls.Where(c => c.IsOver))
             {
                 _gone.Add(over.Post.Id);
@@ -665,7 +505,7 @@ public sealed partial class SwarmsViewModel : ObservableObject, IDisposable
         }
     }
 
-    /// <summary>Discord's last answer for a channel, in the settings folder, to look at when a callout is read wrong.</summary>
+    /// <summary>The server's last answer for a topic, in the settings folder, to look at when a callout is read wrong.</summary>
     private static void KeepRaw(string kind, string raw)
     {
         try
@@ -691,25 +531,8 @@ public sealed partial class SwarmsViewModel : ObservableObject, IDisposable
         OnPropertyChanged(nameof(HasCalls));
     }
 
-    private void Notify()
-    {
-        OnPropertyChanged(nameof(IsConfigured));
-        OnPropertyChanged(nameof(ShowsSetup));
-        OnPropertyChanged(nameof(ShowsList));
-        OnPropertyChanged(nameof(HasToken));
-        OnPropertyChanged(nameof(ShowsTokenBox));
-    }
-
     private sealed class Stored
     {
-        public string Token { get; set; } = string.Empty;
-
-        public string Swarm { get; set; } = string.Empty;
-
-        public string Alpha { get; set; } = string.Empty;
-
-        public string Pheno { get; set; } = string.Empty;
-
         public bool Sound { get; set; } = true;
 
         public string SoundName { get; set; } = "Astérisque";
@@ -721,8 +544,6 @@ public sealed partial class SwarmsViewModel : ObservableObject, IDisposable
         public bool ShowSwarms { get; set; } = true;
 
         public bool ShowAlphas { get; set; } = true;
-
-        public bool ShowPhenos { get; set; } = true;
     }
 
     private void Load()
@@ -735,27 +556,21 @@ public sealed partial class SwarmsViewModel : ObservableObject, IDisposable
             }
 
             var stored = JsonSerializer.Deserialize<Stored>(File.ReadAllText(SettingsFile)) ?? new Stored();
-            _token = stored.Token.Length == 0 ? string.Empty
-                : Encoding.UTF8.GetString(ProtectedData.Unprotect(Convert.FromBase64String(stored.Token), null, DataProtectionScope.CurrentUser));
             // The fields, not the properties: loading must not save again
-            // nor read the channels before everything is in place.
+            // nor read before everything is in place.
 #pragma warning disable MVVMTK0034
-            _swarmChannel = stored.Swarm;
-            _alphaChannel = stored.Alpha;
-            _phenoChannel = stored.Pheno;
             _soundOn = stored.Sound;
             _soundChoice = SoundChoices.Contains(stored.SoundName) ? stored.SoundName : "Astérisque";
             _soundFile = stored.SoundFile;
             _volume = Math.Clamp(stored.Volume, 0, 100);
             _showSwarms = stored.ShowSwarms;
             _showAlphas = stored.ShowAlphas;
-            _showPhenos = stored.ShowPhenos;
 #pragma warning restore MVVMTK0034
         }
-        catch (Exception ex) when (ex is IOException or JsonException or CryptographicException or FormatException or UnauthorizedAccessException)
+        catch (Exception ex) when (ex is IOException or JsonException or UnauthorizedAccessException)
         {
-            // Unreadable (another Windows account, a damaged file): set again from the tab.
-            _token = string.Empty;
+            // Unreadable (a damaged file): the defaults, set again from the settings.
+            Status = "Réglages de l'Event illisibles : " + ex.Message;
         }
     }
 
@@ -766,22 +581,16 @@ public sealed partial class SwarmsViewModel : ObservableObject, IDisposable
             Directory.CreateDirectory(Folder);
             var stored = new Stored
             {
-                Token = _token.Length == 0 ? string.Empty
-                    : Convert.ToBase64String(ProtectedData.Protect(Encoding.UTF8.GetBytes(_token), null, DataProtectionScope.CurrentUser)),
-                Swarm = SwarmChannel,
-                Alpha = AlphaChannel,
-                Pheno = PhenoChannel,
                 Sound = SoundOn,
                 SoundName = SoundChoice,
                 SoundFile = SoundFile,
                 Volume = Volume,
                 ShowSwarms = ShowSwarms,
                 ShowAlphas = ShowAlphas,
-                ShowPhenos = ShowPhenos,
             };
             File.WriteAllText(SettingsFile, JsonSerializer.Serialize(stored));
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or CryptographicException)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             Status = "Réglages non enregistrés : " + ex.Message;
         }

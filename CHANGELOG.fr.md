@@ -16,6 +16,7 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ### Modifié
 
+- Event : les essaims et les alphas viennent maintenant de pokemmotools.org. Plus de bot ni de clé Discord à régler : l'onglet marche tout seul, pour tous les joueurs. Les phénos sont retirés.
 - Le dépôt est maintenant github.com/KnfxHub/Knfx-Hub : mises à jour automatiques et bouton « Signaler un problème » actifs.
 - Baies : les colonnes Arrosage et Prête affichent l'heure (arroser à partir de, prête à). Le compte à rebours qui défile passe dans l'infobulle.
 - Raccourcis : « Compte 1 à 8 » devient « Fenêtre 1 à 8 », toujours sur une ligne qui se déplie.

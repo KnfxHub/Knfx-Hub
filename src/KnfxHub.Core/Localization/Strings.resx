@@ -2850,9 +2850,6 @@ A phone already paired over Wi-Fi comes back on its own.</value>
   <data name="UiEventHeading" xml:space="preserve">
     <value>SWARMS, ALPHAS AND PHENOS</value>
   </data>
-  <data name="UiEventNoBot" xml:space="preserve">
-    <value>Discord bot to set up in the Settings.</value>
-  </data>
   <data name="UiEventRefreshNow" xml:space="preserve">
     <value>Refresh now</value>
   </data>
@@ -3006,15 +3003,6 @@ A phone already paired over Wi-Fi comes back on its own.</value>
   <data name="UiEventSettingsHeading" xml:space="preserve">
     <value>EVENT</value>
   </data>
-  <data name="UiBotKey" xml:space="preserve">
-    <value>Bot key</value>
-  </data>
-  <data name="UiSaved" xml:space="preserve">
-    <value>✓ Saved</value>
-  </data>
-  <data name="UiChangeKey" xml:space="preserve">
-    <value>Change the key</value>
-  </data>
   <data name="UiEventShow" xml:space="preserve">
     <value>Show and notify:</value>
   </data>
@@ -3023,18 +3011,6 @@ A phone already paired over Wi-Fi comes back on its own.</value>
   </data>
   <data name="UiShowAlphas" xml:space="preserve">
     <value>Alphas</value>
-  </data>
-  <data name="UiShowPhenos" xml:space="preserve">
-    <value>Phenos</value>
-  </data>
-  <data name="UiSwarmChannel" xml:space="preserve">
-    <value>Swarms channel</value>
-  </data>
-  <data name="UiAlphaChannel" xml:space="preserve">
-    <value>Alphas channel</value>
-  </data>
-  <data name="UiPhenoChannel" xml:space="preserve">
-    <value>Phenos channel</value>
   </data>
   <data name="UiPreviousTurn" xml:space="preserve">
     <value>← Previous turn</value>

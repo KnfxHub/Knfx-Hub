@@ -4,21 +4,13 @@
              xmlns:loc="clr-namespace:KnfxHub.App.Localization">
   <StackPanel>
 
-    <!-- Not set yet: the bot and its channels are set in the app's settings. -->
-    <Border Style="{StaticResource Card}" Visibility="{Binding IsConfigured, Converter={StaticResource InverseBoolToVisibility}}">
-      <StackPanel>
-        <TextBlock Text="{loc:T UiEventHeading}" Style="{StaticResource SectionLabel}" />
-        <TextBlock Text="{loc:T UiEventNoBot}" Style="{StaticResource Muted}" />
-      </StackPanel>
-    </Border>
-
-    <!-- The callouts, newest first. -->
-    <Border x:Name="ListCard" Style="{StaticResource Card}" Visibility="{Binding IsConfigured, Converter={StaticResource BoolToVisibility}}">
+    <!-- The callouts, newest first: nothing to set since 2026-11-28. -->
+    <Border x:Name="ListCard" Style="{StaticResource Card}">
       <StackPanel>
         <Grid>
           <TextBlock Text="{loc:T UiEventHeading}" Style="{StaticResource SectionLabel}" VerticalAlignment="Center" />
           <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-            <!-- Read the channels now, without waiting for the next 30 s. -->
+            <!-- Read now, without waiting for the next 30 s. -->
             <Button Padding="5,3" Style="{StaticResource OutlineButton}" Command="{Binding RefreshCommand}"
                     ToolTip="{loc:T UiEventRefreshNow}">
               <Path Width="13" Height="13" Stretch="Uniform" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
