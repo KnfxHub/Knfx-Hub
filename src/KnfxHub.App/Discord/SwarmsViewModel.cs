@@ -555,7 +555,8 @@ public sealed partial class SwarmsViewModel : ObservableObject, IDisposable
                 return;
             }
 
-            var stored = JsonSerializer.Deserialize<Stored>(File.ReadAllText(SettingsFile)) ?? new Stored();
+            var text = File.ReadAllText(SettingsFile);
+            var stored = JsonSerializer.Deserialize<Stored>(text) ?? new Stored();
             // The fields, not the properties: loading must not save again
             // nor read before everything is in place.
 #pragma warning disable MVVMTK0034
@@ -566,6 +567,13 @@ public sealed partial class SwarmsViewModel : ObservableObject, IDisposable
             _showSwarms = stored.ShowSwarms;
             _showAlphas = stored.ShowAlphas;
 #pragma warning restore MVVMTK0034
+
+            // The Discord bot's key and channels, from before 2026-11-28: no
+            // longer used, so written over at once rather than left on disk.
+            if (text.Contains("\"Token\"", StringComparison.Ordinal))
+            {
+                Save();
+            }
         }
         catch (Exception ex) when (ex is IOException or JsonException or UnauthorizedAccessException)
         {
