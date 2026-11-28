@@ -2848,7 +2848,7 @@ Un teléfono ya vinculado por Wi-Fi vuelve solo.</value>
     <value>Sesión: {0}</value>
   </data>
   <data name="UiEventHeading" xml:space="preserve">
-    <value>ENJAMBRES, ALFAS Y FENÓMENOS</value>
+    <value>ENJAMBRES Y ALFAS</value>
   </data>
   <data name="UiEventRefreshNow" xml:space="preserve">
     <value>Actualizar ahora</value>
@@ -2893,7 +2893,7 @@ Un teléfono ya vinculado por Wi-Fi vuelve solo.</value>
     <value>Bayas</value>
   </data>
   <data name="UiEventTip" xml:space="preserve">
-    <value>Enjambres, alfas y fenómenos</value>
+    <value>Enjambres y alfas</value>
   </data>
   <data name="UiEvent" xml:space="preserve">
     <value>Evento</value>

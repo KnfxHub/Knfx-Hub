@@ -2848,7 +2848,7 @@ Un téléphone déjà associé en Wi-Fi revient tout seul.</value>
     <value>Session : {0}</value>
   </data>
   <data name="UiEventHeading" xml:space="preserve">
-    <value>ESSAIMS, ALPHAS ET PHÉNOS</value>
+    <value>ESSAIMS ET ALPHAS</value>
   </data>
   <data name="UiEventRefreshNow" xml:space="preserve">
     <value>Actualiser maintenant</value>
@@ -2893,7 +2893,7 @@ Un téléphone déjà associé en Wi-Fi revient tout seul.</value>
     <value>Baies</value>
   </data>
   <data name="UiEventTip" xml:space="preserve">
-    <value>Essaims, alphas et phénos</value>
+    <value>Essaims et alphas</value>
   </data>
   <data name="UiEvent" xml:space="preserve">
     <value>Event</value>

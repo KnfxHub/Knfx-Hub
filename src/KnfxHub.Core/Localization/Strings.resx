@@ -2848,7 +2848,7 @@ A phone already paired over Wi-Fi comes back on its own.</value>
     <value>Session: {0}</value>
   </data>
   <data name="UiEventHeading" xml:space="preserve">
-    <value>SWARMS, ALPHAS AND PHENOS</value>
+    <value>SWARMS AND ALPHAS</value>
   </data>
   <data name="UiEventRefreshNow" xml:space="preserve">
     <value>Refresh now</value>
@@ -2893,7 +2893,7 @@ A phone already paired over Wi-Fi comes back on its own.</value>
     <value>Berries</value>
   </data>
   <data name="UiEventTip" xml:space="preserve">
-    <value>Swarms, alphas and phenos</value>
+    <value>Swarms and alphas</value>
   </data>
   <data name="UiEvent" xml:space="preserve">
     <value>Event</value>
