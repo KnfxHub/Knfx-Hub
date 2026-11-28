@@ -5,7 +5,7 @@ drives a phone over ADB. If you find something that affects security,
 please report it privately rather than in a public issue.
 
 **How.** Open a private security advisory on the repository:
-[Security > Report a vulnerability](https://github.com/Falcomfr/KnfxHub/security/advisories/new).
+[Security > Report a vulnerability](https://github.com/KnfxHub/Knfx-Hub/security/advisories/new).
 GitHub keeps it between you and me until a fix exists.
 
 **If this form does not open**, private reporting is not enabled on the
