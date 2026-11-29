@@ -64,9 +64,8 @@ plus à la souris. Le client PokeMMO PC peut se ranger à côté des autres.
 ### Guides
 
 Les raids 6☆ (Heatran, Cresselia, Meloetta, Cobaltium, Terrakium, Viridium),
-traduits tour par tour avec les équipes et la cible de chaque attaque. Le Gym
-Rerun 6 Pillars, arène par arène. Les rematchs de Ho-Oh et de Red, avec le
-temps avant le prochain. Ce sont des textes à lire : c'est toi qui joues.
+traduits tour par tour avec les équipes et la cible de chaque attaque. Les
+rematchs de Ho-Oh et de Red, avec le temps avant le prochain. Ce sont des textes à lire : c'est toi qui joues.
 
 ### Baies
 
