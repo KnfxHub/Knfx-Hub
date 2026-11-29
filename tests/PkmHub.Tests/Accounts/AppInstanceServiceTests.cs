@@ -603,7 +603,8 @@ public class AppInstanceServiceTests
     {
         // Played from here before: its account vanished with the lock,
         // and the other accounts do not replace it.
-        var calls = 0;
+        // Locked between the two scans, whatever was asked of it before.
+        var locked = false;
         var adb = new FakeAdbClient()
             .WithShell("pm list users", """
                 Users:
@@ -611,7 +612,7 @@ public class AppInstanceServiceTests
                 	UserInfo{10:Island:1030} running
                 	UserInfo{150:Dossier sécurisé:1030} running
                 """)
-            .WithShell("--user 150", () => calls++ < 2
+            .WithShell("--user 150", () => !locked
                 ? "package:com.exemple.monappli"
                 : throw new AdbException(AdbErrorKind.PermissionDenied, "refus"))
             .WithShell("pm list packages", "package:com.exemple.monappli")
@@ -620,6 +621,7 @@ public class AppInstanceServiceTests
 
         var service = Service(adb);
         await service.DiscoverAsync([Samsung()], CancellationToken.None);
+        locked = true;
         await service.DiscoverAsync([Samsung()], CancellationToken.None);
 
         Assert.Contains(service.Warnings, w => w.Contains("verrouillé", StringComparison.Ordinal));
