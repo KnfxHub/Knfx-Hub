@@ -1,7 +1,7 @@
-﻿using PkmHub.Core.Settings;
-using PkmHub.Infrastructure.Storage;
+﻿using Microsoft.Extensions.Logging.Abstractions;
 
-using Microsoft.Extensions.Logging.Abstractions;
+using PkmHub.Core.Settings;
+using PkmHub.Infrastructure.Storage;
 
 namespace PkmHub.Tests.Storage;
 

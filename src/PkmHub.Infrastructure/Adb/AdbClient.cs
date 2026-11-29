@@ -1,8 +1,8 @@
-﻿using PkmHub.Core.Adb;
+﻿using Microsoft.Extensions.Logging;
+
+using PkmHub.Core.Adb;
 using PkmHub.Core.Localization;
 using PkmHub.Core.Processes;
-
-using Microsoft.Extensions.Logging;
 
 namespace PkmHub.Infrastructure.Adb;
 

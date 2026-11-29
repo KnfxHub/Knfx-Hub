@@ -2,12 +2,12 @@
 using System.Security.Cryptography;
 using System.Text;
 
+using Microsoft.Extensions.Logging;
+
 using PkmHub.Core.Adb;
 using PkmHub.Core.Android;
 using PkmHub.Core.Localization;
 using PkmHub.Core.Storage;
-
-using Microsoft.Extensions.Logging;
 
 namespace PkmHub.Infrastructure.Android;
 

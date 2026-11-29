@@ -1,8 +1,8 @@
-﻿using PkmHub.Core.Adb;
+﻿using Microsoft.Extensions.Logging;
+
+using PkmHub.Core.Adb;
 using PkmHub.Core.Dependencies;
 using PkmHub.Core.Scrcpy;
-
-using Microsoft.Extensions.Logging;
 
 namespace PkmHub.Infrastructure.Dependencies;
 

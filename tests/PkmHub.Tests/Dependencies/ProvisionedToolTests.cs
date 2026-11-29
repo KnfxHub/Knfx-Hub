@@ -2,13 +2,13 @@
 using System.Net;
 using System.Security.Cryptography;
 
+using Microsoft.Extensions.Logging.Abstractions;
+
 using PkmHub.Core.Adb;
 using PkmHub.Core.Dependencies;
 using PkmHub.Infrastructure.Dependencies;
 using PkmHub.Infrastructure.Storage;
 using PkmHub.Tests.Fakes;
-
-using Microsoft.Extensions.Logging.Abstractions;
 
 namespace PkmHub.Tests.Dependencies;
 

@@ -2,6 +2,8 @@
 using System.Net;
 using System.Net.Http;
 using System.Reflection;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using PkmHub.App.Services;
 using PkmHub.App.ViewModels;
 using PkmHub.App.Windows;
@@ -29,8 +31,6 @@ using PkmHub.Infrastructure.Scrcpy;
 using PkmHub.Infrastructure.Storage;
 using PkmHub.Infrastructure.Updates;
 using PkmHub.Infrastructure.Windows;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
 
 namespace PkmHub.App;
 

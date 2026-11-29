@@ -1,9 +1,9 @@
 ﻿using System.Security.Cryptography;
 
+using Microsoft.Extensions.Logging.Abstractions;
+
 using PkmHub.Infrastructure.Scrcpy;
 using PkmHub.Tests.Fakes;
-
-using Microsoft.Extensions.Logging.Abstractions;
 
 namespace PkmHub.Tests.Scrcpy;
 

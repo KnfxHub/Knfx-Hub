@@ -1,9 +1,9 @@
 ﻿using System.Windows;
 using System.Windows.Threading;
 
-using PkmHub.App.ViewModels;
-
 using Microsoft.Extensions.DependencyInjection;
+
+using PkmHub.App.ViewModels;
 
 namespace PkmHub.App.Windows;
 

@@ -1,11 +1,11 @@
 ﻿using System.IO;
 
+using Microsoft.Extensions.Logging;
+using Microsoft.Web.WebView2.Core;
+
 using PkmHub.Core.Accounts;
 using PkmHub.Core.Localization;
 using PkmHub.Core.Storage;
-
-using Microsoft.Extensions.Logging;
-using Microsoft.Web.WebView2.Core;
 
 namespace PkmHub.App.Services;
 

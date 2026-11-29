@@ -1,11 +1,11 @@
-﻿using PkmHub.Core.Accounts;
+﻿using Microsoft.Extensions.Logging.Abstractions;
+
+using PkmHub.Core.Accounts;
 using PkmHub.Core.Hotkeys;
 using PkmHub.Core.Scrcpy;
 using PkmHub.Core.Settings;
 using PkmHub.Core.Windows;
 using PkmHub.Infrastructure.Storage;
-
-using Microsoft.Extensions.Logging.Abstractions;
 
 namespace PkmHub.Tests.Settings;
 

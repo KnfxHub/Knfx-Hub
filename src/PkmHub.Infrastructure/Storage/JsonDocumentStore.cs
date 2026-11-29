@@ -2,10 +2,10 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
+using Microsoft.Extensions.Logging;
+
 using PkmHub.Core.Localization;
 using PkmHub.Core.Storage;
-
-using Microsoft.Extensions.Logging;
 
 namespace PkmHub.Infrastructure.Storage;
 

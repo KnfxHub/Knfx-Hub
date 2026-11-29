@@ -1,11 +1,11 @@
 ﻿using System.Security.Cryptography;
 
+using Microsoft.Extensions.Logging.Abstractions;
+
 using PkmHub.Core.Updates;
 using PkmHub.Infrastructure.Processes;
 using PkmHub.Infrastructure.Updates;
 using PkmHub.Tests.Fakes;
-
-using Microsoft.Extensions.Logging.Abstractions;
 
 namespace PkmHub.Tests.Updates;
 

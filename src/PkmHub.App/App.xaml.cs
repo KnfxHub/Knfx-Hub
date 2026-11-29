@@ -2,6 +2,9 @@
 using System.IO;
 using System.Windows;
 using System.Windows.Threading;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
 using PkmHub.App.Services;
 using PkmHub.App.ViewModels;
 using PkmHub.App.Windows;
@@ -19,9 +22,6 @@ using PkmHub.Core.Windows;
 using PkmHub.Infrastructure.Processes;
 using PkmHub.Infrastructure.Storage;
 using PkmHub.Infrastructure.Updates;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Logging;
 using Serilog;
 
 namespace PkmHub.App;

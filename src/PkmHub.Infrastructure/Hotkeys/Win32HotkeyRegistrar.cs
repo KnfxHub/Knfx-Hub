@@ -1,9 +1,9 @@
 ﻿using System.Collections.Concurrent;
 using System.Runtime.InteropServices;
 
-using PkmHub.Core.Hotkeys;
-
 using Microsoft.Extensions.Logging;
+
+using PkmHub.Core.Hotkeys;
 
 namespace PkmHub.Infrastructure.Hotkeys;
 

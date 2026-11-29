@@ -5,10 +5,10 @@ using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
+using Microsoft.Extensions.DependencyInjection;
 using PkmHub.App.ViewModels;
 using PkmHub.Core.Devices;
 using PkmHub.Core.Guidance;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace PkmHub.App.Windows;
 

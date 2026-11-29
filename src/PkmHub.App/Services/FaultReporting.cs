@@ -2,14 +2,13 @@
 using System.Windows;
 using System.Windows.Threading;
 
-using PkmHub.App.Windows;
+using Microsoft.Extensions.DependencyInjection;
 
+using PkmHub.App.Windows;
 using PkmHub.Core;
 using PkmHub.Core.Localization;
 using PkmHub.Core.Storage;
 using PkmHub.Infrastructure.Storage;
-
-using Microsoft.Extensions.DependencyInjection;
 
 using Serilog;
 

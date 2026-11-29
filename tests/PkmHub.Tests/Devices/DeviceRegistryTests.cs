@@ -1,9 +1,9 @@
-﻿using PkmHub.Core.Adb;
+﻿using Microsoft.Extensions.Logging.Abstractions;
+
+using PkmHub.Core.Adb;
 using PkmHub.Core.Devices;
 using PkmHub.Infrastructure.Devices;
 using PkmHub.Infrastructure.Storage;
-
-using Microsoft.Extensions.Logging.Abstractions;
 
 namespace PkmHub.Tests.Devices;
 

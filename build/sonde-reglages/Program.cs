@@ -6,10 +6,10 @@
 // none of that belongs in a test.
 //
 // To run: dotnet run --project build/sonde-reglages -- <file path>
+using Microsoft.Extensions.Logging.Abstractions;
+
 using PkmHub.Core.Settings;
 using PkmHub.Infrastructure.Storage;
-
-using Microsoft.Extensions.Logging.Abstractions;
 
 if (args.Length == 0)
 {

@@ -3,11 +3,11 @@ using System.IO.Compression;
 using System.Runtime.Versioning;
 using System.Security.Cryptography;
 
+using Microsoft.Extensions.Logging;
+
 using PkmHub.Core.Dependencies;
 using PkmHub.Core.Localization;
 using PkmHub.Core.Storage;
-
-using Microsoft.Extensions.Logging;
 
 namespace PkmHub.Infrastructure.Dependencies;
 

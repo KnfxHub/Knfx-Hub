@@ -1,8 +1,8 @@
-﻿using PkmHub.Core.Android;
+﻿using Microsoft.Extensions.Logging.Abstractions;
+
+using PkmHub.Core.Android;
 using PkmHub.Infrastructure.Android;
 using PkmHub.Tests.Fakes;
-
-using Microsoft.Extensions.Logging.Abstractions;
 
 namespace PkmHub.Tests.Android;
 

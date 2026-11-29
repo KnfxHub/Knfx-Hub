@@ -5,12 +5,14 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Threading;
+
+using Microsoft.Extensions.DependencyInjection;
+
 using PkmHub.App.Services;
 using PkmHub.App.ViewModels;
 using PkmHub.Core.Settings;
 using PkmHub.Core.Windows;
 using PkmHub.Infrastructure.Adb;
-using Microsoft.Extensions.DependencyInjection;
 
 using Serilog;
 

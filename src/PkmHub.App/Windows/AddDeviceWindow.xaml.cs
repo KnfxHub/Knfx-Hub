@@ -3,9 +3,9 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
 
-using PkmHub.App.ViewModels;
-
 using Microsoft.Extensions.DependencyInjection;
+
+using PkmHub.App.ViewModels;
 
 using Serilog;
 

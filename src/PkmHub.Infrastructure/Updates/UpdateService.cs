@@ -2,12 +2,12 @@
 using System.Net.Http;
 using System.Security.Cryptography;
 
+using Microsoft.Extensions.Logging;
+
 using PkmHub.Core;
 using PkmHub.Core.Localization;
 using PkmHub.Core.Storage;
 using PkmHub.Core.Updates;
-
-using Microsoft.Extensions.Logging;
 
 namespace PkmHub.Infrastructure.Updates;
 

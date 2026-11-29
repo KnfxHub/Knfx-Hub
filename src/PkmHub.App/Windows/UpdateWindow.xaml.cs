@@ -1,8 +1,8 @@
 ﻿using System.Windows;
+using Microsoft.Extensions.DependencyInjection;
 using PkmHub.App.Services;
 using PkmHub.Core.Localization;
 using PkmHub.Core.Updates;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace PkmHub.App.Windows;
 

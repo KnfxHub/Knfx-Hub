@@ -1,8 +1,8 @@
 ﻿using System.Security.Cryptography;
 
-using PkmHub.Core.Processes;
-
 using Microsoft.Extensions.Logging;
+
+using PkmHub.Core.Processes;
 
 namespace PkmHub.Infrastructure.Scrcpy;
 

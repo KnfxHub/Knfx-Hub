@@ -1,8 +1,8 @@
-﻿using PkmHub.Core.Adb;
+﻿using Microsoft.Extensions.Logging.Abstractions;
+
+using PkmHub.Core.Adb;
 using PkmHub.Infrastructure.Adb;
 using PkmHub.Tests.Fakes;
-
-using Microsoft.Extensions.Logging.Abstractions;
 
 namespace PkmHub.Tests.Adb;
 

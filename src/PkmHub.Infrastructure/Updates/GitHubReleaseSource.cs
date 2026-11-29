@@ -1,9 +1,9 @@
 ﻿using System.Net;
 using System.Net.Http.Headers;
 
-using PkmHub.Core.Updates;
-
 using Microsoft.Extensions.Logging;
+
+using PkmHub.Core.Updates;
 
 namespace PkmHub.Infrastructure.Updates;
 

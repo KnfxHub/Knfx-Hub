@@ -1,6 +1,8 @@
 ﻿using System.Collections.Concurrent;
 using System.IO;
 
+using Microsoft.Extensions.Logging;
+
 using PkmHub.Core.Accounts;
 using PkmHub.Core.Adb;
 using PkmHub.Core.Devices;
@@ -11,8 +13,6 @@ using PkmHub.Core.Scrcpy;
 using PkmHub.Core.Sessions;
 using PkmHub.Core.Settings;
 using PkmHub.Core.Windows;
-
-using Microsoft.Extensions.Logging;
 
 namespace PkmHub.App.Services;
 
