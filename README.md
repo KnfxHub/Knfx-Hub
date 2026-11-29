@@ -93,10 +93,19 @@ de mettre le jeu en veille.
 
 ## À savoir
 
-Le staff de PokeMMO n'a pas de règle particulière sur les applis de recopie
-d'écran, mais ne peut pas garantir qu'une appli tierce ne soit jamais
-détectée. **Si le jeu affiche un jour un avertissement d'altération du client,
-arrête immédiatement d'utiliser PkmHub.**
+Le staff de PokeMMO tolère pour l'instant les applis de recopie d'écran, mais
+a prévenu que ça ne durera pas indéfiniment : une annonce sera faite sur
+[leur forum](https://forums.pokemmo.com/) quand ça changera. Il ne peut pas non
+plus garantir qu'une appli tierce ne soit jamais détectée. **Si le jeu affiche
+un jour un avertissement d'altération du client, arrête immédiatement
+d'utiliser PkmHub.**
+
+Les règles du jeu à connaître, sur le support de PokeMMO :
+
+- [Macros et multiplication d'entrées](https://support.pokemmo.com/knowledgebase/article/macroing-faq)
+- [Anti-triche](https://support.pokemmo.com/knowledgebase/article/faq-anticheat)
+- [Sanctions](https://support.pokemmo.com/knowledgebase/article/penalty-policy)
+- [Bannissement pour altération du client](https://support.pokemmo.com/knowledgebase/article/tampering-ban)
 
 Tes réglages, tes tablettes et tes baies restent sur ton PC, dans
 `%LOCALAPPDATA%\PkmHub`. Rien de tout ça n'est envoyé ailleurs.
