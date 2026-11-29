@@ -23,10 +23,14 @@ toi-même.
 ## Ce qu'il faut
 
 - Un PC sous **Windows 10 ou 11**.
-- Une ou plusieurs **tablettes Android** avec PokeMMO, branchées en USB ou
-  sur le même Wi-Fi que le PC.
-- Le **débogage USB** activé sur chaque tablette : l'appli t'explique comment
-  faire quand tu ajoutes ta première tablette.
+- Pour jouer sur tablettes : une ou plusieurs **tablettes Android** avec
+  PokeMMO, branchées en USB ou sur le même Wi-Fi que le PC, et le **débogage
+  USB** activé sur chacune. L'appli t'explique comment faire quand tu ajoutes
+  ta première tablette.
+
+**Les tablettes ne sont pas obligatoires.** Sans en brancher aucune, tu peux
+te servir des guides, du suivi des baies, des annonces d'essaims et d'alphas,
+et du rangement de la fenêtre de PokeMMO PC.
 
 ## Installer
 
@@ -39,7 +43,8 @@ toi-même.
    ordinateur ». C'est parce que l'appli n'est pas signée par un certificat
    payant. Clique sur **Informations complémentaires**, puis sur **Exécuter
    quand même**.
-4. Dans l'onglet **Appareils**, ajoute ta tablette et laisse-toi guider.
+4. Si tu joues sur tablettes, ajoute-les dans l'onglet **Appareils** et
+   laisse-toi guider. Sinon, tu peux passer directement aux autres onglets.
 
 Les **mises à jour** arrivent toutes seules : la nouvelle version se
 télécharge en arrière-plan et s'installe quand tu quittes l'appli. Une case
