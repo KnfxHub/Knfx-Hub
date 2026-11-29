@@ -20,5 +20,5 @@ public static class ReleaseChannel
     public const string Owner = "KnfxHub";
 
     /// <summary>The repository.</summary>
-    public const string Repository = "Knfx-Hub";
+    public const string Repository = "PkmHub";
 }

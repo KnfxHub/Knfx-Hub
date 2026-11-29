@@ -121,7 +121,7 @@ For a vulnerability, do not go through a public issue: see `SECURITY.md`.
 
 ## Repository settings
 
-- The repository address is `github.com/KnfxHub/Knfx-Hub`. It is written in
+- The repository address is `github.com/KnfxHub/PkmHub`. It is written in
   three places that must agree (`RepositoryAddressTests` checks it): `Owner`
   and `Repository` in `src/PkmHub.Core/Updates/ReleaseChannel.cs`,
   `RepositoryUrl` in `Directory.Build.props`, and the security link in

@@ -1,7 +1,7 @@
 ﻿# Ship a release
 
 > **PkmHub (since 1.1.0):** Windows only, updated from
-> github.com/KnfxHub/Knfx-Hub. To try a version before the players get it,
+> github.com/KnfxHub/PkmHub. To try a version before the players get it,
 > publish it as a pre-release (`gh release edit vX.Y.Z --draft=false
 > --prerelease`): the application only follows `releases/latest`, which
 > skips pre-releases. Once tried, `gh release edit vX.Y.Z --prerelease=false`

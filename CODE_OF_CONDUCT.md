@@ -32,7 +32,7 @@ falls under this paragraph.
 
 ## Reporting
 
-Open a [private security advisory](https://github.com/KnfxHub/Knfx-Hub/security/advisories/new)
+Open a [private security advisory](https://github.com/KnfxHub/PkmHub/security/advisories/new)
 if the matter is sensitive, or an issue otherwise. The same person
 reads both.
 

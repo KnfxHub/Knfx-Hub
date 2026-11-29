@@ -296,8 +296,10 @@ deletes old update leftovers, and `livraison.yml` also uploads the release
 as `KnfxHub.exe`, the asset older versions download. The single-instance
 names (`Local\KnfxHub.*` in `App.xaml.cs`) are kept on purpose: an old and a
 new build must still see each other during the update that crosses the
-rename. The links to github.com/KnfxHub/Knfx-Hub follow the GitHub
-repository, not the product name.
+rename. The repository itself was renamed from Knfx-Hub to PkmHub the same day;
+GitHub redirects the old address, so links already shared keep working.
+Never create a new repository named Knfx-Hub on this account: it would
+break that redirect.
 
 ## User data
 

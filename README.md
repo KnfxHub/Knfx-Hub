@@ -6,7 +6,7 @@
 
 **Tes tablettes PokeMMO côte à côte sur le PC, avec les guides, les baies et les events sous la main.**
 
-[**Télécharger la dernière version**](https://github.com/KnfxHub/Knfx-Hub/releases/latest)
+[**Télécharger la dernière version**](https://github.com/KnfxHub/PkmHub/releases/latest)
 
 </div>
 
@@ -35,7 +35,7 @@ et du rangement de la fenêtre de PokeMMO PC.
 ## Installer
 
 1. Télécharge **PkmHub.exe** sur la
-   [page de la dernière version](https://github.com/KnfxHub/Knfx-Hub/releases/latest),
+   [page de la dernière version](https://github.com/KnfxHub/PkmHub/releases/latest),
    dans la rubrique **Assets**.
 2. Range-le dans un dossier à toi, puis lance-le. Il n'y a rien d'autre à
    installer.
@@ -105,7 +105,7 @@ Tes réglages, tes tablettes et tes baies restent sur ton PC, dans
 
 Dans l'appli, ouvre les **Réglages** et clique sur **Signaler un problème** :
 le signalement est préparé avec le journal de l'appli. Tu peux aussi ouvrir
-une [issue](https://github.com/KnfxHub/Knfx-Hub/issues) sur GitHub.
+une [issue](https://github.com/KnfxHub/PkmHub/issues) sur GitHub.
 
 ## Sources et remerciements
 

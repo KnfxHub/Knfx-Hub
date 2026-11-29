@@ -9,5 +9,5 @@ blank_issues_enabled: true
 # the first person trying to open an issue.
 contact_links:
   - name: Security vulnerability
-    url: https://github.com/KnfxHub/Knfx-Hub/security/advisories/new
+    url: https://github.com/KnfxHub/PkmHub/security/advisories/new
     about: In private, never in a public issue. See SECURITY.md.
