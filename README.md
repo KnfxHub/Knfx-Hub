@@ -114,6 +114,8 @@ une [issue](https://github.com/KnfxHub/Knfx-Hub/issues) sur GitHub.
   [Berries Helper de PokeMMO Hub](https://pokemmohub.com/tools/berries).
 - **Event** : essaims et alphas annoncés par
   [pokemmotools.org](https://pokemmotools.org).
+- **Communauté** : merci au Discord de Patrouski,
+  [PokeMMO Duders](https://discord.com/servers/890279182867791932).
 - **Recopie d'écran** : [scrcpy](https://github.com/Genymobile/scrcpy) et
   [ADB](https://developer.android.com/tools/adb).
 - Basé sur un projet de [Falcomfr](https://github.com/Falcomfr), sous licence
