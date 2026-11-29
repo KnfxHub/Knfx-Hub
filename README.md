@@ -6,113 +6,121 @@
 
 **Tes tablettes PokeMMO côte à côte sur le PC, avec les guides, les baies et les events sous la main.**
 
-Basé sur un projet de [Falcomfr](https://github.com/Falcomfr) (licence MIT).
-Fonctionne avec [ADB](https://developer.android.com/tools/adb) et
-[scrcpy](https://github.com/Genymobile/scrcpy). Ce n'est pas un émulateur :
-le jeu tourne sur la tablette, Knfx-Hub recopie son écran et range les fenêtres.
+[**Télécharger la dernière version**](https://github.com/KnfxHub/Knfx-Hub/releases/latest)
 
 </div>
 
 ---
 
-## Les onglets
+Knfx-Hub n'est pas un émulateur : PokeMMO tourne sur tes tablettes Android, et
+Knfx-Hub affiche leur écran dans des fenêtres sur ton PC. Tu joues avec ta
+souris et ton clavier, une fenêtre à la fois.
 
-La barre du haut garde quatre onglets toujours visibles.
+Il n'y a **aucune automatisation** : pas de bot, pas de macro, rien ne joue à
+ta place. Chaque action dans le jeu est un clic ou une touche que tu fais
+toi-même.
 
-- **Appareils** : tes tablettes et téléphones, et les applis ouvertes sur
-  chacun. Le bouton **+** d'un appareil liste les applis de tous ses profils
-  (principal, Second Space, Dual Apps, profil de travail…). Celles que tu
-  coches s'ouvrent chacune dans sa fenêtre. **Tout lancer** ouvre d'un coup les
-  tablettes cochées et PokeMMO PC, puis remet chaque fenêtre à sa place.
-- **Guides** : les guides en tuiles, avec le lieu et le temps avant le rematch.
-  Les raids 6☆ (Heatran, Cresselia, Meloetta, Cobaltium, Terrakium, Viridium)
-  sont traduits tour par tour, avec les équipes P1 à P4 et la cible de chaque
-  attaque. Le Gym Rerun 6 Pillars passe tout seul à l'arène suivante.
-- **Baies** : le tableau des baies, avec l'arrosage au survol des gouttes.
-- **Event** : les essaims, alphas et phénos postés par Alphapedia sur ton
-  serveur Discord, traduits en français, avec un son et une pastille pour
-  chaque nouvelle annonce (voir plus bas).
+## Ce qu'il faut
 
-## Les fenêtres
+- Un PC sous **Windows 10 ou 11**.
+- Une ou plusieurs **tablettes Android** avec PokeMMO, branchées en USB ou
+  sur le même Wi-Fi que le PC.
+- Le **débogage USB** activé sur chaque tablette : l'appli t'explique comment
+  faire quand tu ajoutes ta première tablette.
 
-- Côte à côte, grille, cadre à onglets, plein écran, quatre tailles
-  prédéfinies, placement mémorisé.
-- Cadenas de taille et cadenas de place : une fenêtre verrouillée ne bouge plus
-  à la souris.
-- PokeMMO PC est mis à sa place dès que sa fenêtre apparaît.
+## Installer
 
-## Les tablettes
+1. Télécharge **KnfxHub.exe** sur la
+   [page de la dernière version](https://github.com/KnfxHub/Knfx-Hub/releases/latest),
+   dans la rubrique **Assets**.
+2. Range-le dans un dossier à toi, puis lance-le. Il n'y a rien d'autre à
+   installer.
+3. Au premier lancement, Windows peut afficher « Windows a protégé votre
+   ordinateur ». C'est parce que l'appli n'est pas signée par un certificat
+   payant. Clique sur **Informations complémentaires**, puis sur **Exécuter
+   quand même**.
+4. Dans l'onglet **Appareils**, ajoute ta tablette et laisse-toi guider.
 
-Écran de la tablette éteint pendant le jeu, son sur le PC, qualité d'image,
-codec, clavier et souris simulés, reconnexion Wi-Fi, état de la tablette
-(batterie, chauffe, lag) dans le titre des fenêtres. Knfx-Hub garde le Wi-Fi
-en faible latence et met chaque appli ouverte à l'abri de l'économie
-d'énergie d'Android.
+Les **mises à jour** arrivent toutes seules : la nouvelle version se
+télécharge en arrière-plan et s'installe quand tu quittes l'appli. Une case
+dans les réglages permet de les couper.
 
-Dans les réglages, `PackageName` (vide par défaut) désigne une appli à
-retrouver toute seule sur tous les profils de toutes les tablettes.
-Knfx-Hub ne fonctionne qu'avec des appareils Android.
+## Ce que fait l'appli
 
-## L'onglet Event
+### Appareils
 
-L'onglet Event affiche les essaims et les alphas annoncés par
-[pokemmotools.org](https://pokemmotools.org), avec une notification et un son
-pour chaque nouvelle annonce, traduite en français. Il n'y a rien à régler :
-Knfx-Hub s'abonne lui-même aux deux flux publics que le site propose à tous
-les joueurs (`ntfy.pokemmotools.org/swarmpings` et `/alphapings`).
+Tes tablettes et les jeux ouverts sur chacune, y compris sur les profils
+clonés (Second Space, Dual Apps…). **Tout lancer** ouvre d'un coup les
+tablettes cochées et PokeMMO PC, puis remet chaque fenêtre à sa place. Un
+compteur indique depuis combien de temps tu joues, et les écrans des tablettes
+s'éteignent tout seuls après une minute pour économiser la batterie.
 
-Dans les réglages, deux cases choisissent ce qui s'affiche : Essaims et
-Alphas. Les annonces sont relues toutes les 30 s. La dernière réponse de
-chaque flux est gardée dans `%LOCALAPPDATA%\KnfxHub\event-*.json` : c'est le
-fichier à regarder, ou à joindre à un signalement, quand une annonce est mal
-lue.
+### Les fenêtres
 
-## Installer et lancer
+Côte à côte, en grille, dans un cadre à onglets ou en plein écran, avec des
+tailles prédéfinies et un placement mémorisé. Une fenêtre verrouillée ne bouge
+plus à la souris. Le client PokeMMO PC peut se ranger à côté des autres.
 
-- **Pour jouer** : télécharge `KnfxHub.exe` sur la
-  [page de la dernière version](https://github.com/KnfxHub/Knfx-Hub/releases/latest)
-  et lance-le. Il n'y a rien à installer, pas même .NET. Au premier
-  lancement, Windows peut afficher « Windows a protégé votre ordinateur » :
-  clique sur **Informations complémentaires**, puis **Exécuter quand même**.
-- **Les mises à jour** arrivent toutes seules : la nouvelle version se
-  télécharge en arrière-plan et s'installe quand tu quittes l'appli. Une case
-  dans les réglages permet de les couper.
-- **Pour modifier l'appli** : double-clique sur `Lancer-KnfxHub.bat`. Il
-  vérifie le SDK .NET 10, construit l'appli dans `programme\` et met à jour
-  le raccourci « Knfx-Hub » du bureau.
+### Guides
 
-En ligne de commande :
+Les raids 6☆ (Heatran, Cresselia, Meloetta, Cobaltium, Terrakium, Viridium),
+traduits tour par tour avec les équipes et la cible de chaque attaque. Le Gym
+Rerun 6 Pillars, arène par arène. Les rematchs de Ho-Oh et de Red, avec le
+temps avant le prochain. Ce sont des textes à lire : c'est toi qui joues.
 
-```bash
-dotnet build KnfxHub.slnx
-dotnet test KnfxHub.slnx
-dotnet publish src/KnfxHub.App -c Release        # Windows : KnfxHub.exe
-```
+### Baies
 
-Les projets et espaces de noms s'appellent `KnfxHub.*`, l'exécutable
-`KnfxHub.exe`, et les réglages vivent dans `%LOCALAPPDATA%\KnfxHub`.
+Tes plantations, avec les gouttes d'eau, l'heure d'arrosage et l'heure de
+récolte. Un clic sur le titre d'une colonne passe du temps restant à l'heure
+fixe. Une notification te prévient quand il faut arroser ou récolter.
 
-## Sources
+### Event
+
+Les essaims et les alphas du moment, traduits en français, avec une
+notification et un son pour chaque nouvelle annonce. Rien à régler : les
+annonces viennent du flux public de [pokemmotools.org](https://pokemmotools.org).
+Deux cases dans les réglages choisissent ce qui s'affiche.
+
+### Les tablettes
+
+L'écran de la tablette peut rester éteint pendant que tu joues, et le son
+arrive sur le PC. L'état de la tablette (batterie, chauffe, lag) s'affiche
+dans le titre de sa fenêtre. Knfx-Hub garde le Wi-Fi rapide et empêche Android
+de mettre le jeu en veille.
+
+## À savoir
+
+Le staff de PokeMMO n'a pas de règle particulière sur les applis de recopie
+d'écran, mais ne peut pas garantir qu'une appli tierce ne soit jamais
+détectée. **Si le jeu affiche un jour un avertissement d'altération du client,
+arrête immédiatement d'utiliser Knfx-Hub.**
+
+Tes réglages, tes tablettes et tes baies restent sur ton PC, dans
+`%LOCALAPPDATA%\KnfxHub`. Rien de tout ça n'est envoyé ailleurs.
+
+## Un problème ?
+
+Dans l'appli, ouvre les **Réglages** et clique sur **Signaler un problème** :
+le signalement est préparé avec le journal de l'appli. Tu peux aussi ouvrir
+une [issue](https://github.com/KnfxHub/Knfx-Hub/issues) sur GitHub.
+
+## Sources et remerciements
 
 - **Baies** : durées, arrosages et récoltes d'après le
   [Berries Helper de PokeMMO Hub](https://pokemmohub.com/tools/berries).
 - **Event** : essaims et alphas annoncés par
   [pokemmotools.org](https://pokemmotools.org).
+- **Recopie d'écran** : [scrcpy](https://github.com/Genymobile/scrcpy) et
+  [ADB](https://developer.android.com/tools/adb).
+- Basé sur un projet de [Falcomfr](https://github.com/Falcomfr), sous licence
+  MIT.
 
-## Réglages du dépôt
-
-- **L'adresse du dépôt** est `github.com/KnfxHub/Knfx-Hub`. Elle est écrite à
-  trois endroits qui doivent rester identiques (le test
-  `RepositoryAddressTests` vérifie qu'ils le sont) : `Owner` et `Repository`
-  dans `src/KnfxHub.Core/Updates/ReleaseChannel.cs`, `RepositoryUrl` dans
-  `Directory.Build.props`, et le lien de sécurité dans
-  `.github/ISSUE_TEMPLATE/config.yml`.
-- `DiscordUrl` dans `src/KnfxHub.Core/ProductInfo.cs`, si tu as un serveur
-  communautaire. Vide par défaut : les boutons Discord sont alors retirés.
-- L'icône, dans `assets/app.png` et `assets/app.ico`.
+Knfx-Hub n'est ni affilié à PokeMMO, ni à Nintendo, ni à The Pokémon Company.
 
 ## Licence
 
 MIT. Voir [LICENSE](LICENSE) : la mention de copyright de Falcomfr doit être
 conservée. Les composants tiers sont listés dans
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+Pour modifier l'appli, voir [CONTRIBUTING.md](CONTRIBUTING.md).
