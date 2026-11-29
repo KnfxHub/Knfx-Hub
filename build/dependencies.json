@@ -1,6 +1,6 @@
 {
   "comment": [
-    "Source de vérité unique des composants tiers téléchargés par KnfxHub.",
+    "Source de vérité unique des composants tiers téléchargés par PkmHub.",
     "Toute URL utilisée à l'exécution ou par la CI doit figurer ici.",
     "Les empreintes sont vérifiées avant extraction ; une URL versionnée est",
     "immuable, ce qui rend l'empreinte stable.",
@@ -59,7 +59,7 @@
       "license": "Apache License 2.0",
       "licenseUrl": "https://github.com/Genymobile/scrcpy/blob/master/LICENSE",
       "redistributable": true,
-      "redistributionNote": "Version macOS Apple Silicon, téléchargée par le même mécanisme vérifié. L'archive amont contient aussi un adb : KnfxHub ne s'en sert pas et passe toujours à scrcpy celui de platform-tools-macos, pour qu'un seul serveur ADB tourne. Son LICENSE est conservé tel quel à l'extraction."
+      "redistributionNote": "Version macOS Apple Silicon, téléchargée par le même mécanisme vérifié. L'archive amont contient aussi un adb : PkmHub ne s'en sert pas et passe toujours à scrcpy celui de platform-tools-macos, pour qu'un seul serveur ADB tourne. Son LICENSE est conservé tel quel à l'extraction."
     },
     "platform-tools-linux": {
       "displayName": "Android SDK Platform-Tools",
@@ -86,7 +86,7 @@
       "license": "Apache License 2.0",
       "licenseUrl": "https://github.com/Genymobile/scrcpy/blob/master/LICENSE",
       "redistributable": true,
-      "redistributionNote": "Version Linux x86_64, téléchargée par le même mécanisme vérifié ; empreinte recoupée avec celle que GitHub publie pour l'asset. Comme sur Mac, l'adb de l'archive n'est pas utilisé : KnfxHub passe celui de platform-tools-linux, pour qu'un seul serveur ADB tourne. Son LICENSE est conservé tel quel à l'extraction."
+      "redistributionNote": "Version Linux x86_64, téléchargée par le même mécanisme vérifié ; empreinte recoupée avec celle que GitHub publie pour l'asset. Comme sur Mac, l'adb de l'archive n'est pas utilisé : PkmHub passe celui de platform-tools-linux, pour qu'un seul serveur ADB tourne. Son LICENSE est conservé tel quel à l'extraction."
     }
   }
 }

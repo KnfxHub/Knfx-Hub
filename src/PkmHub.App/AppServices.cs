@@ -1,0 +1,146 @@
+﻿using System.IO;
+using System.Net;
+using System.Net.Http;
+using System.Reflection;
+using PkmHub.App.Services;
+using PkmHub.App.ViewModels;
+using PkmHub.App.Windows;
+using PkmHub.Core.Accounts;
+using PkmHub.Core.Adb;
+using PkmHub.Core.Android;
+using PkmHub.Core.Dependencies;
+using PkmHub.Core.Devices;
+using PkmHub.Core.Hotkeys;
+using PkmHub.Core.Processes;
+using PkmHub.Core.Scrcpy;
+using PkmHub.Core.Sessions;
+using PkmHub.Core.Settings;
+using PkmHub.Core.Storage;
+using PkmHub.Core.Updates;
+using PkmHub.Core.Users;
+using PkmHub.Core.Windows;
+using PkmHub.Infrastructure.Adb;
+using PkmHub.Infrastructure.Android;
+using PkmHub.Infrastructure.Dependencies;
+using PkmHub.Infrastructure.Devices;
+using PkmHub.Infrastructure.Hotkeys;
+using PkmHub.Infrastructure.Processes;
+using PkmHub.Infrastructure.Scrcpy;
+using PkmHub.Infrastructure.Storage;
+using PkmHub.Infrastructure.Updates;
+using PkmHub.Infrastructure.Windows;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+
+namespace PkmHub.App;
+
+/// <summary>
+/// Service composition. A single place describes how the pieces
+/// fit together.
+/// </summary>
+public static class AppServices
+{
+    public static IServiceCollection AddPkmHub(this IServiceCollection services)
+    {
+        ArgumentNullException.ThrowIfNull(services);
+
+        // Locations and persistence.
+        services.AddSingleton<IAppPaths>(_ =>
+        {
+            var paths = new AppPaths();
+            paths.EnsureCreated();
+            return paths;
+        });
+
+        services.AddSingleton(CreateStore<AppSettingsDocument>(p => p.SettingsFile));
+        services.AddSingleton(CreateStore<DeviceRegistryDocument>(p => p.DevicesFile));
+
+        services.AddSingleton<SettingsService>();
+
+        // Process execution.
+        services.AddSingleton<IProcessRunner, ProcessRunner>();
+        services.AddSingleton<IProcessLauncher, ProcessLauncher>();
+
+        // Third-party components.
+        services.AddSingleton(_ => new HttpClient { Timeout = TimeSpan.FromMinutes(10) });
+        services.AddSingleton<IDependencyProvisioner, ArchiveDependencyProvisioner>();
+
+        // Updates, from the repository's releases (back on 2026-11-28, once
+        // the repository existed). Its own client: a sixty-megabyte
+        // executable does not download in the time allotted to a web page.
+        services.AddSingleton<IReleaseSource>(provider => new GitHubReleaseSource(
+            new HttpClient { Timeout = TimeSpan.FromMinutes(10) },
+            ReleaseChannel.Owner,
+            ReleaseChannel.Repository,
+            provider.GetRequiredService<ILogger<GitHubReleaseSource>>()));
+        services.AddSingleton(_ => new UpdateTarget(
+            ReleaseParser.Normalize(ReleaseParser.VersionOf(
+                Assembly.GetEntryAssembly()
+                    ?.GetCustomAttribute<AssemblyInformationalVersionAttribute>()
+                    ?.InformationalVersion
+                    .Split('+')[0])),
+            Environment.ProcessPath ?? string.Empty));
+        services.AddSingleton<UpdateService>();
+        services.AddSingleton<WebViewEnvironment>();
+        services.AddSingleton<IShortcutWriter, Win32ShortcutWriter>();
+
+        services.AddSingleton<IAdbLocator, AdbLocator>();
+        services.AddSingleton<SdlFocusFix>();
+        services.AddSingleton<IScrcpyLocator, ScrcpyLocator>();
+        services.AddSingleton<ToolPreparation>();
+
+        // Phones.
+        services.AddSingleton<IAdbClient, AdbClient>();
+        services.AddSingleton<IDeviceRegistry, DeviceRegistry>();
+        services.AddSingleton<IUsbEnumerationInspector, WindowsUsbInspector>();
+        services.AddSingleton<DeviceDiscoveryService>();
+        services.AddSingleton<IAddressProbe, TcpAddressProbe>();
+        services.AddSingleton<AdbDeviceWatch>();
+        services.AddSingleton<DevicePairingService>();
+        services.AddSingleton<DeviceReconnectService>();
+        services.AddSingleton<AndroidUserService>();
+
+        // Game.
+        services.AddSingleton<AppInstanceService>();
+        services.AddSingleton<IAppIconProvider, AppIconProvider>();
+        services.AddSingleton<IAppLauncher, AndroidAppLauncher>();
+        services.AddSingleton<AppRestartService>();
+        services.AddSingleton<ScrcpySessionManager>();
+
+        // Windows and shortcuts.
+        services.AddSingleton<IWindowController, Win32WindowController>();
+        services.AddSingleton<WindowManagerService>();
+        services.AddSingleton<IHotkeyRegistrar, Win32HotkeyRegistrar>();
+
+        // Interface.
+        services.AddSingleton<IDialogService, DialogService>();
+        services.AddSingleton<DiagnosticReporter>();
+        services.AddSingleton<GameLauncher>();
+
+        services.AddSingleton<InstanceListViewModel>();
+        services.AddTransient<AddDeviceViewModel>();
+        services.AddTransient<AddDeviceWindow>();
+        services.AddTransient<HelpViewModel>();
+        services.AddTransient<HelpWindow>();
+        services.AddTransient<SleepHelpViewModel>();
+        services.AddTransient<SleepHelpWindow>();
+        services.AddTransient<InputHelpViewModel>();
+        services.AddTransient<InputHelpWindow>();
+        services.AddSingleton<WindowPlacements>();
+
+        services.AddTransient<HotkeyEditorViewModel>();
+        services.AddTransient<HotkeyEditorWindow>();
+        services.AddSingleton<ConfiguratorViewModel>();
+        services.AddSingleton<ConfiguratorWindow>();
+
+        return services;
+    }
+
+    /// <summary>Builds a JSON store for a given document.</summary>
+    private static Func<IServiceProvider, IDocumentStore<T>> CreateStore<T>(Func<IAppPaths, string> path)
+        where T : class, new() =>
+        provider => new JsonDocumentStore<T>(
+            path(provider.GetRequiredService<IAppPaths>()),
+            provider.GetRequiredService<ILoggerFactory>().CreateLogger($"Store.{typeof(T).Name}"));
+
+}

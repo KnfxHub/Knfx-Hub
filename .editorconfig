@@ -58,17 +58,17 @@ dotnet_diagnostic.CA1873.severity = none
 # The view models expose properties bound by XAML. Making them static would
 # break the data binding, and injected services must stay instances for
 # dependency injection. CA1822 therefore makes no sense here.
-[src/KnfxHub.App/**/*.cs]
+[src/PkmHub.App/**/*.cs]
 dotnet_diagnostic.CA1822.severity = none
 
 # CA1416 reports a call reserved to one platform. It is turned off where
 # calling Windows is the project's job, and left on elsewhere: it is what
-# would warn that a Windows call has slipped into KnfxHub.Core, which the
+# would warn that a Windows call has slipped into PkmHub.Core, which the
 # architecture rule forbids. Turned off everywhere, it protected nothing.
-[src/KnfxHub.App/**/*.cs]
+[src/PkmHub.App/**/*.cs]
 dotnet_diagnostic.CA1416.severity = none
 
-[src/KnfxHub.Infrastructure/**/*.cs]
+[src/PkmHub.Infrastructure/**/*.cs]
 dotnet_diagnostic.CA1416.severity = none
 
 [build/**/*.cs]

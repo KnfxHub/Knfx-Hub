@@ -76,7 +76,7 @@ jobs:
           "numero=$version" >> $env:GITHUB_OUTPUT
 
       - name: Test
-        run: dotnet test KnfxHub.slnx --configuration Release --nologo
+        run: dotnet test PkmHub.slnx --configuration Release --nologo
 
       # The options live in the profile, the only place they are written.
       - name: Publish
@@ -84,7 +84,7 @@ jobs:
         env:
           VERSION: ${{ steps.version.outputs.numero }}
         run: >
-          dotnet publish src/KnfxHub.App
+          dotnet publish src/PkmHub.App
           -p:PublishProfile=win-x64
           "-p:Version=$env:VERSION"
           --output publication
@@ -103,9 +103,9 @@ jobs:
 
           # An executable depending on the installed .NET weighs about a
           # hundred and fifty kilobytes. Ours weighs sixty million.
-          $poids = (Get-Item publication/KnfxHub.exe).Length
+          $poids = (Get-Item publication/PkmHub.exe).Length
           if ($poids -lt 40MB) {
-            throw "KnfxHub.exe only weighs $([math]::Round($poids / 1MB, 1)) MB: it does not embed the runtime."
+            throw "PkmHub.exe only weighs $([math]::Round($poids / 1MB, 1)) MB: it does not embed the runtime."
           }
 
           Write-Host "A single file, $([math]::Round($poids / 1MB, 1)) MB, runtime embedded."
@@ -117,13 +117,13 @@ jobs:
           # quotes when it warns. An executable that does not carry its name
           # defends itself poorly, and an old name can linger there for
           # weeks after a rename with nothing to say so.
-          $v = (Get-Item publication/KnfxHub.exe).VersionInfo
+          $v = (Get-Item publication/PkmHub.exe).VersionInfo
           $manques = @()
 
           if (-not $v.ProductName)     { $manques += 'ProductName' }
           if (-not $v.FileDescription) { $manques += 'FileDescription' }
           if (-not $v.CompanyName)     { $manques += 'CompanyName' }
-          if ($v.FileDescription -eq 'KnfxHub') { $manques += 'FileDescription (file name instead of a sentence)' }
+          if ($v.FileDescription -eq 'PkmHub') { $manques += 'FileDescription (file name instead of a sentence)' }
 
           Write-Host "ProductName     $($v.ProductName)"
           Write-Host "FileDescription $($v.FileDescription)"
@@ -143,9 +143,9 @@ jobs:
         if: env.SIGNING_COMMAND != ''
         shell: pwsh
         run: |
-          Invoke-Expression "$env:SIGNING_COMMAND publication/KnfxHub.exe"
+          Invoke-Expression "$env:SIGNING_COMMAND publication/PkmHub.exe"
 
-          $s = Get-AuthenticodeSignature publication/KnfxHub.exe
+          $s = Get-AuthenticodeSignature publication/PkmHub.exe
           Write-Host "Signature: $($s.Status) $($s.SignerCertificate.Subject)"
 
           if ($s.Status -ne 'Valid') { throw "The signature did not take: $($s.Status)" }
@@ -153,7 +153,14 @@ jobs:
       - name: Checksum
         shell: pwsh
         run: |
-          $hash = (Get-FileHash publication/KnfxHub.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          $hash = (Get-FileHash publication/PkmHub.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  PkmHub.exe" | Set-Content -NoNewline publication/PkmHub.exe.sha256
+
+          # Versions installed before the PkmHub rename download
+          # "KnfxHub.exe" from /releases/latest. The same file under that
+          # name lets them update; afterwards they ask for PkmHub.exe.
+          # Remove once every player is past 1.1.3.
+          Copy-Item publication/PkmHub.exe publication/KnfxHub.exe
           "$hash  KnfxHub.exe" | Set-Content -NoNewline publication/KnfxHub.exe.sha256
           Write-Host "SHA256 $hash"
 
@@ -204,8 +211,8 @@ jobs:
           $null = Extraire CHANGELOG.fr.md notes.fr.md $anglaises
           $null = Extraire CHANGELOG.es.md notes.es.md $anglaises
 
-          # The body opens on what KnfxHub is: search engines index the
-          # release page, and "KnfxHub 0.12.1" tells someone looking for a way
+          # The body opens on what PkmHub is: search engines index the
+          # release page, and "PkmHub 0.12.1" tells someone looking for a way
           # to play on PC nothing. The assets stay bare, so versions after
           # 0.7.10 and Discord show the note as before.
           @(
@@ -236,12 +243,14 @@ jobs:
           $mode = if ($env:MODE -eq 'prerelease') { '--prerelease' } else { '--draft' }
 
           gh release create $env:ETIQUETTE `
+            publication/PkmHub.exe `
+            publication/PkmHub.exe.sha256 `
             publication/KnfxHub.exe `
             publication/KnfxHub.exe.sha256 `
             notes.en.md `
             notes.fr.md `
             notes.es.md `
             --target $env:GITHUB_SHA `
-            --title "KnfxHub $env:VERSION" `
+            --title "PkmHub $env:VERSION" `
             --notes-file corps.md `
             $mode

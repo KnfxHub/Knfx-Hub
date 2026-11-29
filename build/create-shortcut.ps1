@@ -1,4 +1,4 @@
-﻿# Creates or refreshes the "KnfxHub" desktop shortcut.
+﻿# Creates or refreshes the "PkmHub" desktop shortcut.
 #
 # The shortcut targets build\lanceur.exe, not the binary and no longer
 # lancer.cmd. Targeting the binary guaranteed nothing: it dated from the
@@ -35,7 +35,7 @@
 param(
     [string]$Target = (Join-Path $PSScriptRoot 'lanceur.exe'),
     [string]$Icon = (Join-Path $PSScriptRoot '..\assets\app.ico'),
-    [string]$Name = 'KnfxHub'
+    [string]$Name = 'PkmHub'
 )
 
 if (-not (Test-Path $Target)) {

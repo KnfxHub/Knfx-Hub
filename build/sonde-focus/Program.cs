@@ -67,7 +67,7 @@ while (DateTime.UtcNow < jusqua)
 
 static void Processus()
 {
-    foreach (var nom in new[] { "KnfxHub", "scrcpy", "adb" })
+    foreach (var nom in new[] { "PkmHub", "scrcpy", "adb" })
     {
         var identifiants = Process.GetProcessesByName(nom).Select(p => p.Id).ToList();
 
@@ -130,7 +130,7 @@ static void Etat()
             // explorer and firefox act as witnesses: surely not
             // attached, they show what the reading returns for an
             // ordinary thread.
-            if (nom is "KnfxHub" or "scrcpy" or "explorer" or "firefox")
+            if (nom is "PkmHub" or "scrcpy" or "explorer" or "firefox")
             {
                 fils.TryAdd(filFenetre, $"{nom}({processus})");
             }
@@ -188,7 +188,7 @@ static void Etat()
             _ = parametre;
             _ = Natives.GetWindowThreadProcessId(fenetre, out var processus);
 
-            if (Nom(processus) == "KnfxHub" && Natives.IsWindowVisible(fenetre))
+            if (Nom(processus) == "PkmHub" && Natives.IsWindowVisible(fenetre))
             {
                 cadres.Add(fenetre);
             }
@@ -207,7 +207,7 @@ static void Etat()
             {
                 var filEnfant = Natives.GetWindowThreadProcessId(enfant, out var processus);
 
-                if (Nom(processus) != "KnfxHub")
+                if (Nom(processus) != "PkmHub")
                 {
                     // Visible or not: does the hidden tab keep costing?
                     var vue = Natives.IsWindowVisible(enfant) ? "VISIBLE" : "cachée ";

@@ -6,8 +6,8 @@
 // none of that belongs in a test.
 //
 // To run: dotnet run --project build/sonde-reglages -- <file path>
-using KnfxHub.Core.Settings;
-using KnfxHub.Infrastructure.Storage;
+using PkmHub.Core.Settings;
+using PkmHub.Infrastructure.Storage;
 
 using Microsoft.Extensions.Logging.Abstractions;
 
@@ -29,7 +29,7 @@ if (!File.Exists(source))
 
 // A copy, in a folder to be discarded: reading rewrites the migrated
 // file, and there is no question of touching the original.
-var directory = Path.Combine(Path.GetTempPath(), "knfxhub-sonde-" + Guid.NewGuid().ToString("N"));
+var directory = Path.Combine(Path.GetTempPath(), "pkmhub-sonde-" + Guid.NewGuid().ToString("N"));
 Directory.CreateDirectory(directory);
 
 var copy = Path.Combine(directory, "settings.json");

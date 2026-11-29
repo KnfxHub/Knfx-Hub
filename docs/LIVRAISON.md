@@ -1,13 +1,13 @@
 ﻿# Ship a release
 
-> **Knfx-Hub (since 1.1.0):** Windows only, updated from
+> **PkmHub (since 1.1.0):** Windows only, updated from
 > github.com/KnfxHub/Knfx-Hub. To try a version before the players get it,
 > publish it as a pre-release (`gh release edit vX.Y.Z --draft=false
 > --prerelease`): the application only follows `releases/latest`, which
 > skips pre-releases. Once tried, `gh release edit vX.Y.Z --prerelease=false`
 > hands it to everyone.
 
-KnfxHub updates itself from the repository's releases. The application asks
+PkmHub updates itself from the repository's releases. The application asks
 for the latest one at startup, downloads it in the background if the
 "Update itself automatically" box is checked, verifies its checksum, and
 installs the new executable on exit. The release note appears at the next
@@ -18,7 +18,7 @@ startup, the one that finally runs the new version.
 The repository must be **public**: the application follows its
 `releases/latest` link without a token, and versions up to 0.7.10 query the
 API the same way. Its account and its name are written in
-`src/KnfxHub.Core/Updates/ReleaseChannel.cs`.
+`src/PkmHub.Core/Updates/ReleaseChannel.cs`.
 
 As long as the repository does not exist, the request returns "nothing to
 report" and the application knows no more than that: nothing breaks,
@@ -41,7 +41,7 @@ nothing is shown.
    ```
 
 The pipeline builds, publishes, computes the checksum and creates the
-release with five files, then the Mac and Linux jobs add two each (see "The Mac" and "Linux"): `KnfxHub.exe`, `KnfxHub.exe.sha256`, `notes.en.md`,
+release with five files, then the Mac and Linux jobs add two each (see "The Mac" and "Linux"): `PkmHub.exe`, `PkmHub.exe.sha256`, `notes.en.md`,
 `notes.fr.md` and `notes.es.md`. The first two are the names the application
 requires: from 0.7.11 onward it builds their addresses from the tag, and a
 release missing either one fails to download without replacing anything. The
@@ -50,11 +50,11 @@ notes are optional to it: without them it shows no note.
 ## What the file is published with
 
 The options live in a single file,
-`src/KnfxHub.App/Properties/PublishProfiles/win-x64.pubxml`, which the
+`src/PkmHub.App/Properties/PublishProfiles/win-x64.pubxml`, which the
 pipeline, the development launcher and `AGENTS.md` all three point to:
 
 ```
-dotnet publish src/KnfxHub.App -p:PublishProfile=win-x64 -o publication
+dotnet publish src/PkmHub.App -p:PublishProfile=win-x64 -o publication
 ```
 
 They used to live copied across these three places, with nothing checking
@@ -69,11 +69,11 @@ since a framework-dependent binary weighing one hundred fifty kilobytes
 drags along some forty companion files.
 
 Translations, meanwhile, are checked at build time and not on the binary:
-searching for `fr/KnfxHub.Core.resources.dll` in the bytes falls back on the
+searching for `fr/PkmHub.Core.resources.dll` in the bytes falls back on the
 embedded `deps.json`, which lists the satellites even when
 `SatelliteResourceLanguages` excluded them. Verified: a file published
 without them weighs half a megabyte less and still passes the search. So
-the check is on the property itself, in `src/KnfxHub.App/KnfxHub.App.csproj`,
+the check is on the property itself, in `src/PkmHub.App/PkmHub.App.csproj`,
 alongside the ones for embedded resources.
 
 ## What the application does with all this
@@ -89,7 +89,7 @@ deleted without having been used.
 
 **It never replaces itself mid session.** A running executable cannot be
 overwritten, but it can be renamed: on exit, the old one moves aside as
-`KnfxHub.exe.ancien`, the new one takes its place, and the next startup
+`PkmHub.exe.ancien`, the new one takes its place, and the next startup
 sweeps away what remains. If the second half fails, the first is undone.
 
 **None of this counts as a failure.** No network, missing repository,
@@ -100,18 +100,18 @@ with the version it has.
 
 The same tag also builds the Mac version: the `mac` job, on GitHub's
 Mac, waits for the PC's job, runs the tests there, publishes
-`src/KnfxHub.Mac` and adds `KnfxHub-mac.zip` and `KnfxHub-mac.zip.sha256` to the
+`src/PkmHub.Mac` and adds `PkmHub-mac.zip` and `PkmHub-mac.zip.sha256` to the
 draft. Those two names are the ones the Mac application and
 `site/install-mac.sh` ask for.
 
 Players install it with one line in the Terminal:
 
 ```
-curl -fsSL https://knfxhub.app/install-mac.sh | bash
+curl -fsSL https://pkmhub.app/install-mac.sh | bash
 ```
 
 and the application updates itself afterwards, as on the PC. No Apple
-Developer ID: downloaded by curl, and later by KnfxHub itself, the archive
+Developer ID: downloaded by curl, and later by PkmHub itself, the archive
 carries no quarantine mark, so Gatekeeper lets it open. The same `.app`
 downloaded with a browser is refused unless the player goes through
 Privacy & Security, "Open Anyway".
@@ -125,21 +125,21 @@ after each one.
 ## Linux
 
 The same tag builds Linux too: the `linux` job, on Ubuntu, waits for the
-PC's job, runs the tests there, publishes `src/KnfxHub.Mac` self-contained for
+PC's job, runs the tests there, publishes `src/PkmHub.Mac` self-contained for
 `linux-x64` (no .NET to install), adds `assets/app.png` for the application
-menu, and adds `KnfxHub-linux-x64.tar.gz` and `KnfxHub-linux-x64.tar.gz.sha256`
+menu, and adds `PkmHub-linux-x64.tar.gz` and `PkmHub-linux-x64.tar.gz.sha256`
 to the draft. Those are the names `site/install-linux.sh` asks for.
 
 Players install it with one line in a terminal:
 
 ```
-curl -fsSL https://knfxhub.app/install-linux.sh | bash
+curl -fsSL https://pkmhub.app/install-linux.sh | bash
 ```
 
 into their own folders, without a password: the application in
-`~/.local/share/knfxhub-app`, a `knfxhub` command in `~/.local/bin` and an entry
+`~/.local/share/pkmhub-app`, a `pkmhub` command in `~/.local/bin` and an entry
 in the application menu. Running the line again updates it; the application
-does not update itself on Linux. Its data stays in `~/.local/share/KnfxHub`.
+does not update itself on Linux. Its data stays in `~/.local/share/PkmHub`.
 
 The per-push check (`controle.yml`) also builds it and starts it on a virtual
 screen, so a Linux regression shows before a tag.
@@ -194,7 +194,7 @@ binary whose release note lied.
 
 ```
 gh release view v0.2.0
-sha256sum KnfxHub.exe
+sha256sum PkmHub.exe
 ```
 
 The checksum shown must match the one in the release's `.sha256` file.
@@ -206,7 +206,7 @@ up to 0.7.10 read. The later ones read the three notes as assets, and the
 application shows them first: edit the section in the three changelogs, write
 each section to `notes.en.md`, `notes.fr.md` and `notes.es.md`, then replace
 the body and the assets. The body is `notes.en.md` behind the two lines that
-say what KnfxHub is, built in the "Release notes" step of `livraison.yml`:
+say what PkmHub is, built in the "Release notes" step of `livraison.yml`:
 rebuild `corps.md` the same way, or those lines are lost.
 
 ```

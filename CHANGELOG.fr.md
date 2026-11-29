@@ -4,6 +4,12 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ## [Unreleased]
 
+### Modifié
+
+- L'appli s'appelle maintenant PkmHub : nom, icône, exécutable (PkmHub.exe), dossier de données (%LOCALAPPDATA%\PkmHub), projets et espaces de noms (`PkmHub.slnx`, `src/PkmHub.*`).
+- Le dossier %LOCALAPPDATA%\KnfxHub est déplacé une fois sous le nouveau nom au premier lancement : réglages, appareils, profils et images suivent.
+- Les versions déjà installées se mettent à jour comme avant : chaque version est aussi publiée sous l'ancien nom KnfxHub.exe.
+
 ## [1.1.3] - 2026-11-29
 
 ### Corrigé

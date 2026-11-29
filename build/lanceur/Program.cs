@@ -1,10 +1,10 @@
 ﻿using System.ComponentModel;
 using System.Diagnostics;
 
-namespace KnfxHub.Lanceur;
+namespace PkmHub.Lanceur;
 
 /// <summary>
-/// Opens KnfxHub after making sure the published binary matches the code.
+/// Opens PkmHub after making sure the published binary matches the code.
 ///
 /// This is what the desktop shortcut targets. It used to target
 /// <c>lancer.cmd</c>, and before that the binary itself. Each of those
@@ -38,7 +38,7 @@ internal static class Program
     {
         var root = RepositoryRoot();
         var output = Path.Combine(root, "build", "publish");
-        var binary = Path.Combine(output, "KnfxHub.exe");
+        var binary = Path.Combine(output, "PkmHub.exe");
         var log = Path.Combine(root, "build", "publication.log");
 
         Republish(root, output, log);
@@ -73,7 +73,7 @@ internal static class Program
         var directory = new DirectoryInfo(AppContext.BaseDirectory);
 
         while (directory is not null
-               && !File.Exists(Path.Combine(directory.FullName, "KnfxHub.slnx")))
+               && !File.Exists(Path.Combine(directory.FullName, "PkmHub.slnx")))
         {
             directory = directory.Parent;
         }
@@ -102,7 +102,7 @@ internal static class Program
         foreach (var argument in new[]
                  {
                      "publish",
-                     Path.Combine("src", "KnfxHub.App"),
+                     Path.Combine("src", "PkmHub.App"),
                      "-p:PublishProfile=win-x64",
                      "-o", output,
                      "--nologo",

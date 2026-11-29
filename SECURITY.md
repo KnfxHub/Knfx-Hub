@@ -1,6 +1,6 @@
 # Report a vulnerability
 
-KnfxHub downloads two third-party tools, updates itself from GitHub, and
+PkmHub downloads two third-party tools, updates itself from GitHub, and
 drives a phone over ADB. If you find something that affects security,
 please report it privately rather than in a public issue.
 
@@ -19,18 +19,18 @@ all, hence this fallback route.
 what it takes to reproduce it. The application's diagnostic report is
 enough: it is already redacted of anything identifying.
 
-**What you can expect.** A reply within a week. KnfxHub is written by one
+**What you can expect.** A reply within a week. PkmHub is written by one
 person in their spare time: there is no on-call duty, no bug bounty, and
 no promised fix deadline.
 
 ## What counts as a vulnerability here
 
-- A way to make KnfxHub execute code, or to make it place a file it has
+- A way to make PkmHub execute code, or to make it place a file it has
   not verified.
 - A bypass of the setup checks: hash, size, HTTPS.
 - Personal data that survives the diagnostic report's redaction, or that
   reaches the logs when it should not. Pairing codes are included.
-- A web page opened by KnfxHub that loads anything other than HTTPS.
+- A web page opened by PkmHub that loads anything other than HTTPS.
 
 ## What does not count as one
 

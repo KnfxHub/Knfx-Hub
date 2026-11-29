@@ -1,8 +1,8 @@
 ﻿<div align="center">
 
-<img src="assets/app.png" alt="Knfx-Hub" width="112" height="112">
+<img src="assets/app.png" alt="PkmHub" width="112" height="112">
 
-# Knfx-Hub
+# PkmHub
 
 **Tes tablettes PokeMMO côte à côte sur le PC, avec les guides, les baies et les events sous la main.**
 
@@ -12,8 +12,8 @@
 
 ---
 
-Knfx-Hub n'est pas un émulateur : PokeMMO tourne sur tes tablettes Android, et
-Knfx-Hub affiche leur écran dans des fenêtres sur ton PC. Tu joues avec ta
+PkmHub n'est pas un émulateur : PokeMMO tourne sur tes tablettes Android, et
+PkmHub affiche leur écran dans des fenêtres sur ton PC. Tu joues avec ta
 souris et ton clavier, une fenêtre à la fois.
 
 Il n'y a **aucune automatisation** : pas de bot, pas de macro, rien ne joue à
@@ -34,7 +34,7 @@ et du rangement de la fenêtre de PokeMMO PC.
 
 ## Installer
 
-1. Télécharge **KnfxHub.exe** sur la
+1. Télécharge **PkmHub.exe** sur la
    [page de la dernière version](https://github.com/KnfxHub/Knfx-Hub/releases/latest),
    dans la rubrique **Assets**.
 2. Range-le dans un dossier à toi, puis lance-le. Il n'y a rien d'autre à
@@ -88,7 +88,7 @@ Deux cases dans les réglages choisissent ce qui s'affiche.
 
 L'écran de la tablette peut rester éteint pendant que tu joues, et le son
 arrive sur le PC. L'état de la tablette (batterie, chauffe, lag) s'affiche
-dans le titre de sa fenêtre. Knfx-Hub garde le Wi-Fi rapide et empêche Android
+dans le titre de sa fenêtre. PkmHub garde le Wi-Fi rapide et empêche Android
 de mettre le jeu en veille.
 
 ## À savoir
@@ -96,10 +96,10 @@ de mettre le jeu en veille.
 Le staff de PokeMMO n'a pas de règle particulière sur les applis de recopie
 d'écran, mais ne peut pas garantir qu'une appli tierce ne soit jamais
 détectée. **Si le jeu affiche un jour un avertissement d'altération du client,
-arrête immédiatement d'utiliser Knfx-Hub.**
+arrête immédiatement d'utiliser PkmHub.**
 
 Tes réglages, tes tablettes et tes baies restent sur ton PC, dans
-`%LOCALAPPDATA%\KnfxHub`. Rien de tout ça n'est envoyé ailleurs.
+`%LOCALAPPDATA%\PkmHub`. Rien de tout ça n'est envoyé ailleurs.
 
 ## Un problème ?
 
@@ -121,7 +121,7 @@ une [issue](https://github.com/KnfxHub/Knfx-Hub/issues) sur GitHub.
 - Basé sur un projet de [Falcomfr](https://github.com/Falcomfr), sous licence
   MIT.
 
-Knfx-Hub n'est ni affilié à PokeMMO, ni à Nintendo, ni à The Pokémon Company.
+PkmHub n'est ni affilié à PokeMMO, ni à Nintendo, ni à The Pokémon Company.
 
 ## Licence
 

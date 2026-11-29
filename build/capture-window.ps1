@@ -6,7 +6,7 @@
 # window too small and the capture ends up cropped.
 param(
     [int]$ProcessId = 0,
-    [string]$ProcessName = "KnfxHub",
+    [string]$ProcessName = "PkmHub",
     [string]$Output = (Join-Path $PSScriptRoot "capture.png"),
     [string]$WindowTitle = ""
 )

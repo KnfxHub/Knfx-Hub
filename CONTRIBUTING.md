@@ -19,8 +19,8 @@ runtime.
 ## Before opening a pull request
 
 ```
-dotnet build KnfxHub.slnx -warnaserror     # zero warnings, that is the target
-dotnet test KnfxHub.slnx                    # all green
+dotnet build PkmHub.slnx -warnaserror     # zero warnings, that is the target
+dotnet test PkmHub.slnx                    # all green
 ```
 
 The pipeline replays both. A request that breaks them will not be reviewed.
@@ -62,7 +62,7 @@ let them read as oversights:
   them in the wrong language. Every section from 0.3.0 onward is English.
 
 What the user reads on screen never lives in the code at all: it goes through
-`src/KnfxHub.Core/Localization/Strings*.resx`, in the three languages the
+`src/PkmHub.Core/Localization/Strings*.resx`, in the three languages the
 application ships. File logs follow that same language through
 `LogMessages*.resx`. Their constant French source templates remain the resource
 keys, including named structured parameters. Add each template or owned prose
@@ -106,14 +106,14 @@ For a vulnerability, do not go through a public issue: see `SECURITY.md`.
 
 ## Building and running
 
-- `Lancer-KnfxHub.bat` checks for the .NET 10 SDK, builds the app into
-  `programme\` and updates the "Knfx-Hub" desktop shortcut.
+- `Lancer-PkmHub.bat` checks for the .NET 10 SDK, builds the app into
+  `programme\` and updates the "PkmHub" desktop shortcut.
 - From the command line:
 
   ```
-  dotnet build KnfxHub.slnx
-  dotnet test KnfxHub.slnx
-  dotnet publish src/KnfxHub.App -p:PublishProfile=win-x64 -o publication
+  dotnet build PkmHub.slnx
+  dotnet test PkmHub.slnx
+  dotnet publish src/PkmHub.App -p:PublishProfile=win-x64 -o publication
   ```
 
 - Releases are built by `.github/workflows/livraison.yml`, see
@@ -123,10 +123,10 @@ For a vulnerability, do not go through a public issue: see `SECURITY.md`.
 
 - The repository address is `github.com/KnfxHub/Knfx-Hub`. It is written in
   three places that must agree (`RepositoryAddressTests` checks it): `Owner`
-  and `Repository` in `src/KnfxHub.Core/Updates/ReleaseChannel.cs`,
+  and `Repository` in `src/PkmHub.Core/Updates/ReleaseChannel.cs`,
   `RepositoryUrl` in `Directory.Build.props`, and the security link in
   `.github/ISSUE_TEMPLATE/config.yml`.
-- `DiscordUrl` in `src/KnfxHub.Core/ProductInfo.cs`, for a community server.
+- `DiscordUrl` in `src/PkmHub.Core/ProductInfo.cs`, for a community server.
   Empty by default: the Discord buttons are then left out.
 - The icon lives in `assets/app.png`, `assets/app.ico` and
   `assets/app-window.png`.

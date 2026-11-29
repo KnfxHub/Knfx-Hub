@@ -40,10 +40,10 @@ jobs:
           dotnet-version: '10.0.x'
 
       - name: Build
-        run: dotnet build KnfxHub.slnx --configuration Release --nologo -warnaserror
+        run: dotnet build PkmHub.slnx --configuration Release --nologo -warnaserror
 
       - name: Test
-        run: dotnet test KnfxHub.slnx --configuration Release --nologo --no-build
+        run: dotnet test PkmHub.slnx --configuration Release --nologo --no-build
 
       # A real phone's serial number lived for weeks in a decision and two
       # test files, one of them the very test checking that the redaction of
@@ -88,7 +88,7 @@ jobs:
       - name: Check the dependencies
         shell: pwsh
         run: |
-          $sortie = dotnet list KnfxHub.slnx package --vulnerable --include-transitive 2>&1 | Out-String
+          $sortie = dotnet list PkmHub.slnx package --vulnerable --include-transitive 2>&1 | Out-String
           Write-Host $sortie
 
           if ($sortie -match 'has the following vulnerable packages') {
@@ -101,4 +101,4 @@ jobs:
       # would have failed on one thousand nine hundred and fifty-six false
       # positives before it was put right.
       - name: Check the formatting
-        run: dotnet format KnfxHub.slnx --verify-no-changes --no-restore
+        run: dotnet format PkmHub.slnx --verify-no-changes --no-restore

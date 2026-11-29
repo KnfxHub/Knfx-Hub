@@ -1,0 +1,3069 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    Generated from a single table: the three files carry the same keys, and
+    a test checks it (StringsResourceTests).
+  -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppSubtitleForGame" xml:space="preserve">
+    <value> para Android</value>
+  </data>
+  <data name="ShortcutToggleSuffix" xml:space="preserve">
+    <value> para mostrar u ocultar</value>
+  </data>
+  <data name="HideThisWindow" xml:space="preserve">
+    <value>Ocultar esta ventana</value>
+  </data>
+  <data name="MinimizeThisWindow" xml:space="preserve">
+    <value>Minimizar en la barra de tareas</value>
+  </data>
+  <data name="WhatsNew" xml:space="preserve">
+    <value>Novedades</value>
+  </data>
+  <data name="AllVersions" xml:space="preserve">
+    <value>Todas las versiones</value>
+  </data>
+  <data name="ShowNotesAtStartup" xml:space="preserve">
+    <value>Mostrar las novedades tras una actualización</value>
+  </data>
+  <data name="ShowNotesAtStartupTip" xml:space="preserve">
+    <value>Sin marcar, la ventana de novedades ya no se abre al primer inicio tras una actualización. «Ver las novedades» las muestra en GitHub, en su idioma.</value>
+  </data>
+  <data name="SeeWhatsNew" xml:space="preserve">
+    <value>Ver las novedades</value>
+  </data>
+  <data name="AllVersionsTip" xml:space="preserve">
+    <value>Las novedades de cada versión, en GitHub.</value>
+  </data>
+  <data name="WhatsNewTip" xml:space="preserve">
+    <value>Leer lo que aporta esta versión</value>
+  </data>
+  <data name="StackTip" xml:space="preserve">
+    <value>Apilar todas las ventanas sobre la última usada, en su sitio y con su tamaño.</value>
+  </data>
+  <data name="SideBySide" xml:space="preserve">
+    <value>Lado a lado</value>
+  </data>
+  <data name="SideBySideTip" xml:space="preserve">
+    <value>Colocar dos ventanas una al lado de la otra, cada una en una mitad de la pantalla. La ventana activa va a la derecha.</value>
+  </data>
+  <data name="Grid" xml:space="preserve">
+    <value>En cuadrícula</value>
+  </data>
+  <data name="GridTip" xml:space="preserve">
+    <value>Colocar las ventanas en cuadrícula, cada una en un cuarto de la pantalla, en el orden de la lista. A partir de cuatro, las siguientes se apilan en la última casilla.</value>
+  </data>
+  <data name="ArrangeMenuTip" xml:space="preserve">
+    <value>Ordenar las ventanas: apilar, lado a lado o en cuadrícula</value>
+  </data>
+  <data name="Quit" xml:space="preserve">
+    <value>Salir</value>
+  </data>
+  <data name="QuitTip" xml:space="preserve">
+    <value>Cerrar la aplicación y las ventanas de juego</value>
+  </data>
+  <data name="TabShortcuts" xml:space="preserve">
+    <value>Atajos</value>
+  </data>
+  <data name="TabWindows" xml:space="preserve">
+    <value>Ventanas</value>
+  </data>
+  <data name="TabDevices" xml:space="preserve">
+    <value>Dispositivos</value>
+  </data>
+  <data name="EditShortcuts" xml:space="preserve">
+    <value>Modificar los atajos</value>
+  </data>
+  <data name="PlaceWindowsHeading" xml:space="preserve">
+    <value>COLOCACIÓN DE VENTANA</value>
+  </data>
+  <data name="PlaceWindowsTip" xml:space="preserve">
+    <value>Haz clic en una casilla para agrupar todas las ventanas en ese punto de la pantalla. Es también la esquina donde se abren las ventanas que aún no tienen sitio guardado.</value>
+  </data>
+  <data name="WindowSizeHeading" xml:space="preserve">
+    <value>REDIMENSIÓN DE VENTANA</value>
+  </data>
+  <data name="WindowSizeTip" xml:space="preserve">
+    <value>En proporción de la pantalla, no en píxeles: el mismo aspecto en todas las pantallas. Ctrl+1 a Ctrl+5 dan cinco tamaños.</value>
+  </data>
+  <data name="QualityHeading" xml:space="preserve">
+    <value>CALIDAD</value>
+  </data>
+  <data name="CustomQualityTip" xml:space="preserve">
+    <value>Ajustes finos de la calidad personalizada</value>
+  </data>
+  <data name="QualityLow" xml:space="preserve">
+    <value>Baja</value>
+  </data>
+  <data name="QualityLowTip" xml:space="preserve">
+    <value>720 como máximo, 30 imágenes por segundo, tasa reducida, teléfono consultado con menos frecuencia. Para equipos modestos o muchas cuentas.</value>
+  </data>
+  <data name="QualityMedium" xml:space="preserve">
+    <value>Media</value>
+  </data>
+  <data name="QualityMediumTip" xml:space="preserve">
+    <value>1080 como máximo, 30 imágenes por segundo. Conviene a la mayoría de los equipos.</value>
+  </data>
+  <data name="QualityElevated" xml:space="preserve">
+    <value>Alta</value>
+  </data>
+  <data name="QualityElevatedTip" xml:space="preserve">
+    <value>1080 como máximo, 60 imágenes por segundo en lugar de 30. Para la cuenta que juegas, las demás en Media.</value>
+  </data>
+  <data name="QualityMaximum" xml:space="preserve">
+    <value>Muy alta</value>
+  </data>
+  <data name="QualityMaximumTip" xml:space="preserve">
+    <value>Imagen en 1440 como máximo, 60 imágenes por segundo. Duro para el teléfono: resérvalo para un aparato reciente, y en Wi-Fi para una red que aguante.</value>
+  </data>
+  <data name="QualityCustom" xml:space="preserve">
+    <value>Personalizada</value>
+  </data>
+  <data name="QualityCustomTip" xml:space="preserve">
+    <value>Ajusta tú mismo la resolución, la cadencia, el detalle de imagen y el códec. Para quien sabe lo que quiere.</value>
+  </data>
+  <data name="QualityValues" xml:space="preserve">
+    <value>{0} p máx. · {1} fps · unos {2} Mb/s por ventana</value>
+  </data>
+  <data name="FineSettingsHeading" xml:space="preserve">
+    <value>AJUSTES FINOS</value>
+  </data>
+  <data name="MaxResolution" xml:space="preserve">
+    <value>Resolución máx.</value>
+  </data>
+  <data name="MaxResolutionTip" xml:space="preserve">
+    <value>Un tope: la resolución real sigue el tamaño de la ventana y puede ser menor.</value>
+  </data>
+  <data name="FrameRate" xml:space="preserve">
+    <value>Cadencia</value>
+  </data>
+  <data name="ImageDetail" xml:space="preserve">
+    <value>Detalle de imagen</value>
+  </data>
+  <data name="ImageDetailTip" xml:space="preserve">
+    <value>Bits por píxel y por imagen. La tasa sigue el tamaño de la ventana, para una imagen igual de fina pequeña o grande.</value>
+  </data>
+  <data name="VideoCodec" xml:space="preserve">
+    <value>Códec de vídeo</value>
+  </data>
+  <data name="VideoCodecTip" xml:space="preserve">
+    <value>AV1 y VP8 no se ofrecen: en un teléfono corriente no tienen codificador por hardware, y codificarlos por software cuesta mucho más de lo que aportan.</value>
+  </data>
+  <data name="BitsPerPixelTip" xml:space="preserve">
+    <value>Bits concedidos a cada píxel de cada imagen. Alrededor de 0,10 da un H.264 de buena calidad.</value>
+  </data>
+  <data name="BitrateTip" xml:space="preserve">
+    <value>Lo que el teléfono envía por Wi-Fi. En Wi-Fi 4 a 2,4 GHz, cuenta con unos sesenta megabits como máximo.</value>
+  </data>
+  <data name="ResolutionAdviceTip" xml:space="preserve">
+    <value>La resolución sigue el tamaño de las ventanas. 1440 en lugar de 1080 solo se nota en una ventana de más de 1800 píxeles de alto, por mucha más tasa de bits.</value>
+  </data>
+  <data name="GameDistanceHeading" xml:space="preserve">
+    <value>DISTANCIA EN EL JUEGO</value>
+  </data>
+  <data name="GameDistanceTip" xml:space="preserve">
+    <value>Más o menos terreno visible, con el mismo tamaño de ventana. Actúa sobre la densidad de la pantalla del juego, no sobre el detalle de la imagen.</value>
+  </data>
+  <data name="ZoomVeryFar" xml:space="preserve">
+    <value>Muy lejana</value>
+  </data>
+  <data name="ZoomVeryFarTip" xml:space="preserve">
+    <value>El máximo terreno que se puede mostrar. La interfaz del juego se vuelve pequeña: en una ventana modesta estará al límite de lo legible.</value>
+  </data>
+  <data name="ZoomFar" xml:space="preserve">
+    <value>Lejana</value>
+  </data>
+  <data name="ZoomFarTip" xml:space="preserve">
+    <value>Mucho terreno visible, la interfaz del juego pequeña. Práctico para seguir varias cuentas de un vistazo, menos cómodo para apuntar.</value>
+  </data>
+  <data name="ZoomSlightlyFar" xml:space="preserve">
+    <value>Algo lejana</value>
+  </data>
+  <data name="ZoomSlightlyFarTip" xml:space="preserve">
+    <value>Un poco más de terreno que en normal, la interfaz del juego un poco más pequeña.</value>
+  </data>
+  <data name="ZoomNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="ZoomNormalTip" xml:space="preserve">
+    <value>El ajuste de origen, el de una pantalla de 1080 píxeles a 240 ppp.</value>
+  </data>
+  <data name="ZoomClose" xml:space="preserve">
+    <value>Cercana</value>
+  </data>
+  <data name="ZoomCloseTip" xml:space="preserve">
+    <value>El menor terreno, la interfaz del juego más grande: para una ventana pequeña. Por encima de 2300 píxeles de alto, casi iguala al nivel anterior.</value>
+  </data>
+  <data name="ZoomValues" xml:space="preserve">
+    <value>{0} ppp en {1} p</value>
+  </data>
+  <data name="ReopenNotice" xml:space="preserve">
+    <value>Las ventanas abiertas se reabren para aplicar el cambio.</value>
+  </data>
+  <data name="PhoneAudio" xml:space="preserve">
+    <value>Sonido del teléfono enviado al PC</value>
+  </data>
+  <data name="PhoneAudioTip" xml:space="preserve">
+    <value>Android envía el sonido de todo el teléfono, todas las cuentas mezcladas: una sola ventana por teléfono lo lleva.</value>
+  </data>
+  <data name="SharpImage" xml:space="preserve">
+    <value>Imagen más nítida</value>
+  </data>
+  <data name="SharpImageTip" xml:space="preserve">
+    <value>Renderiza el juego al doble del tamaño de la ventana: el texto de color, como el rojo sobre gris, queda tan nítido como el blanco. Más esfuerzo para el teléfono y el PC, no más Wi-Fi: evítalo en un equipo modesto.</value>
+  </data>
+  <data name="AutomaticUpdates" xml:space="preserve">
+    <value>Actualización automática</value>
+  </data>
+  <data name="AutomaticUpdatesTip" xml:space="preserve">
+    <value>La nueva versión se descarga en segundo plano y se instala al salir. Sin marcar, la aplicación se limita a avisar de que existe una versión.</value>
+  </data>
+  <data name="StopAppOnClose" xml:space="preserve">
+    <value>Cerrar también el juego en el teléfono</value>
+  </data>
+  <data name="StopAppOnCloseTip" xml:space="preserve">
+    <value>Cerrar una ventana también detiene el juego en el teléfono. Sin marcar, el juego sigue: la ventana reabierta encuentra el personaje conectado, pero ocupa memoria del teléfono.</value>
+  </data>
+  <data name="TurnScreenOff" xml:space="preserve">
+    <value>Apagar la pantalla sola al abrirse una ventana (desmarca para gestionarla solo con la bombilla)</value>
+  </data>
+  <data name="TurnScreenOffTip" xml:space="preserve">
+    <value>La pantalla del teléfono se apaga cuando se abre una ventana de juego, y el juego sigue en el PC: menos calor, más batería. Se vuelve a encender al cerrar la última cuenta. La línea bajo el teléfono, o Ctrl+E, la apaga o la enciende en cualquier momento.</value>
+  </data>
+  <data name="AppPickerTitle" xml:space="preserve">
+    <value>Aplicaciones de {0}</value>
+  </data>
+  <data name="AppPickerShowHeader" xml:space="preserve">
+    <value>Mostrar una aplicación ya instalada</value>
+  </data>
+  <data name="AppPickerShowHelp" xml:space="preserve">
+    <value>Marcada, aparece en la lista y se abre en su propia ventana, como el juego. No se instala ni se copia nada en el teléfono.</value>
+  </data>
+  <data name="AppPickerSearch" xml:space="preserve">
+    <value>Buscar</value>
+  </data>
+  <data name="AppPickerSystemApps" xml:space="preserve">
+    <value>Mostrar también las aplicaciones del teléfono</value>
+  </data>
+  <data name="AppPickerLoading" xml:space="preserve">
+    <value>Leyendo las aplicaciones del teléfono...</value>
+  </data>
+  <data name="AppPickerEmpty" xml:space="preserve">
+    <value>Ninguna aplicación coincide.</value>
+  </data>
+  <data name="AppPickerNotListed" xml:space="preserve">
+    <value>No encontradas en el teléfono esta vez</value>
+  </data>
+  <data name="AppPickerMainProfile" xml:space="preserve">
+    <value>Perfil principal</value>
+  </data>
+  <data name="AppPickerOtherProfile" xml:space="preserve">
+    <value>🔒 {0}</value>
+  </data>
+  <data name="AppPickerCloneHeader" xml:space="preserve">
+    <value>Clonar el juego en una cuenta nueva</value>
+  </data>
+  <data name="AppPickerCloneHelp" xml:space="preserve">
+    <value>Crea un nuevo perfil de Android en el teléfono, con su propia copia del juego, para una cuenta más. El juego volverá a pedir sus recursos y la conexión.</value>
+  </data>
+  <data name="AppPickerCloneButton" xml:space="preserve">
+    <value>Clonar el juego</value>
+  </data>
+  <data name="RemoveAppTip" xml:space="preserve">
+    <value>Quitar de la lista. La aplicación sigue en el teléfono, y el botón + la vuelve a poner.</value>
+  </data>
+  <data name="AppPickerLoadFailed" xml:space="preserve">
+    <value>No se han podido leer las aplicaciones del teléfono. Cierre esta ventana y vuelva a intentarlo.</value>
+  </data>
+  <data name="AppsStillOpen" xml:space="preserve">
+    <value>Todavía abierta, así que se mantiene en la lista: {0}. Cierre su ventana y luego quítela.</value>
+  </data>
+  <data name="OpenLogFolder" xml:space="preserve">
+    <value>Abrir la carpeta de registros</value>
+  </data>
+  <data name="PairDeviceShort" xml:space="preserve">
+    <value>Vincular</value>
+  </data>
+  <data name="PairDevice" xml:space="preserve">
+    <value>Vincular un aparato nuevo</value>
+  </data>
+  <data name="PairDeviceTip" xml:space="preserve">
+    <value>Una sola vez por teléfono, por cable o inalámbrico. Después, se conecta solo.</value>
+  </data>
+  <data name="Profiles" xml:space="preserve">
+    <value>Grupo</value>
+  </data>
+  <data name="ProfilesTip" xml:space="preserve">
+    <value>Grupos de cuentas, con sus posiciones y sus ajustes, que se abren de un gesto.</value>
+  </data>
+  <data name="ProfilesActiveTip" xml:space="preserve">
+    <value>Grupos. «{0}» se abre al iniciar.</value>
+  </data>
+  <data name="LaunchProfilesHeading" xml:space="preserve">
+    <value>GRUPOS</value>
+  </data>
+  <data name="NoProfilesYet" xml:space="preserve">
+    <value>Aún no hay grupos. Abre tus cuentas, coloca sus ventanas y crea uno.</value>
+  </data>
+  <data name="LaunchProfileTip" xml:space="preserve">
+    <value>Abrir este grupo: sus cuentas se abren en su sitio con sus ajustes, las demás ventanas se cierran.</value>
+  </data>
+  <data name="StartupLabel" xml:space="preserve">
+    <value>Al iniciar</value>
+  </data>
+  <data name="StartupOpensNothing" xml:space="preserve">
+    <value>No abrir nada</value>
+  </data>
+  <data name="StartupReopens" xml:space="preserve">
+    <value>Reabrir lo que estaba abierto</value>
+  </data>
+  <data name="StartupOpensTeam" xml:space="preserve">
+    <value>Abrir el grupo «{0}»</value>
+  </data>
+  <data name="DeleteProfileTip" xml:space="preserve">
+    <value>Eliminar este grupo. Las cuentas no se tocan.</value>
+  </data>
+  <data name="ProfileOpenExplained" xml:space="preserve">
+    <value>Al abrirlo más tarde se cerrarán las ventanas de juego que no forman parte de él, y luego se abrirán sus cuentas en su sitio, con estos ajustes.</value>
+  </data>
+  <data name="ProfileExistsQuestion" xml:space="preserve">
+    <value>Ya existe un grupo «{0}». ¿Reemplazar lo que guarda por lo que está abierto ahora?</value>
+  </data>
+  <data name="UpdateProfileTitle" xml:space="preserve">
+    <value>Actualizar el grupo</value>
+  </data>
+  <data name="UpdateProfileTip" xml:space="preserve">
+    <value>Reemplazar lo que guarda este grupo por las cuentas abiertas ahora, sus ventanas y los ajustes actuales.</value>
+  </data>
+  <data name="UpdateProfileQuestion" xml:space="preserve">
+    <value>¿Actualizar el grupo «{0}» con lo que está abierto ahora?</value>
+  </data>
+  <data name="UpdateProfileReplaces" xml:space="preserve">
+    <value>Lo que guardaba hasta ahora se reemplazará. Su nombre, su lugar en la lista y su elección al iniciar se mantienen.</value>
+  </data>
+  <data name="CreateProfile" xml:space="preserve">
+    <value>Crear un grupo</value>
+  </data>
+  <data name="CreateProfileTip" xml:space="preserve">
+    <value>Guardar las cuentas abiertas, sus posiciones y los ajustes actuales con un nombre.</value>
+  </data>
+  <data name="LanguageHeading" xml:space="preserve">
+    <value>IDIOMA</value>
+  </data>
+  <data name="LanguageTip" xml:space="preserve">
+    <value>«Windows» sigue el idioma del sistema, o el inglés si no está traducido. Se aplica en el próximo inicio.</value>
+  </data>
+  <data name="LanguageRestart" xml:space="preserve">
+    <value>El idioma cambia en el próximo inicio.</value>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>Ayuda</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Atrás</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Modificar</value>
+  </data>
+  <data name="FrenchLabelsNotice" xml:space="preserve">
+    <value>Textos de un teléfono configurado en español. En otro idioma, los menús siguen en el mismo orden.</value>
+  </data>
+  <data name="PairCodeIntro" xml:space="preserve">
+    <value>1. En el teléfono: Depuración inalámbrica  ›  Vincular dispositivo con código de vinculación.
+2. Aparece aquí: escribe el código de seis cifras.</value>
+  </data>
+  <data name="HelpTip" xml:space="preserve">
+    <value>Dónde encontrar estos ajustes en tu teléfono</value>
+  </data>
+  <data name="WaitingForDevice" xml:space="preserve">
+    <value>Esperando el teléfono…</value>
+  </data>
+  <data name="PairingCodeTip" xml:space="preserve">
+    <value>El código de seis cifras que muestra el aparato</value>
+  </data>
+  <data name="Pair" xml:space="preserve">
+    <value>Vincular</value>
+  </data>
+  <data name="PortTip" xml:space="preserve">
+    <value>El número tras «:» en «Dirección IP y puerto», en la pantalla Depuración inalámbrica.</value>
+  </data>
+  <data name="Connect" xml:space="preserve">
+    <value>Conectar</value>
+  </data>
+  <data name="PrepareDevice" xml:space="preserve">
+    <value>Preparar el aparato</value>
+  </data>
+  <data name="UnlockDeveloperOptions" xml:space="preserve">
+    <value>1. Desbloquear las opciones para desarrolladores</value>
+  </data>
+  <data name="TapSevenTimesPrefix" xml:space="preserve">
+    <value>Pulsa siete veces seguidas en «</value>
+  </data>
+  <data name="TapSevenTimesSuffix" xml:space="preserve">
+    <value>». Un mensaje confirma que eres desarrollador.</value>
+  </data>
+  <data name="OpenDeveloperOptions" xml:space="preserve">
+    <value>2. Activar la depuración</value>
+  </data>
+  <data name="EnableDebugging" xml:space="preserve">
+    <value>Activa «Depuración inalámbrica».</value>
+  </data>
+  <data name="CableIsSimplest" xml:space="preserve">
+    <value>3. Conectar el cable</value>
+  </data>
+  <data name="CableSteps" xml:space="preserve">
+    <value>Conecta el cable y acepta la petición en el teléfono marcando «Permitir siempre». Aparece entonces solo en PkmHub.</value>
+  </data>
+  <data name="WirelessFirstTime" xml:space="preserve">
+    <value>3. Vincular</value>
+  </data>
+  <data name="WirelessMenuPath" xml:space="preserve">
+    <value>Depuración inalámbrica  ›  Vincular dispositivo con código de vinculación</value>
+  </data>
+  <data name="WirelessCodeShown" xml:space="preserve">
+    <value>Escribe en PkmHub el código de seis cifras que aparece. El PC y el teléfono deben estar en la misma Wi-Fi, con Android 11 como mínimo.</value>
+  </data>
+  <data name="StaysOfflineSameBand" xml:space="preserve">
+    <value>• El PC y el teléfono en la misma Wi-Fi, no en la Wi-Fi de invitados del router.</value>
+  </data>
+  <data name="StaysOfflinePrivate" xml:space="preserve">
+    <value>• Windows: la red en «Privada» (Configuración › Red e Internet).</value>
+  </data>
+  <data name="StaysOfflineFirewall" xml:space="preserve">
+    <value>• Firewall de Windows: permite «Android Debug Bridge» en Privada y Pública.</value>
+  </data>
+  <data name="StaysOfflineVpn" xml:space="preserve">
+    <value>• Desactiva la VPN del PC, si la hay.</value>
+  </data>
+  <data name="StaysOfflineByHand" xml:space="preserve">
+    <value>• Como último recurso: «Escribir la dirección a mano», en la ventana de vinculación.</value>
+  </data>
+  <data name="AndroidOnly" xml:space="preserve">
+    <value>Solo sirven los aparatos Android.</value>
+  </data>
+  <data name="ShortcutsScopeNotice" xml:space="preserve">
+    <value>Solo actúan mientras una ventana de la aplicación está activa: tus otros programas conservan todas sus teclas.</value>
+  </data>
+  <data name="Defaults" xml:space="preserve">
+    <value>Valores por defecto</value>
+  </data>
+  <data name="AddAccountTip" xml:space="preserve">
+    <value>Mostrar otra aplicación de este teléfono, o clonar el juego en una cuenta nueva.</value>
+  </data>
+  <data name="ForgetDeviceTip" xml:space="preserve">
+    <value>Olvida este teléfono en este PC: sus ventanas se cierran, sus cuentas y ajustes se borran. El teléfono no se toca. Pide confirmación.</value>
+  </data>
+  <data name="StopDeviceTip" xml:space="preserve">
+    <value>Cerrar todas las cuentas de este teléfono. Los demás teléfonos no se tocan.</value>
+  </data>
+  <data name="DeviceContinued" xml:space="preserve">
+    <value>↳ {0} · continuación</value>
+  </data>
+  <data name="DeviceContinuedTip" xml:space="preserve">
+    <value>Mismo teléfono que más arriba: el orden de la lista también fija el arranque, las pestañas y F1 a F4. Arrastra sus cuentas juntas para reagruparlas.</value>
+  </data>
+  <data name="ForgetDeviceShortTip" xml:space="preserve">
+    <value>Olvida este teléfono en este PC: sus cuentas y ajustes se borran. El teléfono no se toca. Pide confirmación.</value>
+  </data>
+  <data name="DragToReorderTip" xml:space="preserve">
+    <value>Arrastra para cambiar el orden, incluso entre las cuentas de dos teléfonos. También es el orden del recorrido con el teclado.</value>
+  </data>
+  <data name="LockWindowTip" xml:space="preserve">
+    <value>Fija esta ventana en su sitio: apilar, lado a lado, los cambios de tamaño y el recorrido con el teclado la ignoran. En el marco con pestañas, una pestaña bloqueada fija todo el marco.</value>
+  </data>
+  <data name="PhoneFormat" xml:space="preserve">
+    <value>Formato del teléfono (si el juego se desplaza)</value>
+  </data>
+  <data name="PhoneFormatTip" xml:space="preserve">
+    <value>Déjalo sin marcar, salvo si el juego aparece desplazado, cortado o con una banda negra a un lado (visto con una Galaxy Tab y una pantalla ultrapanorámica). El juego toma entonces el formato del teléfono, con bandas negras alrededor si tu pantalla es distinta. Se aplica en la próxima apertura.</value>
+  </data>
+  <data name="TabbedTip" xml:space="preserve">
+    <value>Abrir esta cuenta en el marco con pestañas. Vuelve a hacer clic para devolverle su ventana libre.</value>
+  </data>
+  <data name="RenameTip" xml:space="preserve">
+    <value>Haz clic para renombrar: este nombre pasa a ser el título de la ventana de juego.</value>
+  </data>
+  <data name="OpenInstanceTip" xml:space="preserve">
+    <value>Abrir esta cuenta. Su ventana vuelve a su sitio y a su tamaño.</value>
+  </data>
+  <data name="RestartTip" xml:space="preserve">
+    <value>Reinicia el juego sin cerrar la ventana: útil si se congeló. Vuelve a la pantalla de conexión, mismo sitio, mismo tamaño.</value>
+  </data>
+  <data name="CloseWindowTip" xml:space="preserve">
+    <value>Cierra la ventana de esta cuenta. No se borra nada: el botón Lanzar la reabre en el mismo sitio. No se reabrirá sola al iniciar.</value>
+  </data>
+  <data name="NoDeviceFound" xml:space="preserve">
+    <value>NINGÚN APARATO DETECTADO</value>
+  </data>
+  <data name="NoDeviceHelp" xml:space="preserve">
+    <value>Conecta un cable USB, con la depuración activa: el teléfono aparece solo. ¿Ya vinculado por Wi-Fi? Vuelve solo a la red.</value>
+  </data>
+  <data name="ConnectionHeading" xml:space="preserve">
+    <value>ESTADO DE LA CONEXIÓN</value>
+  </data>
+  <data name="CheckReady" xml:space="preserve">
+    <value>El teléfono responde. Todo está listo.</value>
+  </data>
+  <data name="CheckNoDevice" xml:space="preserve">
+    <value>No se detecta ningún teléfono. Verlo en las fotos de Windows no basta:
+1. Conecta un cable de datos.
+2. Elige «Transferencia de archivos» si el teléfono lo pide.
+3. Activa la depuración USB.
+Un teléfono ya vinculado por Wi-Fi vuelve solo.</value>
+  </data>
+  <data name="CheckWaitingAuthorization" xml:space="preserve">
+    <value>El teléfono está ahí pero aún no ha autorizado este PC. Desbloquea su pantalla y acepta la solicitud de depuración.</value>
+  </data>
+  <data name="CheckDriverRefused" xml:space="preserve">
+    <value>El controlador USB de Windows rechaza el acceso a este dispositivo. Desconéctalo, conéctalo en otro puerto y acepta la solicitud en el teléfono.</value>
+  </data>
+  <data name="CheckUsbUnreadable" xml:space="preserve">
+    <value>Hay un dispositivo conectado pero Windows no ha podido leer su identidad. La culpa es del cable, del puerto o del conector, no del teléfono.</value>
+  </data>
+  <data name="CheckUsbDriverMissing" xml:space="preserve">
+    <value>Hay un dispositivo conectado, pero Windows no tiene controlador para su depuración:
+1. Descarga el controlador USB de Google (developer.android.com/studio/run/win-usb) y descomprímelo.
+2. Administrador de dispositivos › clic derecho en la línea del triángulo amarillo › Actualizar controlador › Buscar en mi equipo › Elegir de una lista › Usar disco › android_winusb.inf › «Android ADB Interface». Confirma si Windows avisa.
+3. Desconecta y vuelve a conectar el cable.</value>
+  </data>
+  <data name="CheckUsbOther" xml:space="preserve">
+    <value>Hay un dispositivo conectado y Windows lo ha descartado. El detalle está en el Administrador de dispositivos.</value>
+  </data>
+  <data name="CableHelp" xml:space="preserve">
+    <value>¿Qué puedo hacer?</value>
+  </data>
+  <data name="CableHelpTitle" xml:space="preserve">
+    <value>Un dispositivo conectado que Windows no lee</value>
+  </data>
+  <data name="CableHelpIntro" xml:space="preserve">
+    <value>El teléfono carga pero el PC no lo ve: el cable o el puerto solo llevan corriente. Prueba, en este orden:</value>
+  </data>
+  <data name="CableHelpSteps" xml:space="preserve">
+    <value>1. Otro cable: los de los cargadores a menudo no tienen hilos de datos.
+2. Un puerto USB en la parte trasera del PC.
+3. «Reiniciar» Windows: apagar y encender no basta.
+4. Limpiar el conector del teléfono.
+5. Este teléfono en otro PC, para saber cuál falla.</value>
+  </data>
+  <data name="AdbShellUserAccessDenied" xml:space="preserve">
+    <value>El teléfono niega al PC el acceso a este perfil. Carpeta segura: desbloquéala antes de lanzar. Si no, activa «Depuración USB (ajustes de seguridad)» en las opciones de desarrollador.</value>
+  </data>
+  <data name="ScrcpyDisplayTimeoutWithAudio" xml:space="preserve">
+    <value>El teléfono no abrió una pantalla virtual a tiempo. Prueba primero sin sonido: en algunas tabletas, activarlo basta para impedir que la pantalla se abra.</value>
+  </data>
+  <data name="PcSoundOutputMissing" xml:space="preserve">
+    <value>Sonido desactivado: Windows no tiene ninguna salida de sonido (auriculares o altavoces), así que el juego se abre sin sonido. Conecta una y reinicia PkmHub para recuperar el sonido.</value>
+  </data>
+  <data name="BrandSamsungWarning" xml:space="preserve">
+    <value>• «Depuración USB» atenuada o teléfono no detectado: desactiva «Bloqueador automático» (Ajustes › Seguridad y privacidad) y luego «Bloquear conexiones USB».
+• Carpeta segura: desbloquéala antes de lanzar, si no el juego no se encuentra en ella.</value>
+  </data>
+  <data name="BrandOnePlusWarning" xml:space="preserve">
+    <value>Activa también «Depuración USB (ajustes de seguridad)», si no el ratón y el teclado no hacen nada, e «Instalar vía USB», en el mismo menú.</value>
+  </data>
+  <data name="BrandVivoWarning" xml:space="preserve">
+    <value>Activa también «Depuración USB (ajustes de seguridad)», si no el ratón y el teclado no hacen nada, e «Instalar vía USB», en el mismo menú.</value>
+  </data>
+  <data name="SessionRecovering" xml:space="preserve">
+    <value>La conexión con {0} se cortó. Su ventana se vuelve a abrir.</value>
+  </data>
+  <data name="SessionRecoveryGaveUp" xml:space="preserve">
+    <value>{0}: conexión perdida, su ventana se volverá a abrir cuando vuelva el teléfono.</value>
+  </data>
+  <data name="ReducedRender" xml:space="preserve">
+    <value>{0}: el teléfono ejecuta el juego al {1} % de su resolución (modo de juego de esta copia), de ahí la imagen borrosa. El triángulo de su línea lo devuelve a estándar.</value>
+  </data>
+  <data name="ReducedRenderTip" xml:space="preserve">
+    <value>El teléfono dibuja este juego a una resolución reducida: haz clic para corregirlo</value>
+  </data>
+  <data name="ReducedRenderHeading" xml:space="preserve">
+    <value>Imagen reducida al {0} % por el teléfono</value>
+  </data>
+  <data name="ReducedRenderExplain" xml:space="preserve">
+    <value>El modo de juego Android de esta copia (rendimiento, ahorro…) dibuja el juego más pequeño y luego lo amplía: la imagen es borrosa. El modo estándar lo dibuja a tamaño real.</value>
+  </data>
+  <data name="RestoreStandardMode" xml:space="preserve">
+    <value>Volver al modo estándar</value>
+  </data>
+  <data name="RestoreStandardModeNote" xml:space="preserve">
+    <value>El juego se reinicia: el personaje se desconecta unos segundos.</value>
+  </data>
+  <data name="ReducedRenderManual" xml:space="preserve">
+    <value>¿Sigue borroso? En el teléfono, durante el juego: panel de juego (Game Booster en Samsung, Game Turbo en Xiaomi) › rendimiento de este juego en Estándar, y luego reinicia la cuenta.</value>
+  </data>
+  <data name="GameModeRefused" xml:space="preserve">
+    <value>{0}: el teléfono se negó a cambiar el modo de juego. En el teléfono, durante el juego: panel de juego (Game Booster en Samsung, Game Turbo en Xiaomi) › rendimiento de este juego en Estándar, y luego reinicia la cuenta.</value>
+  </data>
+  <data name="GameModeHeading" xml:space="preserve">
+    <value>Modo de juego del teléfono</value>
+  </data>
+  <data name="GameModeStandard" xml:space="preserve">
+    <value>Estándar (recomendado)</value>
+  </data>
+  <data name="GameModePerformance" xml:space="preserve">
+    <value>Rendimiento</value>
+  </data>
+  <data name="GameModeBattery" xml:space="preserve">
+    <value>Ahorro de energía</value>
+  </data>
+  <data name="GameModeNote" xml:space="preserve">
+    <value>Se aplica la próxima vez que se inicie el juego (botón Reiniciar). Los modos distintos del estándar pueden volver borrosa la imagen.</value>
+  </data>
+  <data name="QuietReducedRender" xml:space="preserve">
+    <value>No avisar si el teléfono reduce la imagen</value>
+  </data>
+  <data name="StopReducedRenderWarning" xml:space="preserve">
+    <value>No volver a avisarme para esta cuenta</value>
+  </data>
+  <data name="StandardDidNotHelp" xml:space="preserve">
+    <value>El juego está en modo estándar y sigue reducido: el ajuste está en otra parte del teléfono.</value>
+  </data>
+  <data name="GameLeftRunning" xml:space="preserve">
+    <value>{0} se cerró, pero el juego sigue abierto en el teléfono: no se pudo contactar. Ciérralo desde el teléfono.</value>
+  </data>
+  <data name="WindowEnded" xml:space="preserve">
+    <value>{0} se cerró: {1}</value>
+  </data>
+  <data name="ReopenFailed" xml:space="preserve">
+    <value>No se pudo volver a abrir {0}. Ábrelo desde la lista.</value>
+  </data>
+  <data name="WaitingPhoneTitle" xml:space="preserve">
+    <value>Esperando al teléfono</value>
+  </data>
+  <data name="WaitingPhoneText" xml:space="preserve">
+    <value>La conexión Wi-Fi está cortada. El juego vuelve aquí en cuanto se restablezca.</value>
+  </data>
+  <data name="ScrcpyCrashed" xml:space="preserve">
+    <value>scrcpy se detuvo de golpe (código {0}).</value>
+  </data>
+  <data name="GameDiedRestarted" xml:space="preserve">
+    <value>El juego de {0} se detuvo en el teléfono: se ha relanzado en su ventana.</value>
+  </data>
+  <data name="GameDiedAgain" xml:space="preserve">
+    <value>El juego de {0} se volvió a detener en el teléfono. Relánzalo con la flecha en bucle de su línea, en el panel.</value>
+  </data>
+  <data name="DeviceBatteryLow" xml:space="preserve">
+    <value>El teléfono está al {0} % y no está cargando. Enchúfalo o la sesión acabará antes que tú.</value>
+  </data>
+  <data name="DeviceBatteryCritical" xml:space="preserve">
+    <value>El teléfono está al {0} % y no está cargando. Enchúfalo ya: le quedan unos minutos.</value>
+  </data>
+  <data name="BatteryPercent" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="BatteryAt" xml:space="preserve">
+    <value>Batería al {0} %</value>
+  </data>
+  <data name="BatteryChargingAt" xml:space="preserve">
+    <value>Batería al {0} %, cargando</value>
+  </data>
+  <data name="DeviceStorageLow" xml:space="preserve">
+    <value>Solo quedan {0} GB libres en el teléfono. Las aplicaciones pueden fallar sin decir por qué cuando falta espacio.</value>
+  </data>
+  <data name="DeviceMemoryLow" xml:space="preserve">
+    <value>La memoria del teléfono está llena ({0} GB disponibles): las acciones pueden ir a tirones. Cierra las demás aplicaciones, baja la calidad de una cuenta o reinicia el teléfono.</value>
+  </data>
+  <data name="DeviceMemoryCritical" xml:space="preserve">
+    <value>Memoria del teléfono casi agotada ({0} GB libres): Android cerrará aplicaciones, el juego incluido. Cierra las demás aplicaciones, baja la calidad de una cuenta o reinicia el teléfono.</value>
+  </data>
+  <data name="PhoneUptime" xml:space="preserve">
+    <value> (encendido desde hace {0} días)</value>
+  </data>
+  <data name="PhoneMemoryStrain" xml:space="preserve">
+    <value>Teléfono saturado: le falta memoria y pasa el tiempo liberándola{0}. Reinícialo y cierra las aplicaciones en segundo plano.</value>
+  </data>
+  <data name="PhoneGameHeavy" xml:space="preserve">
+    <value>La aplicación ocupa el {0} % del procesador del teléfono: baja sus gráficos en sus propias opciones o pon la calidad en Baja.</value>
+  </data>
+  <data name="PhoneBusy" xml:space="preserve">
+    <value>Procesador del teléfono saturado por otras aplicaciones{0}: ciérralas o reinicia el teléfono.</value>
+  </data>
+  <data name="PhoneWifiSpikes" xml:space="preserve">
+    <value>Wi-Fi inestable: {0} picos en un minuto, hasta {1} ms.
+• Lejos del router: acerca el teléfono.
+• Ya está al lado: es el reposo Wi-Fi del teléfono, solo el cable USB lo evita.</value>
+  </data>
+  <data name="PcBusy" xml:space="preserve">
+    <value>El PC está ocupado al {0} %: cierra los programas pesados o pon la calidad en Baja.</value>
+  </data>
+  <data name="VitalsMemoryTip" xml:space="preserve">
+    <value>memoria llena, {0} GB disponibles</value>
+  </data>
+  <data name="DeviceStorageCritical" xml:space="preserve">
+    <value>Solo quedan {0} GB libres en el teléfono. Haz sitio antes de jugar: el juego fallará.</value>
+  </data>
+  <data name="DeviceLinkCrowded" xml:space="preserve">
+    <value>Canal Wi-Fi saturado: {0} % de las tramas reenviadas, la imagen dará tirones. Cambiar de canal en el router, o acercar el teléfono, es lo que más ayuda.</value>
+  </data>
+  <data name="DeviceOn24GHz" xml:space="preserve">
+    <value>El teléfono está en la banda de 2,4 GHz. La imagen se entrecortará más que en 5 GHz; cambiar de banda es lo que más ayuda.</value>
+  </data>
+  <data name="QualityLowShort" xml:space="preserve">
+    <value>Baja</value>
+  </data>
+  <data name="QualityMediumShort" xml:space="preserve">
+    <value>Media</value>
+  </data>
+  <data name="QualityElevatedShort" xml:space="preserve">
+    <value>Alta</value>
+  </data>
+  <data name="QualityMaximumShort" xml:space="preserve">
+    <value>Muy alta</value>
+  </data>
+  <data name="QualityCustomShort" xml:space="preserve">
+    <value>Personal</value>
+  </data>
+  <data name="QualityFollowShared" xml:space="preserve">
+    <value>Seguir el ajuste común</value>
+  </data>
+  <data name="InstanceQualityTip" xml:space="preserve">
+    <value>La calidad de esta cuenta sola. Bájala para las cuentas que no juegas: otro tanto menos de procesador, calor y batería.</value>
+  </data>
+  <data name="InstanceZoomTip" xml:space="preserve">
+    <value>La distancia de esta cuenta sola: más o menos terreno visible, con el mismo tamaño de ventana.</value>
+  </data>
+  <data name="InstanceZoomWaitsForReopen" xml:space="preserve">
+    <value>Se aplicará la próxima vez que se abra esta ventana</value>
+  </data>
+  <data name="PlaytimeHours" xml:space="preserve">
+    <value>{0} h {1} esta semana</value>
+  </data>
+  <data name="PlaytimeMinutes" xml:space="preserve">
+    <value>{0} min esta semana</value>
+  </data>
+  <data name="SessionHours" xml:space="preserve">
+    <value>{0} h {1}</value>
+  </data>
+  <data name="SessionMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="SessionJustOpened" xml:space="preserve">
+    <value>recién abierto</value>
+  </data>
+  <data name="StatusOpening" xml:space="preserve">
+    <value>abriendo</value>
+  </data>
+  <data name="StatusReconnecting" xml:space="preserve">
+    <value>reconectando</value>
+  </data>
+  <data name="InstanceSettingsTip" xml:space="preserve">
+    <value>La calidad de esta cuenta sola, si debe diferir de las demás.</value>
+  </data>
+  <data name="VitalsHeatWarm" xml:space="preserve">
+    <value>templado</value>
+  </data>
+  <data name="VitalsHeatHot" xml:space="preserve">
+    <value>caliente</value>
+  </data>
+  <data name="VitalsStorage" xml:space="preserve">
+    <value>{0} GB</value>
+  </data>
+  <data name="VitalsBand" xml:space="preserve">
+    <value>{0} GHz</value>
+  </data>
+  <data name="VitalsLinkTip" xml:space="preserve">
+    <value>{0} GHz, {1} Mb/s</value>
+  </data>
+  <data name="VitalsLinkSpikes" xml:space="preserve">
+    <value>picos de {0} ms</value>
+  </data>
+  <data name="ColourHeading" xml:space="preserve">
+    <value>COLOR</value>
+  </data>
+  <data name="ColourNone" xml:space="preserve">
+    <value>Ninguno</value>
+  </data>
+  <data name="ExportSettings" xml:space="preserve">
+    <value>Guardar los ajustes</value>
+  </data>
+  <data name="ImportSettings" xml:space="preserve">
+    <value>Restaurar ajustes</value>
+  </data>
+  <data name="ExportSettingsTip" xml:space="preserve">
+    <value>Guarda cuentas, grupos, atajos y ajustes en un archivo, para llevarlos a otro PC.</value>
+  </data>
+  <data name="ImportSettingsTip" xml:space="preserve">
+    <value>Sustituye todos los ajustes por los de un archivo escrito por esta aplicación.</value>
+  </data>
+  <data name="ImportSettingsConfirm" xml:space="preserve">
+    <value>Esto sustituye todas tus cuentas, grupos, atajos y ajustes. ¿Continuar?</value>
+  </data>
+  <data name="SettingsFileFilter" xml:space="preserve">
+    <value>Ajustes PkmHub|*.json|Todos los archivos|*.*</value>
+  </data>
+  <data name="SettingsExported" xml:space="preserve">
+    <value>Ajustes guardados en {0}.</value>
+  </data>
+  <data name="SettingsImported" xml:space="preserve">
+    <value>Ajustes restaurados. Vuelve a abrir tus ventanas para que todo se aplique.</value>
+  </data>
+  <data name="SettingsFileTooNew" xml:space="preserve">
+    <value>Este archivo fue escrito por una versión más reciente de PkmHub. Actualiza la aplicación antes de restaurarlo; de lo contrario, parte de tus ajustes se perdería sin avisar.</value>
+  </data>
+  <data name="SettingsFileForeign" xml:space="preserve">
+    <value>Este archivo no es un archivo de ajustes de PkmHub.</value>
+  </data>
+  <data name="SettingsFileUnreadable" xml:space="preserve">
+    <value>No se pudo leer este archivo.</value>
+  </data>
+  <data name="DisplayStaysLocked" xml:space="preserve">
+    <value>Teléfono bloqueado: sus ventanas muestran la pantalla de bloqueo en lugar del juego, este teléfono no puede evitarlo. Desbloquéalo: el juego vuelve y se queda mientras haya una ventana abierta.</value>
+  </data>
+  <data name="DeviceThrottling" xml:space="preserve">
+    <value>El dispositivo se está calentando y empieza a limitarse. Desconecta el cargador, cierra una cuenta o baja un nivel de calidad, y volverá a rendir.</value>
+  </data>
+  <data name="DeviceThrottlingSevere" xml:space="preserve">
+    <value>Teléfono demasiado caliente, muy limitado. Desconecta el cargador, cierra una cuenta o baja la calidad: si no, Android suspende las ventanas mientras se enfría.</value>
+  </data>
+  <data name="DeadInputTitle" xml:space="preserve">
+    <value>Nada responde en la ventana</value>
+  </data>
+  <data name="DeadInputExplanation" xml:space="preserve">
+    <value>La imagen se ve, pero los clics y las teclas no hacen nada, sin ningún error: el teléfono acepta mostrar su pantalla, no recibir tus gestos. Es un permiso aparte, que se da en el teléfono.</value>
+  </data>
+  <data name="DeadInputTest" xml:space="preserve">
+    <value>Probar el dispositivo</value>
+  </data>
+  <data name="DeadInputTestHelp" xml:space="preserve">
+    <value>Envía al teléfono una tecla que no hace nada: su respuesta dice en un segundo si acepta tus clics.</value>
+  </data>
+  <data name="DeadInputTestRunning" xml:space="preserve">
+    <value>Preguntando al dispositivo…</value>
+  </data>
+  <data name="DeadInputTestWorks" xml:space="preserve">
+    <value>El dispositivo acepta la simulación de entrada. Si los clics siguen sin hacer nada, la causa está más abajo, no aquí.</value>
+  </data>
+  <data name="DeadInputTestDenied" xml:space="preserve">
+    <value>El dispositivo rechaza la simulación de entrada. Esa es la causa: activa el ajuste de abajo y repite la prueba.</value>
+  </data>
+  <data name="DeadInputTestUnknown" xml:space="preserve">
+    <value>Sin veredicto. El dispositivo respondió algo inesperado, y adivinar sería peor que callar.</value>
+  </data>
+  <data name="DeadInputTestNoDevice" xml:space="preserve">
+    <value>No hay ningún dispositivo conectado. Conecta uno o vincúlalo y repite la prueba.</value>
+  </data>
+  <data name="DeadInputSecuritySetting" xml:space="preserve">
+    <value>Permitir la simulación de entrada</value>
+  </data>
+  <data name="DeadInputSecurityHelp" xml:space="preserve">
+    <value>La causa más frecuente. En las opciones de desarrollador, activa «Depuración USB (ajustes de seguridad)». Su descripción habla de «simular entradas mediante depuración USB».</value>
+  </data>
+  <data name="DeadInputCable" xml:space="preserve">
+    <value>El cable debe transferir datos</value>
+  </data>
+  <data name="DeadInputCableHelp" xml:space="preserve">
+    <value>Cuando el teléfono pregunte el modo de conexión, elige «Transferencia de archivos», no «Carga»: en carga, la imagen se ve pero lo demás se rechaza. ¿No hay pregunta? Prueba otro cable.</value>
+  </data>
+  <data name="SimulatedKeyboard" xml:space="preserve">
+    <value>Teclado físico simulado</value>
+  </data>
+  <data name="SimulatedKeyboardTip" xml:space="preserve">
+    <value>Presenta el teclado al teléfono como un teclado conectado, sin pasar por su teclado virtual.</value>
+  </data>
+  <data name="SimulatedKeyboardHelp" xml:space="preserve">
+    <value>Actívalo si el ratón funciona pero no se escribe nada. Ajusta entonces la distribución del teclado Android como la del PC, si no un AZERTY escribe en QWERTY.</value>
+  </data>
+  <data name="DeadInputRevoke" xml:space="preserve">
+    <value>Revocar las autorizaciones de depuración USB</value>
+  </data>
+  <data name="DeadInputRevokeHelp" xml:space="preserve">
+    <value>Opciones de desarrollador › «Revocar autorizaciones de depuración USB». Desconecta, vuelve a conectar y acepta otra vez la solicitud. Desbloquea los casos en que todo parece bien configurado.</value>
+  </data>
+  <data name="DeadInputToggleDeveloper" xml:space="preserve">
+    <value>Apagarlo todo, reiniciar, volver a encenderlo</value>
+  </data>
+  <data name="DeadInputToggleDeveloperHelp" xml:space="preserve">
+    <value>1. Desconecta el teléfono.
+2. Desactiva sus interruptores de depuración: depuración USB, instalar vía USB, depuración USB (ajustes de seguridad).
+3. Reinicia el teléfono y vuelve a activarlos.
+4. Vuelve a conectarlo en «Transferencia de archivos» y acepta la solicitud.
+El orden y el reinicio importan: sin ellos, el ajuste queda marcado sin aplicarse.</value>
+  </data>
+  <data name="OnBrandUseClonePath" xml:space="preserve">
+    <value>
+
+En un dispositivo {0}, la copia manual se hace por: {1}.</value>
+  </data>
+  <data name="DiscordShort" xml:space="preserve">
+    <value>Discord</value>
+  </data>
+  <data name="DiscordTip" xml:space="preserve">
+    <value>Unirse al servidor de Discord de PkmHub: novedades, preguntas, ayuda.</value>
+  </data>
+  <data name="PreventSleep" xml:space="preserve">
+    <value>Impedir la suspensión</value>
+  </data>
+  <data name="WindowFreezes" xml:space="preserve">
+    <value>Una ventana se congela al cabo de un rato</value>
+  </data>
+  <data name="SleepExplanation" xml:space="preserve">
+    <value>Android duerme las aplicaciones que cree inactivas, incluida una ventana de juego que no está al frente: las ventanas se congelan una a una. Un solo ajuste lo impide, y se mantiene.</value>
+  </data>
+  <data name="OpenBatterySetting" xml:space="preserve">
+    <value>1. Abrir el ajuste de batería del juego</value>
+  </data>
+  <data name="SettingCalledPrefix" xml:space="preserve">
+    <value>En este aparato, el ajuste que hay que buscar se llama «</value>
+  </data>
+  <data name="SettingCalledSuffix" xml:space="preserve">
+    <value>».</value>
+  </data>
+  <data name="RemoveRestrictions" xml:space="preserve">
+    <value>2. Quitarlo de las restricciones</value>
+  </data>
+  <data name="RemoveRestrictionsHelp" xml:space="preserve">
+    <value>El juego debe poder ejecutarse en segundo plano sin límite. A menudo es el único ajuste necesario, y sobrevive a los reinicios.</value>
+  </data>
+  <data name="RepeatForEachCopy" xml:space="preserve">
+    <value>3. Repetirlo para cada copia del juego</value>
+  </data>
+  <data name="RepeatForEachCopyHelp" xml:space="preserve">
+    <value>Cada copia del juego, clonada o en otro perfil, tiene sus propios ajustes: repítelo para cada una.</value>
+  </data>
+  <data name="AlreadyFrozenHelp" xml:space="preserve">
+    <value>Una ventana ya congelada se arregla reiniciándola: el botón «Reiniciar» de su fila reinicia el juego sin cerrar la ventana.</value>
+  </data>
+  <data name="KeyNone" xml:space="preserve">
+    <value>(ninguna)</value>
+  </data>
+  <data name="KeyBackspace" xml:space="preserve">
+    <value>Retroceso</value>
+  </data>
+  <data name="KeyEnter" xml:space="preserve">
+    <value>Intro</value>
+  </data>
+  <data name="KeyPause" xml:space="preserve">
+    <value>Pausa</value>
+  </data>
+  <data name="KeyCapsLock" xml:space="preserve">
+    <value>Bloq Mayús</value>
+  </data>
+  <data name="KeyEscape" xml:space="preserve">
+    <value>Esc</value>
+  </data>
+  <data name="KeySpace" xml:space="preserve">
+    <value>Espacio</value>
+  </data>
+  <data name="KeyPageUp" xml:space="preserve">
+    <value>Re Pág</value>
+  </data>
+  <data name="KeyPageDown" xml:space="preserve">
+    <value>Av Pág</value>
+  </data>
+  <data name="KeyEnd" xml:space="preserve">
+    <value>Fin</value>
+  </data>
+  <data name="KeyHome" xml:space="preserve">
+    <value>Inicio</value>
+  </data>
+  <data name="KeyLeft" xml:space="preserve">
+    <value>Izquierda</value>
+  </data>
+  <data name="KeyUp" xml:space="preserve">
+    <value>Arriba</value>
+  </data>
+  <data name="KeyRight" xml:space="preserve">
+    <value>Derecha</value>
+  </data>
+  <data name="KeyDown" xml:space="preserve">
+    <value>Abajo</value>
+  </data>
+  <data name="KeyInsert" xml:space="preserve">
+    <value>Insert</value>
+  </data>
+  <data name="KeyDelete" xml:space="preserve">
+    <value>Supr</value>
+  </data>
+  <data name="KeyNumPadPrefix" xml:space="preserve">
+    <value>Num </value>
+  </data>
+  <data name="KeyUnknownPrefix" xml:space="preserve">
+    <value>Tecla </value>
+  </data>
+  <data name="KeyShift" xml:space="preserve">
+    <value>Mayús</value>
+  </data>
+  <data name="HotkeyUnassigned" xml:space="preserve">
+    <value>Sin asignar</value>
+  </data>
+  <data name="ActionToggleSettings" xml:space="preserve">
+    <value>Mostrar u ocultar los ajustes</value>
+  </data>
+  <data name="ActionNextWindow" xml:space="preserve">
+    <value>Ventana siguiente</value>
+  </data>
+  <data name="ActionPreviousWindow" xml:space="preserve">
+    <value>Ventana anterior</value>
+  </data>
+  <data name="ActionStackWindows" xml:space="preserve">
+    <value>Apilar las ventanas</value>
+  </data>
+  <data name="ActionAccount" xml:space="preserve">
+    <value>Ventana {0}</value>
+  </data>
+  <data name="HotkeySectionSwitching" xml:space="preserve">
+    <value>Pasar de una cuenta a otra</value>
+  </data>
+  <data name="HotkeySectionArranging" xml:space="preserve">
+    <value>Ordenar las ventanas</value>
+  </data>
+  <data name="HotkeySectionApplication" xml:space="preserve">
+    <value>PkmHub</value>
+  </data>
+  <data name="HotkeySeriesAccounts" xml:space="preserve">
+    <value>Ventanas 1 a {0}</value>
+  </data>
+  <data name="HotkeySeriesSizes" xml:space="preserve">
+    <value>Tamaños 1 a {0}</value>
+  </data>
+  <data name="HotkeySeriesCustom" xml:space="preserve">
+    <value>Teclas personalizadas</value>
+  </data>
+  <data name="ActionAccountDetail" xml:space="preserve">
+    <value>Pone en primer plano la cuenta de esta línea de la lista, en su pestaña si está alojada en el marco con pestañas. Una ventana bloqueada también cuenta.</value>
+  </data>
+  <data name="ActionSize1" xml:space="preserve">
+    <value>Tamaño 1</value>
+  </data>
+  <data name="ActionSize2" xml:space="preserve">
+    <value>Tamaño 2</value>
+  </data>
+  <data name="ActionSize3" xml:space="preserve">
+    <value>Tamaño 3</value>
+  </data>
+  <data name="ActionSize4" xml:space="preserve">
+    <value>Tamaño 4</value>
+  </data>
+  <data name="ActionFullscreen" xml:space="preserve">
+    <value>Pantalla completa</value>
+  </data>
+  <data name="ActionPcGame" xml:space="preserve">
+    <value>Juego PokeMMO del PC</value>
+  </data>
+  <data name="ActionPcGameDetail" xml:space="preserve">
+    <value>Pone en primer plano el juego PokeMMO abierto en este PC, como F1 a F4 con las tabletas. No hace nada mientras no está abierto.</value>
+  </data>
+  <data name="ActionScreenOff" xml:space="preserve">
+    <value>Apagar o encender la pantalla</value>
+  </data>
+  <data name="ActionToggleSettingsDetail" xml:space="preserve">
+    <value>Muestra u oculta esta ventana. Las ventanas de juego siguen abiertas, y su título recuerda este atajo.</value>
+  </data>
+  <data name="ActionNextWindowDetail" xml:space="preserve">
+    <value>Pasa a la ventana siguiente, en el orden de la lista. Las ventanas apartadas se saltan.</value>
+  </data>
+  <data name="ActionPreviousWindowDetail" xml:space="preserve">
+    <value>Pasa a la ventana anterior, en el orden de la lista. Las ventanas apartadas se saltan.</value>
+  </data>
+  <data name="ActionStackWindowsDetail" xml:space="preserve">
+    <value>Apila todas las ventanas sobre la última usada, en su sitio y con su tamaño. Las ventanas bloqueadas no se mueven.</value>
+  </data>
+  <data name="ActionTileDetail" xml:space="preserve">
+    <value>Coloca dos ventanas una al lado de la otra, cada una en una mitad de la pantalla. La ventana activa va a la derecha.</value>
+  </data>
+  <data name="ActionGridDetail" xml:space="preserve">
+    <value>Coloca las ventanas en cuadrícula, cada una en un cuarto de la pantalla, en el orden de la lista. A partir de cuatro, las siguientes se apilan en la última casilla.</value>
+  </data>
+  <data name="ActionSize1Detail" xml:space="preserve">
+    <value>El más pequeño de los cuatro tamaños, ajustables con el control.</value>
+  </data>
+  <data name="ActionSize2Detail" xml:space="preserve">
+    <value>El segundo de los cuatro tamaños, ajustables con el control.</value>
+  </data>
+  <data name="ActionSize3Detail" xml:space="preserve">
+    <value>El tercero de los cuatro tamaños, ajustables con el control.</value>
+  </data>
+  <data name="ActionSize4Detail" xml:space="preserve">
+    <value>El mayor de los cuatro tamaños: toda la zona útil de la pantalla, sin la barra de tareas. No es pantalla completa.</value>
+  </data>
+  <data name="ActionFullscreenDetail" xml:space="preserve">
+    <value>Pantalla completa sin bordes. Pulsa de nuevo, o Esc, para salir: en pantalla completa, Esc ya no llega al juego.</value>
+  </data>
+  <data name="ActionScreenOffDetail" xml:space="preserve">
+    <value>Apaga la pantalla del teléfono de la ventana de juego, o de todos los teléfonos desde otra ventana de PkmHub, y el juego sigue. Pulsado de nuevo, la vuelve a encender.</value>
+  </data>
+  <data name="TurnScreenOffNow" xml:space="preserve">
+    <value>Apagar pantalla</value>
+  </data>
+  <data name="TurnScreenOffNowTip" xml:space="preserve">
+    <value>Apaga la pantalla del teléfono, y el juego sigue. Ctrl+E hace lo mismo.</value>
+  </data>
+  <data name="TurnScreenOnNow" xml:space="preserve">
+    <value>Encender pantalla</value>
+  </data>
+  <data name="TurnScreenOnNowTip" xml:space="preserve">
+    <value>Vuelve a encender la pantalla del teléfono, y las cuentas siguen abiertas. Ctrl+E hace lo mismo.</value>
+  </data>
+  <data name="ActionLeaveFullscreen" xml:space="preserve">
+    <value>Salir de pantalla completa</value>
+  </data>
+  <data name="ActionLeaveFullscreenDetail" xml:space="preserve">
+    <value>Esc, solo en pantalla completa: sale de ella, como una segunda pulsación del atajo de pantalla completa.</value>
+  </data>
+  <data name="HotkeyClearTip" xml:space="preserve">
+    <value>Quitar este atajo</value>
+  </data>
+  <data name="ActionQuitDetail" xml:space="preserve">
+    <value>Cierra la aplicación y todas las ventanas de juego.</value>
+  </data>
+  <data name="HotkeyPressNew" xml:space="preserve">
+    <value>Pulsa la nueva combinación…</value>
+  </data>
+  <data name="HotkeyRefusedByWindows" xml:space="preserve">
+    <value>Rechazado por Windows, seguramente lo usa otro programa: {0}</value>
+  </data>
+  <data name="HotkeyNoKey" xml:space="preserve">
+    <value>No se ha introducido ninguna tecla.</value>
+  </data>
+  <data name="HotkeyModifierOnly" xml:space="preserve">
+    <value>Añade una tecla además del modificador.</value>
+  </data>
+  <data name="HotkeyEditingKey" xml:space="preserve">
+    <value>Ctrl+A, Ctrl+C, Ctrl+V y Ctrl+X quedan para la edición.</value>
+  </data>
+  <data name="HotkeyReserved" xml:space="preserve">
+    <value>Esta combinación está reservada por Windows.</value>
+  </data>
+  <data name="HotkeyDuplicateBy" xml:space="preserve">
+    <value>Ya la usa «{0}».</value>
+  </data>
+  <data name="HotkeyDuplicate" xml:space="preserve">
+    <value>Esta combinación ya está en uso.</value>
+  </data>
+  <data name="HotkeyRefused" xml:space="preserve">
+    <value>Combinación rechazada.</value>
+  </data>
+  <data name="ThePhone" xml:space="preserve">
+    <value>El teléfono</value>
+  </data>
+  <data name="AdbDeviceNotFound" xml:space="preserve">
+    <value>{0} ya no se detecta. Comprueba el cable o la conexión Wi-Fi.</value>
+  </data>
+  <data name="AdbDeviceOffline" xml:space="preserve">
+    <value>{0} ya no responde. Enciende la pantalla y vuelve a conectarlo.</value>
+  </data>
+  <data name="AdbDeviceUnauthorized" xml:space="preserve">
+    <value>{0} aún no ha autorizado este PC. Desbloquea la pantalla y acepta la petición de depuración.</value>
+  </data>
+  <data name="AdbAmbiguousDevice" xml:space="preserve">
+    <value>Hay varios aparatos conectados y no se ha elegido ninguno.</value>
+  </data>
+  <data name="AdbConnectionFailed" xml:space="preserve">
+    <value>No se puede contactar con {0}. Comprueba que está en la misma red y que la depuración inalámbrica está activada.</value>
+  </data>
+  <data name="AdbPairingFailed" xml:space="preserve">
+    <value>La vinculación ha fallado. El código puede haber caducado: vuelve a iniciar la vinculación en el teléfono para obtener uno nuevo.</value>
+  </data>
+  <data name="AdbPackageNotFound" xml:space="preserve">
+    <value>La aplicación ya no está instalada para este perfil de Android.</value>
+  </data>
+  <data name="AdbUserNotAvailable" xml:space="preserve">
+    <value>Este perfil de Android no está disponible. Ábrelo una vez en el teléfono y vuelve a intentarlo.</value>
+  </data>
+  <data name="AdbPermissionDenied" xml:space="preserve">
+    <value>El teléfono ha denegado el acceso a este perfil. Las carpetas seguras y los perfiles gestionados por una empresa no permiten el lanzamiento desde un PC.</value>
+  </data>
+  <data name="AdbProfilePaused" xml:space="preserve">
+    <value>Este perfil está en pausa. Vuelve a activarlo en el teléfono, con su interruptor o desde la aplicación que lo gestiona, y prueba otra vez.</value>
+  </data>
+  <data name="AdbTimeout" xml:space="preserve">
+    <value>{0} no ha respondido a tiempo.</value>
+  </data>
+  <data name="AdbUnavailable" xml:space="preserve">
+    <value>Las herramientas de Android no han podido arrancar. Informa del problema: el informe dice qué ha fallado.</value>
+  </data>
+  <data name="AdbUnknownError" xml:space="preserve">
+    <value>Ha ocurrido un error al comunicarse con el teléfono.</value>
+  </data>
+  <data name="ProfileListUnreadable" xml:space="preserve">
+    <value>{0}: no se ha podido leer la lista de perfiles de Android. Solo se ve el perfil principal; un juego instalado en un segundo espacio no aparecerá.</value>
+  </data>
+  <data name="NoPrimaryProfile" xml:space="preserve">
+    <value>El teléfono no ha dicho cuál es su perfil principal. Vuelve a conectarlo e inténtalo de nuevo.</value>
+  </data>
+  <data name="ProfileReused" xml:space="preserve">
+    <value>El perfil « {0} » ya existía pero ya no tenía el juego. Se ha reutilizado y el juego se ha reinstalado en él: Android solo admite uno de este tipo.</value>
+  </data>
+  <data name="AccountAddedAsWorkProfile" xml:space="preserve">
+    <value>Cuenta «{0}» añadida en un perfil de trabajo: el único perfil clonado del teléfono ya está ocupado. Sus iconos llevarán un maletín, y Android añadirá ahí sus propias aplicaciones.</value>
+  </data>
+  <data name="ProfileSlotsFull" xml:space="preserve">
+    <value>Este teléfono solo acepta un perfil clonado y un perfil de trabajo, ya ocupados. Para una cuenta más, activa las aplicaciones duplicadas en sus ajustes.</value>
+  </data>
+  <data name="ProfileCreationRefused" xml:space="preserve">
+    <value>El teléfono se ha negado a crear un perfil. Algunas capas del fabricante lo prohíben: usa entonces sus ajustes de cuentas múltiples.</value>
+  </data>
+  <data name="ProfileMadeGameNotInstalled" xml:space="preserve">
+    <value>El perfil está creado pero el juego no se ha podido instalar en él: {0}</value>
+  </data>
+  <data name="ProfileMadeGameMissing" xml:space="preserve">
+    <value>El perfil está creado pero el juego no está en él. Instálalo desde ese perfil.</value>
+  </data>
+  <data name="AccountAdded" xml:space="preserve">
+    <value>«{0}» añadido. El juego se abrirá en él como nuevo: volverá a pedir sus recursos y tu conexión.</value>
+  </data>
+  <data name="ProfilePausedShort" xml:space="preserve">
+    <value>Este perfil está en pausa. Vuelve a encenderlo en el teléfono, con su interruptor o desde la aplicación que lo gestiona.</value>
+  </data>
+  <data name="OneFullUserAtATime" xml:space="preserve">
+    <value>Este teléfono solo muestra un usuario completo a la vez. Un segundo espacio sustituye la pantalla en lugar de abrirse al lado: usa un perfil o aplicaciones duplicadas.</value>
+  </data>
+  <data name="GuestProfileWiped" xml:space="preserve">
+    <value>El perfil de invitado se borra cada vez que se cierra: el juego pediría la conexión cada vez.</value>
+  </data>
+  <data name="RestrictedProfile" xml:space="preserve">
+    <value>Un perfil restringido no permite lanzar aplicaciones desde un PC.</value>
+  </data>
+  <data name="UnknownProfileKind" xml:space="preserve">
+    <value>No se conoce la naturaleza de este perfil: nada garantiza que se abra una ventana en él.</value>
+  </data>
+  <data name="ScrcpyDeviceGone" xml:space="preserve">
+    <value>El teléfono ya no se detecta. Comprueba el cable o la conexión Wi-Fi.</value>
+  </data>
+  <data name="ScrcpyDisconnected" xml:space="preserve">
+    <value>El teléfono se ha desconectado durante la sesión.</value>
+  </data>
+  <data name="ScrcpyUnauthorized" xml:space="preserve">
+    <value>El teléfono no ha autorizado este PC. Desbloquea la pantalla y acepta la petición de depuración.</value>
+  </data>
+  <data name="ScrcpyNoVirtualDisplay" xml:space="preserve">
+    <value>Este teléfono no ha podido crear una pantalla virtual. La función necesita Android 11 o posterior.</value>
+  </data>
+  <data name="ScrcpyEncoderRefused" xml:space="preserve">
+    <value>El codificador de vídeo del teléfono ha rechazado la sesión. Reduce el número de sesiones simultáneas o la tasa de bits en los ajustes.</value>
+  </data>
+  <data name="ScrcpyConnectionFailed" xml:space="preserve">
+    <value>La conexión con el teléfono ha fallado. Vuelve a conectarlo e inténtalo de nuevo.</value>
+  </data>
+  <data name="ScrcpyDidNotStart" xml:space="preserve">
+    <value>scrcpy no ha podido arrancar. El detalle está en los registros.</value>
+  </data>
+  <data name="ScrcpyDisplayTimeout" xml:space="preserve">
+    <value>El teléfono no ha abierto una pantalla virtual a tiempo.</value>
+  </data>
+  <data name="ScrcpySessionFailed" xml:space="preserve">
+    <value>La sesión de duplicación no se ha podido abrir.</value>
+  </data>
+  <data name="ScrcpyPrePlacementFailed" xml:space="preserve">
+    <value>No se puede colocar de antemano: {0}</value>
+  </data>
+  <data name="ScrcpyAppNotOpened" xml:space="preserve">
+    <value>No se ha podido abrir la aplicación.</value>
+  </data>
+  <data name="ScrcpySessionInterrupted" xml:space="preserve">
+    <value>La sesión de duplicación se ha interrumpido.</value>
+  </data>
+  <data name="ProfileCannotHostWindow" xml:space="preserve">
+    <value>Perfil incapaz de albergar una ventana.</value>
+  </data>
+  <data name="GameNotInstalledOnProfile" xml:space="preserve">
+    <value>El juego ya no está instalado en este perfil de Android.</value>
+  </data>
+  <data name="ProfileCouldNotStart" xml:space="preserve">
+    <value>El perfil «{0}» no ha podido arrancar. Ábrelo una vez en el teléfono e inténtalo de nuevo.</value>
+  </data>
+  <data name="PairedButPortUnknown" xml:space="preserve">
+    <value>Teléfono vinculado, pero no se encuentra su puerto. Escribe el número tras «:» en «Dirección IP y puerto», en la pantalla Depuración inalámbrica, no en la del código.</value>
+  </data>
+  <data name="PairingAddressUnreachable" xml:space="preserve">
+    <value>La dirección anunciada en la red no responde, así que el código no se ha usado. Escribe la «dirección IP y puerto» que aparece en el teléfono, debajo del código de vinculación.</value>
+  </data>
+  <data name="PairingAddressLabel" xml:space="preserve">
+    <value>Dirección IP y puerto que aparecen en el teléfono</value>
+  </data>
+  <data name="PairingAddressExample" xml:space="preserve">
+    <value>p. ej. 192.168.1.25:37145</value>
+  </data>
+  <data name="PairingCodeExample" xml:space="preserve">
+    <value>p. ej. 123456</value>
+  </data>
+  <data name="PairingPortExample" xml:space="preserve">
+    <value>p. ej. 37145</value>
+  </data>
+  <data name="PairedAndConnected" xml:space="preserve">
+    <value>Teléfono vinculado y conectado.</value>
+  </data>
+  <data name="PairingInProgress" xml:space="preserve">
+    <value>Emparejamiento en curso…</value>
+  </data>
+  <data name="PhoneConnected" xml:space="preserve">
+    <value>Teléfono conectado.</value>
+  </data>
+  <data name="FinesseThrifty" xml:space="preserve">
+    <value>Ahorrativa, 0,06</value>
+  </data>
+  <data name="FinesseStandard" xml:space="preserve">
+    <value>Estándar, 0,09</value>
+  </data>
+  <data name="FinesseFine" xml:space="preserve">
+    <value>Fina, 0,12</value>
+  </data>
+  <data name="FinesseVeryFine" xml:space="preserve">
+    <value>Muy fina, 0,16</value>
+  </data>
+  <data name="CodecH265" xml:space="preserve">
+    <value>H.265, mejor a igual tasa de bits</value>
+  </data>
+  <data name="Disclaimer" xml:space="preserve">
+    <value>Basado en un proyecto de Falcomfr (licencia MIT).</value>
+  </data>
+  <data name="NothingToRearrange" xml:space="preserve">
+    <value>Ninguna ventana de juego que recolocar.</value>
+  </data>
+  <data name="NothingToTile" xml:space="preserve">
+    <value>Ninguna ventana de juego que colocar.</value>
+  </data>
+  <data name="UpdateReadyNotes" xml:space="preserve">
+    <value>Esta versión está lista. Se instalará cuando salgas.</value>
+  </data>
+  <data name="UpdateAvailableNotes" xml:space="preserve">
+    <value>Esta versión está disponible.</value>
+  </data>
+  <data name="UpdateJustInstalled" xml:space="preserve">
+    <value>Esta versión acaba de instalarse.</value>
+  </data>
+  <data name="UpdateReadyBanner" xml:space="preserve">
+    <value>Versión {0} lista, se instalará al salir.</value>
+  </data>
+  <data name="UpdateAvailableBanner" xml:space="preserve">
+    <value>Versión {0} disponible.</value>
+  </data>
+  <data name="StartupFailed" xml:space="preserve">
+    <value>El arranque ha fallado.</value>
+  </data>
+  <data name="UnexpectedError" xml:space="preserve">
+    <value>Se ha producido un error inesperado.</value>
+  </data>
+  <data name="ErrorDetailsInLogs" xml:space="preserve">
+    <value>
+
+El detalle está en los registros:
+{0}</value>
+  </data>
+  <data name="ProfileClosesOthers" xml:space="preserve">
+    <value>Las ventanas de juego que no formen parte se cerrarán.</value>
+  </data>
+  <data name="NothingToRemember" xml:space="preserve">
+    <value>No hay ninguna cuenta abierta: no hay nada que guardar. Abre las cuentas del grupo y créalo después.</value>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>Crear</value>
+  </data>
+  <data name="ProfileNeedsName" xml:space="preserve">
+    <value>Un grupo necesita un nombre.</value>
+  </data>
+  <data name="OnlyTheRowGoes" xml:space="preserve">
+    <value>Las cuentas no se tocan, solo desaparece la fila.</value>
+  </data>
+  <data name="AddAccountQuestion" xml:space="preserve">
+    <value>¿Añadir la cuenta «{0}» en {1}?</value>
+  </data>
+  <data name="ForgetDeviceQuestion" xml:space="preserve">
+    <value>¿Olvidar {0}?</value>
+  </data>
+  <data name="ForgetDeviceConsequence" xml:space="preserve">
+    <value>Sus cuentas y sus ajustes se borrarán, y este PC dejará de conectarse solo. Para quitar también este PC del teléfono: «Depuración inalámbrica». Para recuperarlo: conéctalo por USB o vuelve a vincularlo.</value>
+  </data>
+  <data name="GameNotInstalled" xml:space="preserve">
+    <value>Juego no instalado</value>
+  </data>
+  <data name="LookingForGames" xml:space="preserve">
+    <value>Buscando cuentas</value>
+  </data>
+  <data name="ConnectedByUsb" xml:space="preserve">
+    <value>Conectado por USB</value>
+  </data>
+  <data name="ConnectedByWifi" xml:space="preserve">
+    <value>Conectado por Wi-Fi</value>
+  </data>
+  <data name="ToAuthorizeOnPhone" xml:space="preserve">
+    <value>Pendiente de autorizar en el teléfono</value>
+  </data>
+  <data name="UsbDriverRefused" xml:space="preserve">
+    <value>Controlador USB rechazado</value>
+  </data>
+  <data name="NoPairingCodeYet" xml:space="preserve">
+    <value>Ningún teléfono muestra un código de vinculación por ahora.</value>
+  </data>
+  <data name="EnterSixDigitCode" xml:space="preserve">
+    <value>Escribe el código de seis cifras que aparece en el teléfono.</value>
+  </data>
+  <data name="PhonePaired" xml:space="preserve">
+    <value>Teléfono vinculado. Se conectará solo, ahora y en cada arranque.</value>
+  </data>
+  <data name="NoInstanceChecked" xml:space="preserve">
+    <value>No hay ninguna cuenta marcada.</value>
+  </data>
+  <data name="PhoneNotConnectedNamed" xml:space="preserve">
+    <value>{0}: el teléfono no está conectado.</value>
+  </data>
+  <data name="PhoneNotConnected" xml:space="preserve">
+    <value>El teléfono no está conectado.</value>
+  </data>
+  <data name="TitleHintSettings" xml:space="preserve">
+    <value>{0}: ajustes</value>
+  </data>
+  <data name="TitleHintNextWindow" xml:space="preserve">
+    <value>{0}: ventana siguiente</value>
+  </data>
+  <data name="TitleBattery" xml:space="preserve">
+    <value>🔋 {0} %</value>
+  </data>
+  <data name="TitleBatteryCharging" xml:space="preserve">
+    <value>🔋 {0} % ⚡</value>
+  </data>
+  <data name="TitleHeatWarm" xml:space="preserve">
+    <value>calentándose</value>
+  </data>
+  <data name="TitleHeatHot" xml:space="preserve">
+    <value>sobrecalentado</value>
+  </data>
+  <data name="TitleLag" xml:space="preserve">
+    <value>lag</value>
+  </data>
+  <data name="TitleShowsStatus" xml:space="preserve">
+    <value>Mostrar el estado del teléfono y el tiempo de juego en el título de las ventanas</value>
+  </data>
+  <data name="TitleShowsStatusTip" xml:space="preserve">
+    <value>Añade al título de cada ventana la batería, el calor y el lag si los hay, y el tiempo de juego. Se actualiza cada 30 segundos más o menos.</value>
+  </data>
+  <data name="FolderDoesNotExistYet" xml:space="preserve">
+    <value>La carpeta aún no existe:
+{0}</value>
+  </data>
+  <data name="ClipboardBusy" xml:space="preserve">
+    <value>El portapapeles lo está usando otro programa. Inténtalo dentro de un momento.</value>
+  </data>
+  <data name="OpenProfileQuestion" xml:space="preserve">
+    <value>¿Abrir el grupo «{0}»?</value>
+  </data>
+  <data name="OpenProfileTitle" xml:space="preserve">
+    <value>Abrir el grupo</value>
+  </data>
+  <data name="ProfileNameQuestion" xml:space="preserve">
+    <value>¿Con qué nombre guardar este grupo?</value>
+  </data>
+  <data name="DeleteProfileQuestion" xml:space="preserve">
+    <value>¿Eliminar el grupo «{0}»?</value>
+  </data>
+  <data name="DeleteProfileTitle" xml:space="preserve">
+    <value>Eliminar el grupo</value>
+  </data>
+  <data name="AddAccountTitle" xml:space="preserve">
+    <value>Añadir una cuenta</value>
+  </data>
+  <data name="AddAccountConsequence" xml:space="preserve">
+    <value>Se creará un perfil de Android nuevo en el teléfono, con el juego dentro. Se abrirá como una instalación nueva: el juego volverá a pedir sus recursos y tu conexión.</value>
+  </data>
+  <data name="ForgetDeviceTitle" xml:space="preserve">
+    <value>Olvidar el dispositivo</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>Sin conexión</value>
+  </data>
+  <data name="UnknownState" xml:space="preserve">
+    <value>Desconocido</value>
+  </data>
+  <data name="WebViewMissingFull" xml:space="preserve">
+    <value>Falta el componente WebView2 de Microsoft en este Windows.
+Se instala en unos segundos desde {0}
+El resto de la aplicación funciona sin él.</value>
+  </data>
+  <data name="NoAccount" xml:space="preserve">
+    <value>ninguna cuenta</value>
+  </data>
+  <data name="NoKnownAccount" xml:space="preserve">
+    <value>ninguna cuenta conocida</value>
+  </data>
+  <data name="AccountCount" xml:space="preserve">
+    <value>{0} cuentas</value>
+  </data>
+  <data name="QualityLowWord" xml:space="preserve">
+    <value>calidad baja</value>
+  </data>
+  <data name="QualityMediumWord" xml:space="preserve">
+    <value>calidad media</value>
+  </data>
+  <data name="QualityElevatedWord" xml:space="preserve">
+    <value>calidad alta</value>
+  </data>
+  <data name="QualityMaximumWord" xml:space="preserve">
+    <value>calidad muy alta</value>
+  </data>
+  <data name="QualityCustomWord" xml:space="preserve">
+    <value>calidad personalizada</value>
+  </data>
+  <data name="ZoomVeryFarWord" xml:space="preserve">
+    <value>muy lejana</value>
+  </data>
+  <data name="ZoomFarWord" xml:space="preserve">
+    <value>lejana</value>
+  </data>
+  <data name="ZoomSlightlyFarWord" xml:space="preserve">
+    <value>algo lejana</value>
+  </data>
+  <data name="ZoomNormalWord" xml:space="preserve">
+    <value>normal</value>
+  </data>
+  <data name="ZoomCloseWord" xml:space="preserve">
+    <value>cercana</value>
+  </data>
+  <data name="ProfileAccountsOne" xml:space="preserve">
+    <value>la cuenta abierta</value>
+  </data>
+  <data name="ProfileAccountsMany" xml:space="preserve">
+    <value>las {0} cuentas abiertas</value>
+  </data>
+  <data name="SoundToPc" xml:space="preserve">
+    <value>enviado al PC</value>
+  </data>
+  <data name="SoundOff" xml:space="preserve">
+    <value>cortado</value>
+  </data>
+  <data name="ProfileAnnounce" xml:space="preserve">
+    <value>Este grupo guardará {0}, la posición y el tamaño de sus ventanas, la {1} y el sonido {3}.</value>
+  </data>
+  <data name="ProfileTabbedOne" xml:space="preserve">
+    <value>La cuenta alojada en el marco con pestañas volverá a él, con el marco en su sitio.</value>
+  </data>
+  <data name="ProfileTabbedMany" xml:space="preserve">
+    <value>Las {0} cuentas alojadas en el marco con pestañas volverán a él, con el marco en su sitio.</value>
+  </data>
+  <data name="BitrateInsufficient" xml:space="preserve">
+    <value>insuficiente</value>
+  </data>
+  <data name="BitrateTight" xml:space="preserve">
+    <value>justo</value>
+  </data>
+  <data name="BitrateComfortable" xml:space="preserve">
+    <value>cómodo</value>
+  </data>
+  <data name="BitrateGenerous" xml:space="preserve">
+    <value>generoso</value>
+  </data>
+  <data name="BitrateLinkOne" xml:space="preserve">
+    <value>como mucho {0} Mb/s en el enlace</value>
+  </data>
+  <data name="BitrateLinkMany" xml:space="preserve">
+    <value>como mucho {0} Mb/s por ventana, {1} Mb/s con {2} cuentas</value>
+  </data>
+  <data name="BitrateSentence" xml:space="preserve">
+    <value>{0} bit por píxel y por imagen, {1}</value>
+  </data>
+  <data name="DisplayFitSentence" xml:space="preserve">
+    <value>tus ventanas van a {0} × {1}</value>
+  </data>
+  <data name="DisplayFitCapped" xml:space="preserve">
+    <value>. Para una definición más alta, agranda la ventana y vuelve a abrirla; si ya llena la pantalla, hace falta una pantalla más grande.</value>
+  </data>
+  <data name="AnchorTopLeft" xml:space="preserve">
+    <value>Arriba a la izquierda</value>
+  </data>
+  <data name="AnchorTopCenter" xml:space="preserve">
+    <value>Arriba en el centro</value>
+  </data>
+  <data name="AnchorTopRight" xml:space="preserve">
+    <value>Arriba a la derecha</value>
+  </data>
+  <data name="AnchorMiddleLeft" xml:space="preserve">
+    <value>A la izquierda</value>
+  </data>
+  <data name="AnchorCenter" xml:space="preserve">
+    <value>En el centro</value>
+  </data>
+  <data name="AnchorMiddleRight" xml:space="preserve">
+    <value>A la derecha</value>
+  </data>
+  <data name="AnchorBottomLeft" xml:space="preserve">
+    <value>Abajo a la izquierda</value>
+  </data>
+  <data name="AnchorBottomCenter" xml:space="preserve">
+    <value>Abajo en el centro</value>
+  </data>
+  <data name="AnchorBottomRight" xml:space="preserve">
+    <value>Abajo a la derecha</value>
+  </data>
+  <data name="Paths" xml:space="preserve">
+    <value>Rutas</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Búsqueda</value>
+  </data>
+  <data name="Path" xml:space="preserve">
+    <value>Ruta</value>
+  </data>
+  <data name="Count" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="AndroidTooOld" xml:space="preserve">
+    <value>este aparato tiene {0}, y abrir una ventana de juego necesita {1} o posterior.</value>
+  </data>
+  <data name="ApiLevelPrefix" xml:space="preserve">
+    <value>nivel de API </value>
+  </data>
+  <data name="ManagedProfile" xml:space="preserve">
+    <value>Perfil gestionado</value>
+  </data>
+  <data name="Guest" xml:space="preserve">
+    <value>Invitado</value>
+  </data>
+  <data name="DependencyUrlNotSecure" xml:space="preserve">
+    <value>{0}: la URL declarada no es segura.</value>
+  </data>
+  <data name="DependencyInstallFailed" xml:space="preserve">
+    <value>{0} no se ha podido instalar: {1}</value>
+  </data>
+  <data name="DependencyExecutableMissing" xml:space="preserve">
+    <value>{0} se ha extraído pero {1} sigue sin aparecer.</value>
+  </data>
+  <data name="DependencyDownloadFailed" xml:space="preserve">
+    <value>{0}: la descarga ha fallado ({1}).</value>
+  </data>
+  <data name="DependencyWrongSize" xml:space="preserve">
+    <value>{0}: el archivo descargado no tiene el tamaño esperado. Instalación interrumpida.</value>
+  </data>
+  <data name="DependencyWrongHash" xml:space="preserve">
+    <value>{0}: la huella del archivo descargado no coincide. No se ha instalado nada.</value>
+  </data>
+  <data name="ProcessCouldNotStart" xml:space="preserve">
+    <value>El proceso {0} no ha podido arrancar.</value>
+  </data>
+  <data name="ProcessCouldNotStartWhy" xml:space="preserve">
+    <value>El proceso {0} no ha podido arrancar: {1}</value>
+  </data>
+  <data name="NoScreenDetected" xml:space="preserve">
+    <value>No se ha detectado ninguna pantalla.</value>
+  </data>
+  <data name="CopyReport" xml:space="preserve">
+    <value>Copiar el informe</value>
+  </data>
+  <data name="ReportCopied" xml:space="preserve">
+    <value>Informe copiado.</value>
+  </data>
+  <data name="ReportProblem" xml:space="preserve">
+    <value>Informar de un problema</value>
+  </data>
+  <data name="ReportProblemTip" xml:space="preserve">
+    <value>Copia el informe y pégalo en el formulario que se abre. No se envía nada sin ti.</value>
+  </data>
+  <data name="ReportOnDiscord" xml:space="preserve">
+    <value>Informar en Discord</value>
+  </data>
+  <data name="ReportOnDiscordTip" xml:space="preserve">
+    <value>Copia el informe y abre el Discord de PkmHub, para pegarlo allí y obtener ayuda.</value>
+  </data>
+  <data name="ReportContents" xml:space="preserve">
+    <value>El informe lleva la versión, tus pantallas, el error y las líneas útiles del registro de hoy. Los números de serie, las direcciones y el nombre de tu cuenta de Windows se quitan de él.</value>
+  </data>
+  <data name="ShowTheReport" xml:space="preserve">
+    <value>Ver el informe</value>
+  </data>
+  <data name="IncidentNoticed" xml:space="preserve">
+    <value>Se ha registrado un incidente. No se ha perdido nada, pero vale la pena informar de él.</value>
+  </data>
+  <data name="PreparationTitle" xml:space="preserve">
+    <value>Preparando las herramientas</value>
+  </data>
+  <data name="PreparationLead" xml:space="preserve">
+    <value>PkmHub está instalando los componentes que necesita. Esto ocurre una sola vez, en el primer arranque.</value>
+  </data>
+  <data name="PreparationChecksum" xml:space="preserve">
+    <value>Cada archivo procede de la dirección oficial de su editor, y su huella se verifica antes de cualquier uso.</value>
+  </data>
+  <data name="PreparationWaiting" xml:space="preserve">
+    <value>En espera</value>
+  </data>
+  <data name="PreparationDownloading" xml:space="preserve">
+    <value>Descargando</value>
+  </data>
+  <data name="PreparationVerifying" xml:space="preserve">
+    <value>Verificando la huella</value>
+  </data>
+  <data name="PreparationExtracting" xml:space="preserve">
+    <value>Extrayendo</value>
+  </data>
+  <data name="PreparationDone" xml:space="preserve">
+    <value>Listo</value>
+  </data>
+  <data name="PreparationFailed" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="PreparationBytes" xml:space="preserve">
+    <value>{0:0.0} de {1:0.0} MB</value>
+  </data>
+  <data name="PreparationRetry" xml:space="preserve">
+    <value>Reintentar</value>
+  </data>
+  <data name="PreparationSkip" xml:space="preserve">
+    <value>Continuar sin</value>
+  </data>
+  <data name="BrandStandardName" xml:space="preserve">
+    <value>Android sin capa: Pixel, Motorola, ASUS, TCL, otro</value>
+  </data>
+  <data name="BrandStandardCloneFeature" xml:space="preserve">
+    <value>Varios usuarios</value>
+  </data>
+  <data name="BrandStandardClonePath" xml:space="preserve">
+    <value>Ajustes  ›  Sistema  ›  Varios usuarios</value>
+  </data>
+  <data name="BrandStandardBatteryFeature" xml:space="preserve">
+    <value>Sin restricciones</value>
+  </data>
+  <data name="BrandStandardBatteryPath" xml:space="preserve">
+    <value>Ajustes  ›  Aplicaciones  ›  [app]  ›  Batería</value>
+  </data>
+  <data name="BrandStandardBuildNumberPath" xml:space="preserve">
+    <value>Ajustes  ›  Información del teléfono, o de la tableta</value>
+  </data>
+  <data name="BrandStandardBuildNumberLabel" xml:space="preserve">
+    <value>Número de compilación</value>
+  </data>
+  <data name="BrandStandardDeveloperOptionsPath" xml:space="preserve">
+    <value>Ajustes  ›  Sistema  ›  Opciones de desarrollador</value>
+  </data>
+  <data name="BrandXiaomiName" xml:space="preserve">
+    <value>Xiaomi, Redmi, POCO</value>
+  </data>
+  <data name="BrandXiaomiCloneFeature" xml:space="preserve">
+    <value>Aplicaciones duales</value>
+  </data>
+  <data name="BrandXiaomiClonePath" xml:space="preserve">
+    <value>Ajustes  ›  Aplicaciones  ›  Aplicaciones duales</value>
+  </data>
+  <data name="BrandXiaomiBatteryFeature" xml:space="preserve">
+    <value>Sin restricciones, e Inicio automático</value>
+  </data>
+  <data name="BrandXiaomiBatteryPath" xml:space="preserve">
+    <value>Ajustes  ›  Aplicaciones  ›  Administrar aplicaciones  ›  [app]  ›  Ahorro de batería</value>
+  </data>
+  <data name="BrandXiaomiBatteryNote" xml:space="preserve">
+    <value>Bloquea también el juego en las aplicaciones recientes, deslizando su miniatura hacia abajo: si no, MIUI y HyperOS lo cierran a los pocos minutos.</value>
+  </data>
+  <data name="BrandXiaomiBuildNumberPath" xml:space="preserve">
+    <value>Ajustes  ›  Información del teléfono, o de la tableta</value>
+  </data>
+  <data name="BrandXiaomiBuildNumberLabel" xml:space="preserve">
+    <value>Versión de HyperOS, o Versión de MIUI en modelos antiguos</value>
+  </data>
+  <data name="BrandXiaomiDeveloperOptionsPath" xml:space="preserve">
+    <value>Ajustes  ›  Ajustes adicionales  ›  Opciones de desarrollador</value>
+  </data>
+  <data name="BrandXiaomiWarning" xml:space="preserve">
+    <value>• Activa «Depuración USB (ajustes de seguridad)», si no el ratón y el teclado no hacen nada.
+• Android 11 y MIUI antiguos: también hace falta una tarjeta SIM, si no el ajuste se pierde al reiniciar.
+• Los clics siguen sin efecto (Android 14 o más): desactiva «Escritura a mano con lápiz», al final de las opciones de desarrollador.</value>
+  </data>
+  <data name="BrandSamsungName" xml:space="preserve">
+    <value>Samsung</value>
+  </data>
+  <data name="BrandSamsungCloneFeature" xml:space="preserve">
+    <value>Perfil de trabajo (Island)</value>
+  </data>
+  <data name="BrandSamsungClonePath" xml:space="preserve">
+    <value>la aplicación Island de Play Store, que crea un perfil de trabajo donde clonar el juego</value>
+  </data>
+  <data name="BrandSamsungBatteryFeature" xml:space="preserve">
+    <value>Permitir actividad en segundo plano</value>
+  </data>
+  <data name="BrandSamsungBatteryPath" xml:space="preserve">
+    <value>Ajustes  ›  Batería  ›  Límites de uso en segundo plano  ›  Aplicaciones que nunca se suspenden</value>
+  </data>
+  <data name="BrandSamsungBatteryNote" xml:space="preserve">
+    <value>Desactiva también « Optimizar ajustes » en Ajustes &gt; Mantenimiento del dispositivo: al reactivarse, vuelve a suspender el juego a los pocos días.</value>
+  </data>
+  <data name="BrandSamsungBuildNumberPath" xml:space="preserve">
+    <value>Ajustes  ›  Información del teléfono, o de la tableta  ›  Información del software</value>
+  </data>
+  <data name="BrandSamsungBuildNumberLabel" xml:space="preserve">
+    <value>Número de compilación</value>
+  </data>
+  <data name="BrandSamsungDeveloperOptionsPath" xml:space="preserve">
+    <value>Ajustes  ›  Opciones de desarrollador</value>
+  </data>
+  <data name="BrandOnePlusName" xml:space="preserve">
+    <value>OnePlus, OPPO, realme</value>
+  </data>
+  <data name="BrandOnePlusCloneFeature" xml:space="preserve">
+    <value>Clonar aplicaciones</value>
+  </data>
+  <data name="BrandOnePlusClonePath" xml:space="preserve">
+    <value>Ajustes  ›  Aplicaciones  ›  Clonar aplicaciones</value>
+  </data>
+  <data name="BrandOnePlusBatteryFeature" xml:space="preserve">
+    <value>Permitir actividad en segundo plano, en Sin restricciones</value>
+  </data>
+  <data name="BrandOnePlusBatteryPath" xml:space="preserve">
+    <value>Ajustes  ›  Batería  ›  Uso de la batería  ›  [app]</value>
+  </data>
+  <data name="BrandOnePlusBatteryNote" xml:space="preserve">
+    <value>En estas capas, una « limpieza automática » aparte puede cerrar las aplicaciones al apagarse la pantalla. Se desactiva en Ajustes &gt; Batería &gt; Más ajustes.</value>
+  </data>
+  <data name="BrandOnePlusBuildNumberPath" xml:space="preserve">
+    <value>Ajustes  ›  Acerca del dispositivo  ›  Versión</value>
+  </data>
+  <data name="BrandOnePlusBuildNumberLabel" xml:space="preserve">
+    <value>Número de compilación, o Número de versión según la versión instalada</value>
+  </data>
+  <data name="BrandOnePlusDeveloperOptionsPath" xml:space="preserve">
+    <value>Ajustes  ›  Ajustes adicionales  ›  Opciones de desarrollador</value>
+  </data>
+  <data name="BrandHonorName" xml:space="preserve">
+    <value>Honor, Huawei</value>
+  </data>
+  <data name="BrandHonorCloneFeature" xml:space="preserve">
+    <value>Aplicación gemela</value>
+  </data>
+  <data name="BrandHonorClonePath" xml:space="preserve">
+    <value>Ajustes  ›  Aplicaciones  ›  Aplicación gemela</value>
+  </data>
+  <data name="BrandHonorBatteryFeature" xml:space="preserve">
+    <value>Inicio de aplicaciones, en modo manual</value>
+  </data>
+  <data name="BrandHonorBatteryPath" xml:space="preserve">
+    <value>Ajustes  ›  Batería  ›  Inicio de aplicaciones  ›  [app]</value>
+  </data>
+  <data name="BrandHonorBatteryNote" xml:space="preserve">
+    <value>Pon el juego en gestión manual y activa los tres interruptores propuestos, incluido « Ejecutar en segundo plano ». La gestión automática cierra el juego se ajuste lo que se ajuste.</value>
+  </data>
+  <data name="BrandHonorBuildNumberPath" xml:space="preserve">
+    <value>Ajustes  ›  Información del teléfono, o de la tableta</value>
+  </data>
+  <data name="BrandHonorBuildNumberLabel" xml:space="preserve">
+    <value>Número de compilación</value>
+  </data>
+  <data name="BrandHonorDeveloperOptionsPath" xml:space="preserve">
+    <value>Ajustes  ›  Sistema y actualizaciones  ›  Opciones de desarrollador</value>
+  </data>
+  <data name="BrandHonorWarning" xml:space="preserve">
+    <value>En versiones sin servicios de Google, la depuración inalámbrica a veces no existe. El cable USB queda entonces como única vía.</value>
+  </data>
+  <data name="BrandVivoName" xml:space="preserve">
+    <value>vivo, iQOO</value>
+  </data>
+  <data name="BrandVivoCloneFeature" xml:space="preserve">
+    <value>Clonar aplicaciones</value>
+  </data>
+  <data name="BrandVivoClonePath" xml:space="preserve">
+    <value>Ajustes  ›  Aplicaciones  ›  Clonar aplicaciones</value>
+  </data>
+  <data name="BrandVivoBatteryFeature" xml:space="preserve">
+    <value>Consumo en segundo plano, en Permitir</value>
+  </data>
+  <data name="BrandVivoBatteryPath" xml:space="preserve">
+    <value>Ajustes  ›  Batería  ›  Gestión del consumo en segundo plano  ›  [app]</value>
+  </data>
+  <data name="BrandVivoBatteryNote" xml:space="preserve">
+    <value>Activa también « Inicio automático » para el juego. Estas capas son de las más rápidas en cerrar una aplicación en cuanto deja el primer plano.</value>
+  </data>
+  <data name="BrandVivoBuildNumberPath" xml:space="preserve">
+    <value>Ajustes  ›  Información del teléfono, o de la tableta  ›  Información del software</value>
+  </data>
+  <data name="BrandVivoBuildNumberLabel" xml:space="preserve">
+    <value>Número de versión, o Número de compilación según la versión instalada</value>
+  </data>
+  <data name="BrandVivoDeveloperOptionsPath" xml:space="preserve">
+    <value>Ajustes  ›  Más ajustes  ›  Opciones de desarrollador</value>
+  </data>
+  <data name="BrandAmazonName" xml:space="preserve">
+    <value>Amazon Fire</value>
+  </data>
+  <data name="BrandAmazonCloneFeature" xml:space="preserve">
+    <value>Perfiles</value>
+  </data>
+  <data name="BrandAmazonClonePath" xml:space="preserve">
+    <value>Ajustes  ›  Perfiles y Biblioteca familiar</value>
+  </data>
+  <data name="BrandAmazonBatteryFeature" xml:space="preserve">
+    <value>Optimización de la batería, a desactivar</value>
+  </data>
+  <data name="BrandAmazonBatteryPath" xml:space="preserve">
+    <value>Ajustes  ›  Batería  ›  Optimización de la batería</value>
+  </data>
+  <data name="BrandAmazonBuildNumberPath" xml:space="preserve">
+    <value>Ajustes  ›  Opciones del dispositivo</value>
+  </data>
+  <data name="BrandAmazonBuildNumberLabel" xml:space="preserve">
+    <value>Número de serie</value>
+  </data>
+  <data name="BrandAmazonDeveloperOptionsPath" xml:space="preserve">
+    <value>Ajustes  ›  Opciones del dispositivo  ›  Opciones de desarrollador</value>
+  </data>
+  <data name="BrandAmazonWarning" xml:space="preserve">
+    <value>Fire OS no tiene Play Store: muchas aplicaciones no se distribuyen ahí, e instalarlas obliga a pasar por un archivo APK. Esta ficha describe el procedimiento, no promete que la aplicación funcione.</value>
+  </data>
+  <data name="FpsChoice" xml:space="preserve">
+    <value>{0} imágenes por segundo</value>
+  </data>
+  <data name="ConnectionInProgress" xml:space="preserve">
+    <value>Conectando…</value>
+  </data>
+  <data name="DefaultAccountName" xml:space="preserve">
+    <value>Cuenta {0}</value>
+  </data>
+  <data name="UserTypePrimary" xml:space="preserve">
+    <value>Principal</value>
+  </data>
+  <data name="UserTypeClone" xml:space="preserve">
+    <value>Clon</value>
+  </data>
+  <data name="UserTypeSecondary" xml:space="preserve">
+    <value>Segundo espacio</value>
+  </data>
+  <data name="UserTypeRestricted" xml:space="preserve">
+    <value>Restringido</value>
+  </data>
+  <data name="UserTypeProfile" xml:space="preserve">
+    <value>Perfil</value>
+  </data>
+  <data name="BatteryNotPrepared" xml:space="preserve">
+    <value>La aplicación no está protegida del ahorro de energía: Android acabará congelándola y sus ventanas se quedarán congeladas una a una. PkmHub no pudo arreglarlo solo: elige «Sin restricciones» en la ficha de batería de la aplicación. El enlace Ayuda muestra dónde, según la marca.</value>
+  </data>
+  <data name="NamedFinding" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="SearchingDevices" xml:space="preserve">
+    <value>Buscando los teléfonos…</value>
+  </data>
+  <data name="ToPairAgain" xml:space="preserve">
+    <value>Volver a vincular</value>
+  </data>
+  <data name="ToPairAgainTip" xml:space="preserve">
+    <value>Este teléfono rechaza este PC: olvidó la vinculación. Usa «Vincular un nuevo dispositivo» aquí, y «Vincular dispositivo con código» en el teléfono. Volver a activar la depuración inalámbrica no basta.</value>
+  </data>
+  <data name="OfflineTip" xml:space="preserve">
+    <value>• Teléfono encendido, depuración activa, por cable o por Wi-Fi.
+• En caso de duda, vuelve a conectarlo por cable: es lo más rápido.</value>
+  </data>
+  <data name="OfflineTipWireless" xml:space="preserve">
+    <value>• Teléfono encendido, en la misma Wi-Fi que el PC.
+• Abre Depuración inalámbrica en el teléfono: eso la reactiva.
+• ¿Se desconecta a menudo? Acércalo al router.
+• Sigue sin aparecer: «Vincular un nuevo dispositivo».</value>
+  </data>
+  <data name="OfflineTipUsb" xml:space="preserve">
+    <value>• Teléfono encendido, cable conectado, depuración USB activa.
+• Avería más frecuente: un cable solo de carga. Prueba otro cable y otro puerto.</value>
+  </data>
+  <data name="OfflineHowUsb" xml:space="preserve">
+    <value>Comprueba el cable y luego la depuración USB en el teléfono.</value>
+  </data>
+  <data name="OfflineHowWireless" xml:space="preserve">
+    <value>Wi-Fi: abre Depuración inalámbrica en el teléfono.</value>
+  </data>
+  <data name="OfflineHowUnknown" xml:space="preserve">
+    <value>Comprueba que el teléfono esté encendido y su depuración activa.</value>
+  </data>
+  <data name="ToPairAgainHow" xml:space="preserve">
+    <value>Por «Vincular un nuevo dispositivo», arriba.</value>
+  </data>
+  <data name="DeadInputFound" xml:space="preserve">
+    <value>Este teléfono rechaza los clics y las teclas del PC: el juego se ve pero nada responde. Activa «Depuración USB (ajustes de seguridad)», el enlace Ayuda muestra dónde. Xiaomi antiguos (Android 11): también hace falta una tarjeta SIM.</value>
+  </data>
+  <data name="SoundStuckAfterReopen" xml:space="preserve">
+    <value>El sonido del juego no volvió tras reabrir las ventanas. Reinicia el teléfono para recuperarlo.</value>
+  </data>
+  <data name="GameSilent" xml:space="preserve">
+    <value>El juego ya no reproduce sonido en el teléfono. Si el sonido está activado en el juego, reinicia el teléfono.</value>
+  </data>
+  <data name="SimulatedMouse" xml:space="preserve">
+    <value>Ratón físico simulado</value>
+  </data>
+  <data name="SimulatedMouseTip" xml:space="preserve">
+    <value>Último recurso para un teléfono que rechaza los clics del PC: este ratón no pasa por la entrada de Android que bloquea el fabricante.</value>
+  </data>
+  <data name="SimulatedMouseHelp" xml:space="preserve">
+    <value>El cursor del PC desaparece mientras una ventana de juego tiene el foco: Alt izquierda o la tecla Windows lo devuelven. Bien para una cuenta, molesto con varias.</value>
+  </data>
+  <data name="ColourTeal" xml:space="preserve">
+    <value>Verde azulado</value>
+  </data>
+  <data name="ColourMoss" xml:space="preserve">
+    <value>Musgo</value>
+  </data>
+  <data name="ColourBrass" xml:space="preserve">
+    <value>Latón</value>
+  </data>
+  <data name="ColourIndigo" xml:space="preserve">
+    <value>Índigo</value>
+  </data>
+  <data name="ColourOrchid" xml:space="preserve">
+    <value>Orquídea</value>
+  </data>
+  <data name="ColourRose" xml:space="preserve">
+    <value>Rosa</value>
+  </data>
+  <data name="ColourAqua" xml:space="preserve">
+    <value>Aguamarina</value>
+  </data>
+  <data name="ColourLime" xml:space="preserve">
+    <value>Lima</value>
+  </data>
+  <data name="ColourHoney" xml:space="preserve">
+    <value>Miel</value>
+  </data>
+  <data name="ColourPeriwinkle" xml:space="preserve">
+    <value>Pervinca</value>
+  </data>
+  <data name="ColourLilac" xml:space="preserve">
+    <value>Lila</value>
+  </data>
+  <data name="ColourBlush" xml:space="preserve">
+    <value>Rosa claro</value>
+  </data>
+  <data name="PlayStoreMissing" xml:space="preserve">
+    <value>Google Play Store no está en este dispositivo.</value>
+  </data>
+  <data name="ToolWindowFreezes" xml:space="preserve">
+    <value>{0}: su ventana se congela</value>
+  </data>
+  <data name="ToolSleepExplanation" xml:space="preserve">
+    <value>Android, y el ahorro de batería de algunas marcas, duerme las aplicaciones inactivas. Sin este ajuste, la ventana de {0} se congela al cabo de un minuto más o menos.</value>
+  </data>
+  <data name="ToolOpenBatterySetting" xml:space="preserve">
+    <value>1. Abrir el ajuste de batería de {0}</value>
+  </data>
+  <data name="ToolRemoveRestrictionsHelp" xml:space="preserve">
+    <value>{0} debe poder ejecutarse en segundo plano sin límite. El ajuste sobrevive a los reinicios.</value>
+  </data>
+  <data name="ToolAlreadyFrozenHelp" xml:space="preserve">
+    <value>Una ventana ya congelada se arregla cerrándola y volviendo a abrir {0}.</value>
+  </data>
+  <data name="HelpMenuBattery" xml:space="preserve">
+    <value>{0}: su ventana se congelará</value>
+  </data>
+  <data name="HelpMenuInput" xml:space="preserve">
+    <value>Los clics del PC no llegan</value>
+  </data>
+  <data name="ShortcutsMouseNotice" xml:space="preserve">
+    <value>Una tecla sola también funciona, Tab por ejemplo. Para un botón del ratón: haz que el programa del ratón envíe una tecla y elige esa tecla aquí.</value>
+  </data>
+  <data name="HotkeyBareKeyNotice" xml:space="preserve">
+    <value>En los campos de texto de las aplicaciones, {0} ya no se escribirá: PkmHub la usa para «{1}».</value>
+  </data>
+  <data name="CheckHonorNotDebugging" xml:space="preserve">
+    <value>Teléfono Honor conectado, pero su depuración está cerrada. En el teléfono:
+1. Notificación USB › transferencia de archivos o fotos, no «Solo carga».
+2. Ajustes › Sistema y actualizaciones › Opciones para desarrolladores: activa «Depuración USB», y «Depuración ADB en modo solo carga» si existe.
+3. Acepta la solicitud de autorización.</value>
+  </data>
+  <data name="CheckHuaweiNotDebugging" xml:space="preserve">
+    <value>Teléfono Huawei conectado, pero su depuración está cerrada. En el teléfono:
+1. Ajustes › Sistema y actualizaciones › Opciones para desarrolladores: activa «Depuración USB» y «Depuración ADB en modo solo carga».
+2. Desconecta y vuelve a conectar el cable, y acepta la solicitud de autorización.</value>
+  </data>
+  <data name="SecureFolderUnreachable" xml:space="preserve">
+    <value>{0}: desbloquea la Carpeta segura, sus cuentas aparecen unos segundos después.
+Para que no se vuelva a bloquear durante el juego: {1}  ›  «Bloqueo automático de Carpeta segura» › la opción más larga.
+¿No aparece nada una vez desbloqueada? Samsung bloquea el PC en este teléfono: instala el juego fuera de la Carpeta segura.</value>
+  </data>
+  <data name="SecureFolderForbidden" xml:space="preserve">
+    <value>{0}: Samsung prohíbe al PC abrir el juego en la Carpeta segura, incluso desbloqueada.
+• Instala esta cuenta en un perfil de trabajo creado con la app Island (Play Store): PkmHub la abre como las demás. Si el inicio de sesión se bloquea, clona también Chrome en ese perfil.
+• O usa una app de clonación como Parallel Space: muéstrala con «+» y lanza la aplicación dentro. Si el inicio de sesión se bloquea en una página de Chrome, ⋮ › Abrir en Chrome.</value>
+  </data>
+  <data name="SecureFolderLocked" xml:space="preserve">
+    <value>{0}: la Carpeta segura se bloqueó. Desbloquéala, sus cuentas vuelven en unos segundos.
+Para evitarlo: {1}  ›  «Bloqueo automático de Carpeta segura» › la opción más larga.</value>
+  </data>
+  <data name="SecureFolderPathRecent" xml:space="preserve">
+    <value>Ajustes  ›  Seguridad y privacidad  ›  Más ajustes de seguridad  ›  Carpeta segura</value>
+  </data>
+  <data name="SecureFolderPathOlder" xml:space="preserve">
+    <value>Ajustes  ›  Datos biométricos y seguridad  ›  Carpeta segura</value>
+  </data>
+  <data name="ManualPairingHint" xml:space="preserve">
+    <value>En la pantalla de vinculación del dispositivo, copia abajo «Dirección IP y puerto» y luego el código de seis dígitos.</value>
+  </data>
+  <data name="NotDetectedOpenHelp" xml:space="preserve">
+    <value>¿No aparece nada? Abrir la ayuda</value>
+  </data>
+  <data name="ManualPairingLink" xml:space="preserve">
+    <value>Escribir la dirección a mano</value>
+  </data>
+  <data name="PartnerPickDevice" xml:space="preserve">
+    <value>¿{0} en qué dispositivo?</value>
+  </data>
+  <data name="CheckAdbDriverUnusable" xml:space="preserve">
+    <value>El PC ve el teléfono, pero su controlador, a menudo el de HiSuite u otro programa del fabricante, bloquea la depuración. Cierra ese programa y luego:
+1. Descarga el controlador USB de Google (developer.android.com/studio/run/win-usb) y descomprímelo.
+2. Administrador de dispositivos › clic derecho en el teléfono («ADB Interface» o «HDB Interface») › Actualizar controlador › Buscar en mi equipo › Elegir de una lista › Usar disco › android_winusb.inf › «Android ADB Interface». Confirma si Windows avisa.
+3. Desconecta y vuelve a conectar el cable.</value>
+  </data>
+  <data name="Density" xml:space="preserve">
+    <value>Densidad</value>
+  </data>
+  <data name="DensityTip" xml:space="preserve">
+    <value>Densidad de la pantalla del juego, en puntos por pulgada, a la resolución máxima: más alta, la interfaz es más grande. Una ventana más pequeña mantiene la misma interfaz.</value>
+  </data>
+  <data name="DensityFollowsDistance" xml:space="preserve">
+    <value>Según la distancia</value>
+  </data>
+  <data name="DensityValue" xml:space="preserve">
+    <value>{0} ppp</value>
+  </data>
+  <data name="DensityTierValue" xml:space="preserve">
+    <value>{0} ppp ({1})</value>
+  </data>
+  <data name="DensityDetail" xml:space="preserve">
+    <value>misma interfaz en 1080p con {0} ppp, en 720p con {1} ppp</value>
+  </data>
+  <data name="ZoomReplacedByDensity" xml:space="preserve">
+    <value>La densidad elegida en los ajustes finos de la calidad sustituye a la distancia.</value>
+  </data>
+  <data name="MuteBatteryAlert" xml:space="preserve">
+    <value>Ocultar esta alerta</value>
+  </data>
+  <data name="MuteBatteryAlertNote" xml:space="preserve">
+    <value>Ocultar la alerta no arregla nada: si Android duerme {0}, sus ventanas se congelarán igualmente. Solo si este ajuste no existe en el dispositivo. La alerta se vuelve a mostrar desde esta ayuda.</value>
+  </data>
+  <data name="UnmuteBatteryAlerts" xml:space="preserve">
+    <value>Volver a mostrar las alertas de batería ocultas</value>
+  </data>
+  <data name="OpenSleepHelp" xml:space="preserve">
+    <value>¿Una ventana se congela al cabo de un rato?</value>
+  </data>
+  <data name="AddAppTip" xml:space="preserve">
+    <value>Mostrar una aplicación de este dispositivo.</value>
+  </data>
+  <data name="MuteBatteryAlertHeader" xml:space="preserve">
+    <value>¿Este ajuste no existe en tu dispositivo?</value>
+  </data>
+  <data name="ByCable" xml:space="preserve">
+    <value>Por cable</value>
+  </data>
+  <data name="ByWifi" xml:space="preserve">
+    <value>Inalámbrico (Wi-Fi)</value>
+  </data>
+  <data name="EnableUsbDebugging" xml:space="preserve">
+    <value>Activa «Depuración por USB».</value>
+  </data>
+  <data name="PairCableSteps" xml:space="preserve">
+    <value>1. Conecta el cable.
+2. En el teléfono, acepta la petición marcando «Permitir siempre».</value>
+  </data>
+  <data name="PairCableWaiting" xml:space="preserve">
+    <value>Esperando el teléfono…</value>
+  </data>
+  <data name="PairCableApprove" xml:space="preserve">
+    <value>Acepta la petición en el teléfono.</value>
+  </data>
+  <data name="PairCableConnected" xml:space="preserve">
+    <value>{0} está conectado por USB.</value>
+  </data>
+  <data name="FrenchLabelsShort" xml:space="preserve">
+    <value>Textos de un teléfono configurado en español.</value>
+  </data>
+  <data name="HelpFixes" xml:space="preserve">
+    <value>¿No funciona?</value>
+  </data>
+  <data name="HelpFixCableWire" xml:space="preserve">
+    <value>• Prueba otro cable: muchos solo cargan.</value>
+  </data>
+  <data name="HelpFixCableMode" xml:space="preserve">
+    <value>• En la notificación USB del teléfono, prueba «Transferencia de archivos».</value>
+  </data>
+  <data name="HelpFixCableRevoke" xml:space="preserve">
+    <value>• Opciones de desarrollador: «Revocar autorizaciones de depuración USB», y vuelve a conectarlo.</value>
+  </data>
+  <data name="HelpFixCableWindows" xml:space="preserve">
+    <value>• ¿Windows no ve el teléfono? La pestaña Dispositivos dice qué hacer.</value>
+  </data>
+  <data name="HelpFixWifiRestart" xml:space="preserve">
+    <value>• Tras un reinicio, vuelve a activar «Depuración inalámbrica»: la vinculación se conserva.</value>
+  </data>
+  <data name="HelpFixWifiOneNetwork" xml:space="preserve">
+    <value>• Router con dos redes Wi-Fi (2,4 y 5 GHz): deja el teléfono en una sola, la depuración inalámbrica se apaga cuando cambia.</value>
+  </data>
+  <data name="BrandSamsungFixCable" xml:space="preserve">
+    <value>• Samsung: desactiva «Bloqueador automático» (Ajustes › Seguridad y privacidad), y después «Bloquear conexiones USB»: ocultan el teléfono al PC.</value>
+  </data>
+  <data name="BrandHonorFixCable" xml:space="preserve">
+    <value>• Honor, Huawei: activa también «Depuración ADB en modo Solo carga» en las opciones de desarrollador, si tu versión lo ofrece.</value>
+  </data>
+  <data name="BrandHonorFixWifi" xml:space="preserve">
+    <value>• Honor, Huawei: sin servicios de Google, la depuración inalámbrica a veces no existe. Usa entonces el cable.</value>
+  </data>
+  <data name="HelpFixCableUnlock" xml:space="preserve">
+    <value>• Desbloquea el teléfono: la petición solo aparece con la pantalla desbloqueada.</value>
+  </data>
+  <data name="HelpFixWifiScreen" xml:space="preserve">
+    <value>• Para vincular, mantén abierta la pantalla del código en el teléfono: solo se muestra al PC mientras tanto.</value>
+  </data>
+  <data name="DownloadStalled" xml:space="preserve">
+    <value>Nada recibido desde hace {0} s: la conexión se ha quedado bloqueada.</value>
+  </data>
+  <data name="ReopenPendingNotice" xml:space="preserve">
+    <value>Este ajuste se aplicará la próxima vez que se abran las ventanas.</value>
+  </data>
+  <data name="FullscreenBandsNotice" xml:space="preserve">
+    <value>La pantalla completa mantiene franjas negras hasta que se reabran las ventanas.</value>
+  </data>
+  <data name="ReopenNow" xml:space="preserve">
+    <value>Reabrir ahora</value>
+  </data>
+  <data name="LockOtherWay" xml:space="preserve">
+    <value>Otra vía elegida: {0}</value>
+  </data>
+  <data name="ToolNotInstalled" xml:space="preserve">
+    <value>{0} no está instalado. {1}</value>
+  </data>
+  <data name="MacOk" xml:space="preserve">
+    <value>Aceptar</value>
+  </data>
+  <data name="MacYes" xml:space="preserve">
+    <value>Sí</value>
+  </data>
+  <data name="MacAccessibilityNeeded" xml:space="preserve">
+    <value>Para colocar las ventanas del juego (cuadrícula, pestañas, pantalla completa, tamaños), macOS pide el permiso de Accesibilidad. Aceptar abre el ajuste: marque PkmHub en la lista y vuelva a abrir PkmHub. ¿Ya está marcado? Desmárquelo y vuelva a marcarlo. Sin él, los juegos se abren igualmente, cada uno donde aparece.</value>
+  </data>
+  <data name="MacAccessibilityTitle" xml:space="preserve">
+    <value>Permitir que PkmHub ordene las ventanas del juego</value>
+  </data>
+  <data name="MacText_CableHelpSteps" xml:space="preserve">
+    <value>1. Otro cable: los de los cargadores a menudo no tienen hilos de datos.
+2. Otro puerto USB del Mac, sin hub ni adaptador si es posible.
+3. Reiniciar el Mac.
+4. Limpiar el conector del teléfono.
+5. Este teléfono en otro ordenador, para saber cuál falla.</value>
+  </data>
+  <data name="MacText_CableHelpTitle" xml:space="preserve">
+    <value>Un dispositivo conectado que el Mac no lee</value>
+  </data>
+  <data name="MacText_CheckNoDevice" xml:space="preserve">
+    <value>No se detecta ningún teléfono. Que cargue no basta:
+1. Conecta un cable de datos.
+2. Elige «Transferencia de archivos» si el teléfono lo pide.
+3. Activa la depuración USB.
+Un teléfono ya vinculado por Wi-Fi vuelve solo.</value>
+  </data>
+  <data name="MacText_HelpFixCableWindows" xml:space="preserve">
+    <value>• ¿El Mac no ve el teléfono? La pestaña Dispositivos dice qué hacer.</value>
+  </data>
+  <data name="MacText_HotkeyRefusedByWindows" xml:space="preserve">
+    <value>Rechazado por macOS, seguramente lo usa otro programa: {0}</value>
+  </data>
+  <data name="MacText_HotkeyReserved" xml:space="preserve">
+    <value>Esta combinación está reservada por macOS.</value>
+  </data>
+  <data name="MacText_LanguageTip" xml:space="preserve">
+    <value>«macOS» sigue el idioma del sistema, o el inglés si no está traducido. Se aplica en el próximo inicio.</value>
+  </data>
+  <data name="MacText_ReportContents" xml:space="preserve">
+    <value>El informe lleva la versión, tus pantallas, el error y las líneas útiles del registro de hoy. Los números de serie, las direcciones y el nombre de tu cuenta de macOS se quitan de él.</value>
+  </data>
+  <data name="MacText_SimulatedMouseHelp" xml:space="preserve">
+    <value>El cursor del Mac desaparece mientras una ventana de juego tiene el foco: Opción izquierda o Comando lo devuelven. Bien para una cuenta, molesto con varias.</value>
+  </data>
+  <data name="MacText_StaysOfflineFirewall" xml:space="preserve">
+    <value>• Firewall de macOS, si está activo: permite las conexiones entrantes para PkmHub (Ajustes del Sistema › Red › Firewall).</value>
+  </data>
+  <data name="MacText_StaysOfflinePrivate" xml:space="preserve">
+    <value>• macOS: permite PkmHub en Ajustes del Sistema › Privacidad y seguridad › Red local.</value>
+  </data>
+  <data name="MacNo" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="MacRefresh" xml:space="preserve">
+    <value>Actualizar</value>
+  </data>
+  <data name="MacOpenAll" xml:space="preserve">
+    <value>Abrir todo</value>
+  </data>
+  <data name="MacCloseAll" xml:space="preserve">
+    <value>Cerrar todo</value>
+  </data>
+  <data name="MacOpen" xml:space="preserve">
+    <value>Abrir</value>
+  </data>
+  <data name="MacClose" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="MacSearching" xml:space="preserve">
+    <value>Buscando teléfonos…</value>
+  </data>
+  <data name="MacNoGame" xml:space="preserve">
+    <value>Ningún teléfono encontrado. Conecte el teléfono con la depuración USB activada y actualice.</value>
+  </data>
+  <data name="MacFound" xml:space="preserve">
+    <value>Cuentas encontradas: {0}</value>
+  </data>
+  <data name="MacMenuEdit" xml:space="preserve">
+    <value>Edición</value>
+  </data>
+  <data name="MacMenuUndo" xml:space="preserve">
+    <value>Deshacer</value>
+  </data>
+  <data name="MacMenuRedo" xml:space="preserve">
+    <value>Rehacer</value>
+  </data>
+  <data name="MacMenuCut" xml:space="preserve">
+    <value>Cortar</value>
+  </data>
+  <data name="MacMenuCopy" xml:space="preserve">
+    <value>Copiar</value>
+  </data>
+  <data name="MacMenuPaste" xml:space="preserve">
+    <value>Pegar</value>
+  </data>
+  <data name="MacMenuSelectAll" xml:space="preserve">
+    <value>Seleccionar todo</value>
+  </data>
+  <data name="MacMenuView" xml:space="preserve">
+    <value>Visualización</value>
+  </data>
+  <data name="MacMenuBack" xml:space="preserve">
+    <value>Atrás</value>
+  </data>
+  <data name="MacMenuForward" xml:space="preserve">
+    <value>Adelante</value>
+  </data>
+  <data name="MacMenuReload" xml:space="preserve">
+    <value>Volver a cargar la página</value>
+  </data>
+  <data name="MacMenuActualSize" xml:space="preserve">
+    <value>Tamaño real</value>
+  </data>
+  <data name="MacMenuZoomIn" xml:space="preserve">
+    <value>Ampliar</value>
+  </data>
+  <data name="MacMenuZoomOut" xml:space="preserve">
+    <value>Reducir</value>
+  </data>
+  <data name="MacPageFailed" xml:space="preserve">
+    <value>No se pudo cargar esta página.</value>
+  </data>
+  <data name="MacPageRetry" xml:space="preserve">
+    <value>Reintentar</value>
+  </data>
+  <data name="InstallWithBrew" xml:space="preserve">
+    <value>En el Terminal: brew install {0}</value>
+  </data>
+  <data name="InstallLinuxTools" xml:space="preserve">
+    <value>Descarga el archivo oficial de scrcpy para Linux (github.com/Genymobile/scrcpy/releases): contiene scrcpy, scrcpy-server y adb. Copia esos tres archivos en ~/.local/bin. El scrcpy de tu distribución suele ser demasiado antiguo.</value>
+  </data>
+  <data name="LinuxText_ReportContents" xml:space="preserve">
+    <value>El informe lleva la versión, tus pantallas, el error y las líneas útiles del registro de hoy. Los números de serie, las direcciones y el nombre de tu cuenta de Linux se quitan de él.</value>
+  </data>
+  <data name="LinuxText_CheckDriverRefused" xml:space="preserve">
+    <value>Linux rechaza el acceso USB a este teléfono: faltan las reglas USB de Android. Instálalas (android-sdk-platform-tools-common en Debian y Ubuntu, android-udev en Arch), desconecta y vuelve a conectar el teléfono, y acepta la solicitud en él.</value>
+  </data>
+  <data name="LinuxText_UsbDriverRefused" xml:space="preserve">
+    <value>Acceso USB rechazado (reglas udev)</value>
+  </data>
+  <data name="LinuxText_UpdateAvailableNotes" xml:space="preserve">
+    <value>Esta versión está disponible. Para instalarla, cierra PkmHub e instala la nueva versión.</value>
+  </data>
+  <data name="LinuxText_CheckNoDevice" xml:space="preserve">
+    <value>No se detecta ningún teléfono. Que cargue no basta:
+1. Conecta un cable de datos.
+2. Elige «Transferencia de archivos» si el teléfono lo pide.
+3. Activa la depuración USB.
+Un teléfono ya vinculado por Wi-Fi vuelve solo.</value>
+  </data>
+  <data name="LinuxText_CableHelpTitle" xml:space="preserve">
+    <value>Un dispositivo conectado que el ordenador no lee</value>
+  </data>
+  <data name="LinuxText_CableHelpSteps" xml:space="preserve">
+    <value>1. Otro cable: los de los cargadores a menudo no tienen hilos de datos.
+2. Otro puerto USB, sin hub si es posible.
+3. Las reglas USB de Android: android-sdk-platform-tools-common en Debian y Ubuntu.
+4. Limpiar el conector del teléfono.
+5. Este teléfono en otro ordenador, para saber cuál falla.</value>
+  </data>
+  <data name="LinuxText_StaysOfflinePrivate" xml:space="preserve">
+    <value>• Linux: un cortafuegos activo (ufw, firewalld) debe dejar pasar adb en la red local.</value>
+  </data>
+  <data name="LinuxText_StaysOfflineFirewall" xml:space="preserve">
+    <value>• Sigue sin aparecer: «Escribir la dirección a mano», en la ventana de vinculación.</value>
+  </data>
+  <data name="LinuxText_HelpFixCableWindows" xml:space="preserve">
+    <value>• ¿El ordenador no ve el teléfono? La pestaña Dispositivos dice qué hacer.</value>
+  </data>
+  <data name="LinuxText_LanguageTip" xml:space="preserve">
+    <value>«Linux» sigue el idioma del sistema, o el inglés si no está traducido. Se aplica en el próximo inicio.</value>
+  </data>
+  <data name="LinuxText_HotkeyReserved" xml:space="preserve">
+    <value>Esta combinación está reservada por el sistema.</value>
+  </data>
+  <data name="LinuxText_ShortcutsScopeNotice" xml:space="preserve">
+    <value>Los atajos todavía no funcionan en Linux: esta lista vale para Windows y Mac.</value>
+  </data>
+  <data name="LinuxText_TabbedTip" xml:space="preserve">
+    <value>El marco con pestañas todavía no existe en Linux: esta cuenta conserva su propia ventana.</value>
+  </data>
+  <data name="LinuxText_AutomaticUpdatesTip" xml:space="preserve">
+    <value>En Linux, PkmHub no se actualiza solo: vuelve a ejecutar la línea de instalación de pkmhub.app para pasar a la nueva versión.</value>
+  </data>
+  <data name="InstallLinuxToolsArm" xml:space="preserve">
+    <value>En un procesador ARM, PkmHub no puede descargar adb y scrcpy: instálalos con tu distribución (scrcpy 3 o posterior) y ponlos en ~/.local/bin o en el PATH.</value>
+  </data>
+  <data name="AppGenericName" xml:space="preserve">
+    <value>tu aplicación</value>
+  </data>
+  <data name="MoveDeviceUpTip" xml:space="preserve">
+    <value>Subir este dispositivo en la lista, con sus cuentas</value>
+  </data>
+  <data name="MoveDeviceDownTip" xml:space="preserve">
+    <value>Bajar este dispositivo en la lista, con sus cuentas</value>
+  </data>
+  <data name="PowerOffDeviceTip" xml:space="preserve">
+    <value>Apagar este dispositivo (no se podrá volver a encender desde el PC)</value>
+  </data>
+  <data name="PowerOffDeviceTitle" xml:space="preserve">
+    <value>Apagar el dispositivo</value>
+  </data>
+  <data name="PowerOffDeviceQuestion" xml:space="preserve">
+    <value>¿Apagar {0}? Sus ventanas se cierran y luego el dispositivo se apaga. Para volver a encenderlo, pulsa su botón.</value>
+  </data>
+  <data name="PowerOffDeviceDone" xml:space="preserve">
+    <value>{0} se está apagando. Pulsa su botón para volver a encenderlo.</value>
+  </data>
+  <data name="PowerOffDeviceFailed" xml:space="preserve">
+    <value>No se pudo contactar con {0}: no se ha apagado.</value>
+  </data>
+  <data name="DeviceScreenTip" xml:space="preserve">
+    <value>Mostrar la pantalla real del dispositivo en una ventana</value>
+  </data>
+  <data name="DeviceScreenWindow" xml:space="preserve">
+    <value>pantalla</value>
+  </data>
+  <data name="DeviceScreenFailed" xml:space="preserve">
+    <value>{0}: no se pudo mostrar su pantalla.</value>
+  </data>
+  <data name="PlaceWhichWindow" xml:space="preserve">
+    <value>Ventana:</value>
+  </data>
+  <data name="PlaceWhichWindowTip" xml:space="preserve">
+    <value>Elige una ventana abierta y haz clic en una casilla de la cuadrícula: solo esa ventana se coloca allí y se queda.</value>
+  </data>
+  <data name="PlaceAllWindows" xml:space="preserve">
+    <value>Todas</value>
+  </data>
+  <data name="PlaceAllWindowsTip" xml:space="preserve">
+    <value>Volver a la cuadrícula que coloca todas las ventanas juntas</value>
+  </data>
+  <data name="PlaceWindowNotOpen" xml:space="preserve">
+    <value>{0}: su ventana no está abierta, o está en el marco con pestañas.</value>
+  </data>
+  <data name="FreeWindowShape" xml:space="preserve">
+    <value>Redimensionar libremente las ventanas (ancho y alto por separado)</value>
+  </data>
+  <data name="FreeWindowShapeTip" xml:space="preserve">
+    <value>La ventana conserva la forma que le das. Pueden aparecer bandas negras en sus bordes hasta que se reinicie (la flecha circular de su línea), lo que redibuja la aplicación con la nueva forma.</value>
+  </data>
+  <data name="ColumnNothingOpen" xml:space="preserve">
+    <value>No hay ninguna ventana abierta para alinear.</value>
+  </data>
+  <data name="ColumnLeftTip" xml:space="preserve">
+    <value>Alinear las ventanas abiertas contra el borde izquierdo, con un ligero espacio, cada una con su tamaño</value>
+  </data>
+  <data name="ColumnRightTip" xml:space="preserve">
+    <value>Alinear las ventanas abiertas contra el borde derecho, con un ligero espacio, cada una con su tamaño</value>
+  </data>
+  <data name="ColumnLabel" xml:space="preserve">
+    <value>Columna / Fila</value>
+  </data>
+  <data name="NudgeLabel" xml:space="preserve">
+    <value>Mover las ventanas</value>
+  </data>
+  <data name="NudgeTip" xml:space="preserve">
+    <value>Mueve todas las ventanas abiertas juntas un pequeño paso, para colocar la columna exactamente donde quieras</value>
+  </data>
+  <data name="NudgeStepLabel" xml:space="preserve">
+    <value>Paso:</value>
+  </data>
+  <data name="NudgeStepTip" xml:space="preserve">
+    <value>Cuánto mueve las ventanas cada clic en las flechas, en píxeles</value>
+  </data>
+  <data name="NudgeTargetColumn" xml:space="preserve">
+    <value>Columna</value>
+  </data>
+  <data name="NudgeTargetWindow" xml:space="preserve">
+    <value>Ventana</value>
+  </data>
+  <data name="NudgeTargetColumnTip" xml:space="preserve">
+    <value>Las flechas mueven todas las ventanas abiertas juntas</value>
+  </data>
+  <data name="NudgeTargetWindowTip" xml:space="preserve">
+    <value>Las flechas mueven solo la ventana elegida en la lista «Ventana» de arriba</value>
+  </data>
+  <data name="NudgeChooseWindow" xml:space="preserve">
+    <value>Elige primero una ventana en la lista «Ventana» encima de la cuadrícula.</value>
+  </data>
+  <data name="SizeLockRowTip" xml:space="preserve">
+    <value>Candado de tamaño de la ventana elegida en la lista: cerrado, conserva su tamaño y solo se puede mover; abierto, se redimensiona y se mueve libremente. Con «Todas», bloquea o desbloquea todas las ventanas abiertas a la vez.</value>
+  </data>
+  <data name="SizeLockNeedsWindow" xml:space="preserve">
+    <value>{0}: abre primero su ventana y luego bloquea su tamaño.</value>
+  </data>
+  <data name="SizeLockHint" xml:space="preserve">
+    <value>Bloquea el tamaño de una ventana con el candado junto a la lista «Ventana» de arriba.</value>
+  </data>
+  <data name="ResizeLabel" xml:space="preserve">
+    <value>Redimensionar las ventanas</value>
+  </data>
+  <data name="ResizeWidth" xml:space="preserve">
+    <value>Ancho</value>
+  </data>
+  <data name="ResizeHeight" xml:space="preserve">
+    <value>Alto</value>
+  </data>
+  <data name="ResizeShrinkTip" xml:space="preserve">
+    <value>Más pequeña en un paso; la esquina superior izquierda no se mueve.</value>
+  </data>
+  <data name="ResizeGrowTip" xml:space="preserve">
+    <value>Más grande en un paso; la esquina superior izquierda no se mueve.</value>
+  </data>
+  <data name="ResizeLocked" xml:space="preserve">
+    <value>Tamaño bloqueado por el candado: ábrelo para redimensionar esta ventana.</value>
+  </data>
+  <data name="ResizeArrowTip" xml:space="preserve">
+    <value>← → mueven el borde derecho, ↑ ↓ el borde inferior, un paso; la esquina superior izquierda no se mueve</value>
+  </data>
+  <data name="ResizeStepTip" xml:space="preserve">
+    <value>Cuánto cambia cada clic en las flechas de redimensión las ventanas, en píxeles</value>
+  </data>
+  <data name="ResizeTargetColumnTip" xml:space="preserve">
+    <value>Las flechas redimensionan todas las ventanas abiertas juntas</value>
+  </data>
+  <data name="ResizeTargetWindowTip" xml:space="preserve">
+    <value>Las flechas redimensionan solo la ventana elegida en la lista «Ventana» de arriba</value>
+  </data>
+  <data name="PlaceAllLabel" xml:space="preserve">
+    <value>Todas: {0}</value>
+  </data>
+  <data name="PlaceAllNoneOpen" xml:space="preserve">
+    <value>Todas (ninguna ventana abierta)</value>
+  </data>
+  <data name="RowTopTip" xml:space="preserve">
+    <value>Alinear las ventanas abiertas una al lado de otra contra el borde superior, con un ligero espacio, cada una con su tamaño</value>
+  </data>
+  <data name="RowBottomTip" xml:space="preserve">
+    <value>Alinear las ventanas abiertas una al lado de otra contra el borde inferior, con un ligero espacio, cada una con su tamaño</value>
+  </data>
+  <data name="TabGuide" xml:space="preserve">
+    <value>Guías</value>
+  </data>
+  <data name="GuideTeam" xml:space="preserve">
+    <value>Equipo:</value>
+  </data>
+  <data name="GuideProgress" xml:space="preserve">
+    <value>Gimnasios:</value>
+  </data>
+  <data name="GuideRestart" xml:space="preserve">
+    <value>Nueva partida</value>
+  </data>
+  <data name="GuideRestartTip" xml:space="preserve">
+    <value>Desmarcar todos los gimnasios, para empezar de nuevo</value>
+  </data>
+  <data name="GuideDoneTip" xml:space="preserve">
+    <value>Marca el gimnasio una vez ganado: el siguiente queda resaltado</value>
+  </data>
+  <data name="PcGameHeading" xml:space="preserve">
+    <value>POKEMMO EN PC</value>
+  </data>
+  <data name="PcGameHint" xml:space="preserve">
+    <value>Abre PokeMMO en este PC y lo vuelve a poner siempre en el mismo sitio, aunque lo cierres y lo vuelvas a abrir.</value>
+  </data>
+  <data name="PcGameNoPath" xml:space="preserve">
+    <value>No se encontró PokeMMO.exe: pulsa Elegir</value>
+  </data>
+  <data name="PcGameChoose" xml:space="preserve">
+    <value>Elegir…</value>
+  </data>
+  <data name="PcGameChooseTitle" xml:space="preserve">
+    <value>¿Dónde está PokeMMO.exe?</value>
+  </data>
+  <data name="PcGameFileFilter" xml:space="preserve">
+    <value>PokeMMO|PokeMMO.exe|Programas|*.exe</value>
+  </data>
+  <data name="PcGameLaunch" xml:space="preserve">
+    <value>Abrir PokeMMO</value>
+  </data>
+  <data name="PcGameLaunchTip" xml:space="preserve">
+    <value>Abre el PokeMMO oficial en este PC, si no está ya abierto</value>
+  </data>
+  <data name="PcGameFitLeft" xml:space="preserve">
+    <value>Ajustar a la izquierda de las tabletas</value>
+  </data>
+  <data name="PcGameFitLeftTip" xml:space="preserve">
+    <value>Pone PokeMMO en todo el espacio a la izquierda de las ventanas de las tabletas, a toda altura, y lo vuelve a poner ahí en cada apertura</value>
+  </data>
+  <data name="PcGameRemember" xml:space="preserve">
+    <value>Guardar esta posición</value>
+  </data>
+  <data name="PcGameRememberTip" xml:space="preserve">
+    <value>Recuerda dónde está PokeMMO ahora, tal como lo colocaste, y lo vuelve a poner ahí en cada apertura</value>
+  </data>
+  <data name="PcGameForget" xml:space="preserve">
+    <value>Liberar</value>
+  </data>
+  <data name="PcGameForgetTip" xml:space="preserve">
+    <value>Dejar de colocar PokeMMO: vuelve a abrirse donde quiera</value>
+  </data>
+  <data name="PcGameAutoLaunch" xml:space="preserve">
+    <value>Abrir PokeMMO en PC junto con PkmHub</value>
+  </data>
+  <data name="PcGameKeptAt" xml:space="preserve">
+    <value>Posición guardada: {0} × {1} en ({2}, {3})</value>
+  </data>
+  <data name="PcGameNotKept" xml:space="preserve">
+    <value>Posición libre: PokeMMO se abre donde quiere</value>
+  </data>
+  <data name="PcGameNeedsPath" xml:space="preserve">
+    <value>No se encontró PokeMMO.exe: pulsa «Elegir…» en la pestaña Ajustes.</value>
+  </data>
+  <data name="PcGameFailed" xml:space="preserve">
+    <value>No se pudo abrir PokeMMO. Comprueba la ruta elegida en la pestaña Ajustes.</value>
+  </data>
+  <data name="PcGameNotOpen" xml:space="preserve">
+    <value>PokeMMO no está abierto en el PC: ábrelo primero.</value>
+  </data>
+  <data name="PcGameCloseOnQuit" xml:space="preserve">
+    <value>Cerrar PokeMMO en PC al salir de PkmHub</value>
+  </data>
+  <data name="AllScreens" xml:space="preserve">
+    <value>Todas</value>
+  </data>
+  <data name="AllScreensTip" xml:space="preserve">
+    <value>Encender o apagar la pantalla de todas las tabletas a la vez: basta una encendida para apagarlas todas. La bombilla de cada tableta sigue funcionando una a una.</value>
+  </data>
+  <data name="TabSettings" xml:space="preserve">
+    <value>Ajustes</value>
+  </data>
+  <data name="OptimizeTip" xml:space="preserve">
+    <value>Optimizar esta tableta: animaciones de Android reducidas, apps en segundo plano cerradas, el juego protegido del ahorro de energía. No se desinstala nada, el juego sigue.</value>
+  </data>
+  <data name="OptimizeAllTip" xml:space="preserve">
+    <value>Optimizar todas las tabletas a la vez: animaciones reducidas, apps en segundo plano cerradas, el juego protegido del ahorro de energía.</value>
+  </data>
+  <data name="OptimizeRunning" xml:space="preserve">
+    <value>{0}: optimizando…</value>
+  </data>
+  <data name="OptimizeDone" xml:space="preserve">
+    <value>{0}: optimizada.</value>
+  </data>
+  <data name="OptimizeFailed" xml:space="preserve">
+    <value>{0}: la tableta no respondió, no cambió nada.</value>
+  </data>
+  <data name="OptimizeAllRunning" xml:space="preserve">
+    <value>Optimizando las tabletas…</value>
+  </data>
+  <data name="OptimizeAllDone" xml:space="preserve">
+    <value>{0} tableta(s) de {1} optimizada(s).</value>
+  </data>
+  <data name="PerfButton" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="PerfTip" xml:space="preserve">
+    <value>Probar el rendimiento de las tabletas (unos 6 segundos): reactividad, procesador, memoria, temperatura, almacenamiento, con consejos</value>
+  </data>
+  <data name="PerfTitle" xml:space="preserve">
+    <value>Prueba de rendimiento</value>
+  </data>
+  <data name="PerfNoTablet" xml:space="preserve">
+    <value>No hay tabletas conectadas para probar.</value>
+  </data>
+  <data name="PerfRunning" xml:space="preserve">
+    <value>Prueba de rendimiento en curso (unos 6 segundos)…</value>
+  </data>
+  <data name="PerfDone" xml:space="preserve">
+    <value>Prueba de rendimiento terminada.</value>
+  </data>
+  <data name="PerfNoAnswer" xml:space="preserve">
+    <value>La tableta no respondió.</value>
+  </data>
+  <data name="PerfLatency" xml:space="preserve">
+    <value>Reactividad: {0} ms por comando</value>
+  </data>
+  <data name="PerfCpu" xml:space="preserve">
+    <value>Procesador: {0} % ocupado, {1} % para el juego</value>
+  </data>
+  <data name="PerfReclaim" xml:space="preserve">
+    <value>Gestión de memoria (kswapd0): {0} % de un núcleo</value>
+  </data>
+  <data name="PerfUptime" xml:space="preserve">
+    <value>Encendida desde hace: {0} día(s)</value>
+  </data>
+  <data name="PerfMemory" xml:space="preserve">
+    <value>Memoria libre: {0} GB ({1})</value>
+  </data>
+  <data name="PerfLevelNormal" xml:space="preserve">
+    <value>normal</value>
+  </data>
+  <data name="PerfLevelModerate" xml:space="preserve">
+    <value>media</value>
+  </data>
+  <data name="PerfLevelLow" xml:space="preserve">
+    <value>baja</value>
+  </data>
+  <data name="PerfLevelCritical" xml:space="preserve">
+    <value>crítica</value>
+  </data>
+  <data name="PerfHeat" xml:space="preserve">
+    <value>Temperatura: {0} °C</value>
+  </data>
+  <data name="PerfStorage" xml:space="preserve">
+    <value>Almacenamiento libre: {0} GB</value>
+  </data>
+  <data name="PerfAdviceLatencyWifi" xml:space="preserve">
+    <value>Respuestas lentas por Wi-Fi: acerca la tableta al router o conéctala por USB.</value>
+  </data>
+  <data name="PerfAdviceLatencyUsb" xml:space="preserve">
+    <value>Respuestas lentas por USB: conéctala directamente al PC (sin hub), prueba otro puerto o cable.</value>
+  </data>
+  <data name="PerfAdviceCpu" xml:space="preserve">
+    <value>Procesador ocupado: cierra las apps en segundo plano (botón ⚡).</value>
+  </data>
+  <data name="PerfAdviceMemory" xml:space="preserve">
+    <value>Memoria saturada: reinicia la tableta y usa el botón ⚡.</value>
+  </data>
+  <data name="PerfAdviceRestart" xml:space="preserve">
+    <value>Sin reiniciar desde hace tiempo: reiníciala, es lo más eficaz.</value>
+  </data>
+  <data name="PerfAdviceHeat" xml:space="preserve">
+    <value>Se calienta: quita la funda, aléjala del calor o baja el brillo.</value>
+  </data>
+  <data name="PerfAdviceStorage" xml:space="preserve">
+    <value>Almacenamiento casi lleno: elimina apps o archivos que no uses.</value>
+  </data>
+  <data name="PerfAllGood" xml:space="preserve">
+    <value>Todo bien.</value>
+  </data>
+  <data name="VitalsSignal" xml:space="preserve">
+    <value>Señal: {0} dBm, {1} barra(s) de 4</value>
+  </data>
+  <data name="DragDeviceTip" xml:space="preserve">
+    <value>Mantén pulsado el nombre medio segundo y arrastra la tableta entre otras dos: se mueve con sus ventanas</value>
+  </data>
+  <data name="GuidesHeading" xml:space="preserve">
+    <value>ELIGE UNA GUÍA</value>
+  </data>
+  <data name="GuidesBack" xml:space="preserve">
+    <value>← Guías</value>
+  </data>
+  <data name="LockSizeTitle" xml:space="preserve">
+    <value>Tamaño bloqueado</value>
+  </data>
+  <data name="LockSizeExplain" xml:space="preserve">
+    <value>La ventana conserva su tamaño: ya no se puede estirar, pero sí mover y poner en pantalla completa.</value>
+  </data>
+  <data name="LockPlaceTitle" xml:space="preserve">
+    <value>Posición fija</value>
+  </data>
+  <data name="LockPlaceExplain" xml:space="preserve">
+    <value>PkmHub ya no la coloca solo: se queda donde la pusiste mientras coloca, apila o redimensiona las demás.</value>
+  </data>
+  <data name="PlaceGridLabel" xml:space="preserve">
+    <value>Colocar</value>
+  </data>
+  <data name="TabbedTitle" xml:space="preserve">
+    <value>Marco con pestañas</value>
+  </data>
+  <data name="TabbedExplain" xml:space="preserve">
+    <value>Guarda la ventana en una sola ventana grande, una pestaña por cuenta. Vuelve a pulsar para devolverle su ventana.</value>
+  </data>
+  <data name="ResizeWindowLabel" xml:space="preserve">
+    <value>Ventana</value>
+  </data>
+  <data name="ShortcutsButton" xml:space="preserve">
+    <value>Atajos ›</value>
+  </data>
+  <data name="ShortcutsBack" xml:space="preserve">
+    <value>← Ajustes</value>
+  </data>
+  <data name="BackToDevices" xml:space="preserve">
+    <value>← Dispositivos</value>
+  </data>
+  <data name="PcGameLockTip" xml:space="preserve">
+    <value>Candado: cerrado, PokeMMO ya no se puede mover ni redimensionar (minimizar, maximizar y cerrar siguen funcionando). Vuelve a pulsar para liberarlo.</value>
+  </data>
+  <data name="GameSession" xml:space="preserve">
+    <value>Sesión: {0}</value>
+  </data>
+  <data name="UiEventHeading" xml:space="preserve">
+    <value>ENJAMBRES Y ALFAS</value>
+  </data>
+  <data name="UiEventRefreshNow" xml:space="preserve">
+    <value>Actualizar ahora</value>
+  </data>
+  <data name="UiEventAutoRead" xml:space="preserve">
+    <value>Se vuelve a leer automáticamente cada 30 s</value>
+  </data>
+  <data name="UiEventEmpty" xml:space="preserve">
+    <value>Nada por ahora: el próximo aviso aparecerá aquí.</value>
+  </data>
+  <data name="UiEventEgg" xml:space="preserve">
+    <value>Huevo</value>
+  </data>
+  <data name="UiRestoreSize" xml:space="preserve">
+    <value>Volver al tamaño original</value>
+  </data>
+  <data name="UiLaunchAllTip" xml:space="preserve">
+    <value>Lanzar lo marcado en el menú de al lado que aún no está abierto</value>
+  </data>
+  <data name="UiLaunchAll" xml:space="preserve">
+    <value>Lanzar todo</value>
+  </data>
+  <data name="UiLaunchMenuTip" xml:space="preserve">
+    <value>Elegir lo que abre «Lanzar todo»</value>
+  </data>
+  <data name="UiToLaunch" xml:space="preserve">
+    <value>Para lanzar</value>
+  </data>
+  <data name="UiNoTablet" xml:space="preserve">
+    <value>Ninguna tableta conectada.</value>
+  </data>
+  <data name="UiBackToGuides" xml:space="preserve">
+    <value>Volver a la lista de guías</value>
+  </data>
+  <data name="UiAllGuides" xml:space="preserve">
+    <value>Todas las guías</value>
+  </data>
+  <data name="UiBerriesTip" xml:space="preserve">
+    <value>Seguimiento de bayas</value>
+  </data>
+  <data name="UiBerries" xml:space="preserve">
+    <value>Bayas</value>
+  </data>
+  <data name="UiEventTip" xml:space="preserve">
+    <value>Enjambres y alfas</value>
+  </data>
+  <data name="UiEvent" xml:space="preserve">
+    <value>Evento</value>
+  </data>
+  <data name="UiMyBerries" xml:space="preserve">
+    <value>Mis bayas</value>
+  </data>
+  <data name="UiReplantAllTip" xml:space="preserve">
+    <value>Todas las bayas replantadas ahora: un nuevo ciclo para cada una</value>
+  </data>
+  <data name="UiReplantAll" xml:space="preserve">
+    <value>Replantar todo</value>
+  </data>
+  <data name="UiWaterAllTip" xml:space="preserve">
+    <value>Marca todas las bayas que crecen como regadas ahora</value>
+  </data>
+  <data name="UiWaterAll" xml:space="preserve">
+    <value>Regar todo</value>
+  </data>
+  <data name="UiResetAllTip" xml:space="preserve">
+    <value>Reiniciar todo, como si nada estuviera plantado (las filas se quedan)</value>
+  </data>
+  <data name="UiBerry" xml:space="preserve">
+    <value>Baya</value>
+  </data>
+  <data name="UiWatering" xml:space="preserve">
+    <value>Riego</value>
+  </data>
+  <data name="UiWateringTip" xml:space="preserve">
+    <value>Haz clic para pasar del tiempo restante a la hora. Azul: desde cuándo regar. Naranja: antes de cuándo regar. Rojo: con retraso.</value>
+  </data>
+  <data name="UiStatus" xml:space="preserve">
+    <value>Estado</value>
+  </data>
+  <data name="UiReady" xml:space="preserve">
+    <value>Lista</value>
+  </data>
+  <data name="UiActions" xml:space="preserve">
+    <value>Acciones</value>
+  </data>
+  <data name="UiRemoveBerryTip" xml:space="preserve">
+    <value>Quitar esta baya de la lista</value>
+  </data>
+  <data name="UiEmpty" xml:space="preserve">
+    <value>Vacía</value>
+  </data>
+  <data name="UiPlantTip" xml:space="preserve">
+    <value>Plantar: un nuevo ciclo empieza ahora</value>
+  </data>
+  <data name="UiWateredTip" xml:space="preserve">
+    <value>Regada ahora: el tiempo de espera vuelve a empezar</value>
+  </data>
+  <data name="UiHarvestedTip" xml:space="preserve">
+    <value>Recolectada: la baya se queda en la lista, lista para replantarse</value>
+  </data>
+  <data name="UiResetTip" xml:space="preserve">
+    <value>Reiniciar, como si nada estuviera plantado</value>
+  </data>
+  <data name="UiFavourite" xml:space="preserve">
+    <value>Favorita</value>
+  </data>
+  <data name="UiSeeds" xml:space="preserve">
+    <value>Semillas:</value>
+  </data>
+  <data name="UiSeedsTip" xml:space="preserve">
+    <value>Semillas para plantar juntas. Una semilla simple vale 1, una semilla «muy» del mismo sabor vale 2: pasa el ratón sobre una semilla para ver las combinaciones.</value>
+  </data>
+  <data name="UiPlant" xml:space="preserve">
+    <value>Plantar</value>
+  </data>
+  <data name="UiAllBerries" xml:space="preserve">
+    <value>Todas las bayas</value>
+  </data>
+  <data name="UiFavouritesTip" xml:space="preserve">
+    <value>Mis bayas favoritas</value>
+  </data>
+  <data name="UiFavourites" xml:space="preserve">
+    <value>Favoritas</value>
+  </data>
+  <data name="UiBerrySearchTip" xml:space="preserve">
+    <value>Buscar una baya por su nombre, en francés o en inglés</value>
+  </data>
+  <data name="UiBerrySearch" xml:space="preserve">
+    <value>Buscar una baya…</value>
+  </data>
+  <data name="UiNoFavourite" xml:space="preserve">
+    <value>Ninguna baya favorita: haz clic en el ♥ de una baya en «Todas las bayas».</value>
+  </data>
+  <data name="UiSoundHeading" xml:space="preserve">
+    <value>SONIDO DE LAS NOTIFICACIONES</value>
+  </data>
+  <data name="UiSoundOn" xml:space="preserve">
+    <value>Sonido activado</value>
+  </data>
+  <data name="UiSoundVolumeTip" xml:space="preserve">
+    <value>Volumen de las notificaciones (Event y bayas)</value>
+  </data>
+  <data name="UiSoundTestTip" xml:space="preserve">
+    <value>Escuchar el sonido</value>
+  </data>
+  <data name="UiSoundTest" xml:space="preserve">
+    <value>Probar</value>
+  </data>
+  <data name="UiChooseFile" xml:space="preserve">
+    <value>Elegir un archivo…</value>
+  </data>
+  <data name="UiEventSettingsHeading" xml:space="preserve">
+    <value>EVENTO</value>
+  </data>
+  <data name="UiEventShow" xml:space="preserve">
+    <value>Mostrar y notificar:</value>
+  </data>
+  <data name="UiShowSwarms" xml:space="preserve">
+    <value>Enjambres</value>
+  </data>
+  <data name="UiShowAlphas" xml:space="preserve">
+    <value>Alfas</value>
+  </data>
+  <data name="UiPreviousTurn" xml:space="preserve">
+    <value>← Turno anterior</value>
+  </data>
+  <data name="UiBackToTurnOne" xml:space="preserve">
+    <value>Volver al turno 1</value>
+  </data>
+  <data name="UiNextTurn" xml:space="preserve">
+    <value>Turno siguiente →</value>
+  </data>
+  <data name="UiTurnTip" xml:space="preserve">
+    <value>Lo que hay que saber de este turno</value>
+  </data>
+  <data name="UiDefeated" xml:space="preserve">
+    <value>Vencido</value>
+  </data>
+  <data name="UiFirstPokemonTip" xml:space="preserve">
+    <value>El nombre de su primer Pokémon: se abre su región</value>
+  </data>
+  <data name="UiFirstPokemon" xml:space="preserve">
+    <value>Su primer Pokémon…</value>
+  </data>
+  <data name="UiNoRegion" xml:space="preserve">
+    <value>Ninguna región empieza con este Pokémon.</value>
+  </data>
+  <data name="UiPickRedTeam" xml:space="preserve">
+    <value>Elige el equipo de Red según su primer Pokémon.</value>
+  </data>
+  <data name="GameSessionHours" xml:space="preserve">
+    <value>{0}h{1:00}min</value>
+  </data>
+  <data name="GameSessionMinutes" xml:space="preserve">
+    <value>{0}min</value>
+  </data>
+  <data name="AllAlreadyOpen" xml:space="preserve">
+    <value>Todo está ya abierto.</value>
+  </data>
+  <data name="NothingToLaunch" xml:space="preserve">
+    <value>Nada que abrir: todo lo marcado ya está abierto.</value>
+  </data>
+  <data name="UiUpdatesHeading" xml:space="preserve">
+    <value>ACTUALIZACIONES</value>
+  </data>
+  <data name="UiUpdatesAutomatic" xml:space="preserve">
+    <value>Actualizar automáticamente</value>
+  </data>
+  <data name="UiUpdatesAutomaticTip" xml:space="preserve">
+    <value>La nueva versión se descarga en segundo plano y se instala al salir de la app. Desmarcado, la app solo avisa de que existe.</value>
+  </data>
+  <data name="UiBerriesSource" xml:space="preserve">
+    <value>Tiempos y cosechas: PokeMMO Hub</value>
+  </data>
+  <data name="UiReadyTip" xml:space="preserve">
+    <value>Haz clic para pasar del tiempo restante a la hora.</value>
+  </data>
+</root>
