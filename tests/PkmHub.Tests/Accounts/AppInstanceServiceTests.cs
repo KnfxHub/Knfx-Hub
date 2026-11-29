@@ -39,7 +39,8 @@ public class AppInstanceServiceTests
             .WithShell("pm list packages", "package:com.exemple.monappli")
             .WithShell("resolve-activity", "com.exemple.monappli/.MainActivity");
 
-        var instances = await Service(adb).DiscoverOnDeviceAsync(Device(), CancellationToken.None);
+        var service = Service(adb);
+        var instances = await service.DiscoverOnDeviceAsync(Device(), CancellationToken.None);
 
         Assert.Single(instances);
         Assert.Equal([0], instances.Select(i => i.UserId));
@@ -197,7 +198,8 @@ public class AppInstanceServiceTests
                 "package:com.exemple.monappli\npackage:com.exemple.monappli.clone2")
             .WithShell("resolve-activity", "com.exemple.monappli/.MainActivity");
 
-        var instances = await Service(adb).DiscoverOnDeviceAsync(Device(), CancellationToken.None);
+        var service = Service(adb);
+        var instances = await service.DiscoverOnDeviceAsync(Device(), CancellationToken.None);
 
         Assert.Single(instances);
         Assert.DoesNotContain(instances, i => i.PackageName == "com.exemple.monappli.clone2");
