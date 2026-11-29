@@ -4,7 +4,7 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
-## [1.1.5] - 2026-11-29
+## [1.1.6] - 2026-11-29
 
 ### Changed
 

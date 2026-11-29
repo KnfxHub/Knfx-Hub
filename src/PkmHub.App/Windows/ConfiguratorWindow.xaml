@@ -81,22 +81,16 @@
             <ColumnDefinition Width="Auto" />
           </Grid.ColumnDefinitions>
 
-          <!-- Pixel art: scaled pixel for pixel, sharp. A smooth scaling blurred it (2026-11-24). -->
-          <Image Grid.Column="0" Source="/assets/app.png" Width="90" Height="90" Margin="0,-20" VerticalAlignment="Center"
+          <!-- The PkmHub lettering, on one line and without a background: the
+               square icon was cut at the top and bottom here (2026-11-29).
+               Pixel art at its native size times three, scaled pixel for pixel. -->
+          <Image Grid.Column="0" Source="/assets/header-logo.png" Width="138" Height="39" VerticalAlignment="Center"
                  RenderOptions.BitmapScalingMode="NearestNeighbor" />
 
           <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
-            <!-- The game's name is stated here, once, on the product's line:
-                 it costs no extra height and is visible on all three
-                 tabs. -->
+            <!-- The lettering already says PkmHub: only the game's name is left
+                 on this line, visible on all three tabs. -->
             <TextBlock>
-              <!-- Out of scale, and that's deliberate: the product name is a
-                   brand, not body text. -->
-              <!-- The yellow sparkles, once on the optimise button, now the name's own mark. -->
-              <InlineUIContainer BaselineAlignment="Center">
-                <Path Width="15" Height="15" Margin="-4,0,9,0" Stretch="Uniform" Fill="#FFF2C94C"
-                      Data="M 6,3 C 6.5,6.5 7,7.2 10.5,8.5 C 7,9.8 6.5,10.5 6,14 C 5.5,10.5 5,9.8 1.5,8.5 C 5,7.2 5.5,6.5 6,3 Z M 11.5,1.2 C 11.7,2.8 12,3.1 13.6,3.4 C 12,3.7 11.7,4 11.5,5.6 C 11.3,4 11,3.7 9.4,3.4 C 11,3.1 11.3,2.8 11.5,1.2 Z M 12,9.8 C 12.15,11 12.4,11.25 13.6,11.4 C 12.4,11.55 12.15,11.8 12,13 C 11.85,11.8 11.6,11.55 10.4,11.4 C 11.6,11.25 11.85,11 12,9.8 Z" />
-              </InlineUIContainer><Run Text="{Binding ProductName, Mode=OneWay}" FontSize="17" FontWeight="SemiBold" />
               <Run Text="{loc:T AppSubtitleForGame}" FontSize="{StaticResource FontSmall}"
                    Foreground="{DynamicResource TextMutedBrush}" />
             </TextBlock>
