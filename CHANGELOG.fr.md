@@ -4,6 +4,8 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ## [Unreleased]
 
+## [1.1.8] - 2026-11-29
+
 ### Modifié
 
 - Un seul PokeMMO par tablette. PokeMMO n'autorise qu'un jeu par appareil et peut bannir pour falsification du client : le « + » ne propose plus de cloner le jeu sur un nouveau compte, un PokeMMO trouvé dans un deuxième profil n'est plus affiché (avec un message), et un deuxième PokeMMO n'est jamais lancé sur une tablette qui joue déjà.
