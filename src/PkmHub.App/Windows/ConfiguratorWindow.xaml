@@ -84,7 +84,7 @@
           <!-- The PkmHub lettering, on one line and without a background: the
                square icon was cut at the top and bottom here (2026-11-29).
                Pixel art at its native size times three, scaled pixel for pixel. -->
-          <Image Grid.Column="0" Source="/assets/header-logo.png" Width="138" Height="39" VerticalAlignment="Center"
+          <Image Grid.Column="0" Source="/assets/header-logo.png" Width="135" Height="33" VerticalAlignment="Center"
                  RenderOptions.BitmapScalingMode="NearestNeighbor" />
 
           <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
