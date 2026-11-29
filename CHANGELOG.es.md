@@ -12,6 +12,7 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 - La carpeta %LOCALAPPDATA%\KnfxHub se mueve una vez al nuevo nombre en el primer arranque: ajustes, dispositivos, perfiles e imágenes la siguen.
 - Las versiones ya instaladas se actualizan como antes: cada versión se publica también con el nombre antiguo KnfxHub.exe.
 - El repositorio es ahora github.com/KnfxHub/PkmHub. La dirección antigua sigue redirigiendo.
+- Los accesos directos «Knfx-Hub» del escritorio y del menú Inicio se sustituyen por accesos «PkmHub», con el nuevo icono.
 
 ## [1.1.3] - 2026-11-29
 

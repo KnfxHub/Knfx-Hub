@@ -12,6 +12,7 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 - Le dossier %LOCALAPPDATA%\KnfxHub est déplacé une fois sous le nouveau nom au premier lancement : réglages, appareils, profils et images suivent.
 - Les versions déjà installées se mettent à jour comme avant : chaque version est aussi publiée sous l'ancien nom KnfxHub.exe.
 - Le dépôt est maintenant github.com/KnfxHub/PkmHub. L'ancienne adresse redirige toujours.
+- Les raccourcis « Knfx-Hub » du bureau et du menu Démarrer sont remplacés par des raccourcis « PkmHub », avec la nouvelle icône.
 
 ## [1.1.3] - 2026-11-29
 

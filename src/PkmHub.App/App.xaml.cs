@@ -510,13 +510,21 @@ public partial class App : Application, IDisposable
             Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
             ProductInfo.Name + ".lnk");
 
+        // Shortcuts placed before the PkmHub rename keep the old name, the
+        // old icon and the old executable. They are replaced: a desktop
+        // that had the old one gets the new one, whatever the rule below.
+        var legacyDesktop = ReplaceLegacyShortcut(
+            Environment.SpecialFolder.DesktopDirectory, desktopLink);
+        var legacyStartMenu = ReplaceLegacyShortcut(
+            Environment.SpecialFolder.Programs, startMenuLink);
+
         // Read before writing anything: the Start menu shortcut is
         // precisely what distinguishes a first install from a
         // deliberately empty desktop, and writing it first would
         // erase the difference.
-        var placeDesktop = ShortcutPlacement.ShouldWriteDesktop(
+        var placeDesktop = legacyDesktop || ShortcutPlacement.ShouldWriteDesktop(
             File.Exists(desktopLink),
-            File.Exists(startMenuLink));
+            File.Exists(startMenuLink) || legacyStartMenu);
 
         if (!writer.Write(startMenuLink, executable!, description))
         {
@@ -527,6 +535,33 @@ public partial class App : Application, IDisposable
         {
             Log.Warning("Le raccourci du bureau n'a pas pu être posé.");
         }
+    }
+
+    /// <summary>
+    /// Deletes the shortcut named after <see cref="ProductInfo.LegacyName" />
+    /// in that folder, if there is one and the new one is not there yet.
+    /// True when it existed.
+    /// </summary>
+    private static bool ReplaceLegacyShortcut(Environment.SpecialFolder folder, string newLink)
+    {
+        var legacy = Path.Combine(
+            Environment.GetFolderPath(folder), ProductInfo.LegacyName + ".lnk");
+
+        if (!File.Exists(legacy) || File.Exists(newLink))
+        {
+            return false;
+        }
+
+        try
+        {
+            File.Delete(legacy);
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            Log.Warning(exception, "L'ancien raccourci {Raccourci} n'a pas pu être retiré.", legacy);
+        }
+
+        return true;
     }
 
     /// <summary>

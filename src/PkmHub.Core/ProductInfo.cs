@@ -27,6 +27,12 @@ public static class ProductInfo
     public const string LegacySlug = "KnfxHub";
 
     /// <summary>
+    /// Displayed name before the 2026-11-29 rename: the name of the Start
+    /// menu and desktop shortcuts an older version placed.
+    /// </summary>
+    public const string LegacyName = "Knfx-Hub";
+
+    /// <summary>
     /// Public repository: the bot's identity to Discord, the links to the
     /// changelog, and the Mac's update check. To change it, set
     /// ReleaseChannel.Owner, then Directory.Build.props and
