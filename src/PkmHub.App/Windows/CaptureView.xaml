@@ -111,7 +111,6 @@
           </ItemsControl.ItemTemplate>
         </ItemsControl>
 
-        <TextBlock Text="{loc:T UiCaptureNote}" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,8,0,0" />
       </StackPanel>
     </Border>
   </StackPanel>

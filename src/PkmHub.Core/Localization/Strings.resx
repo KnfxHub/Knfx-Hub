@@ -3102,9 +3102,6 @@ A phone already paired over Wi-Fi comes back on its own.</value>
   <data name="UiCaptureBalls" xml:space="preserve">
     <value>Chance per ball</value>
   </data>
-  <data name="UiCaptureNote" xml:space="preserve">
-    <value>An estimate with the catch formula used for PokeMMO (four shakes) and PokeMMO's balls. The Master Ball never fails.</value>
-  </data>
   <data name="CaptureRate" xml:space="preserve">
     <value>Catch rate: {0}</value>
   </data>

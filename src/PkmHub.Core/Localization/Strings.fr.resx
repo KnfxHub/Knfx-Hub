@@ -3102,9 +3102,6 @@ Un téléphone déjà associé en Wi-Fi revient tout seul.</value>
   <data name="UiCaptureBalls" xml:space="preserve">
     <value>Chances par Ball</value>
   </data>
-  <data name="UiCaptureNote" xml:space="preserve">
-    <value>Estimation avec la formule de capture utilisée pour PokeMMO (quatre secousses) et les Balls de PokeMMO. La Master Ball réussit toujours.</value>
-  </data>
   <data name="CaptureRate" xml:space="preserve">
     <value>Taux de capture : {0}</value>
   </data>
