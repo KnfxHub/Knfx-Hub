@@ -392,7 +392,7 @@ public sealed class AppInstanceService
     }
 
     /// <summary>True for the game's package or one of its renamed copies.</summary>
-    private bool IsGame(string package) =>
+    public bool IsGame(string package) =>
         HasMainApp && string.Equals(package, PackageName, StringComparison.Ordinal) || IsDerived(package);
 
     /// <summary>

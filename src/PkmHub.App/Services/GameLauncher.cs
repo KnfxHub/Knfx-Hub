@@ -3838,6 +3838,27 @@ public sealed partial class GameLauncher : IAsyncDisposable
                 continue;
             }
 
+            // PokeMMO allows one client at a time per device, and running a
+            // second one in another profile can end in a tampering ban (its
+            // support's "tampering-ban" article, 2026-11-29). A second account
+            // on a tablet already playing is refused, with the reason.
+            if (!instance.IsTransient && _instances.IsGame(instance.PackageName))
+            {
+                var running = _sessions.ActiveSessions
+                    .Where(s => !s.Target.IsTransient && _instances.IsGame(s.Target.PackageName))
+                    .Select(s => new GameOnDevice(s.Target.DeviceId, s.Target.Key))
+                    .Concat(started
+                        .Where(s => !s.Target.IsTransient && _instances.IsGame(s.Target.PackageName))
+                        .Select(s => new GameOnDevice(s.Target.DeviceId, s.Target.Key)));
+
+                if (OneGamePerDevice.IsBlocked(new GameOnDevice(instance.DeviceId, instance.Key), running))
+                {
+                    problems.Add(Strings.Format("OneGamePerDevice", instance.DisplayName));
+                    LogOneGamePerDevice(instance.DisplayName);
+                    continue;
+                }
+            }
+
             // The API level is known from discovery. Reading it
             // here avoids waiting for scrcpy's full timeout on a
             // device we already know will not create a virtual
@@ -8188,6 +8209,11 @@ public sealed partial class GameLauncher : IAsyncDisposable
         Level = LogLevel.Warning,
         Message = "{instance} non lancée : appareil au niveau d'API {sdk}, sous le minimum requis.")]
     private partial void LogAndroidTooOld(string instance, int sdk);
+
+    [LoggerMessage(
+        Level = LogLevel.Warning,
+        Message = "{instance} non lancée : un autre PokeMMO tourne déjà sur cet appareil.")]
+    private partial void LogOneGamePerDevice(string instance);
 
     [LoggerMessage(Level = LogLevel.Information, Message = "Raccourcis {state} (fenêtre {window}).")]
     private partial void LogHotkeyScope(string state, nint window);

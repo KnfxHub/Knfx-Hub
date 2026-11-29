@@ -4,6 +4,10 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
+### Changed
+
+- One PokeMMO at a time per tablet: a second account on a tablet already playing is no longer launched, and the reason is shown. PokeMMO allows one game at a time per device and can ban for client tampering.
+
 ## [1.1.7] - 2026-11-29
 
 ### Changed

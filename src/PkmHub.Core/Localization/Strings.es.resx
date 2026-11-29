@@ -3066,4 +3066,7 @@ Un teléfono ya vinculado por Wi-Fi vuelve solo.</value>
   <data name="UiReadyTip" xml:space="preserve">
     <value>Haz clic para pasar del tiempo restante a la hora.</value>
   </data>
+  <data name="OneGamePerDevice" xml:space="preserve">
+    <value>{0}: PokeMMO solo permite un juego a la vez por dispositivo. Cierra primero la otra cuenta de esta tableta.</value>
+  </data>
 </root>

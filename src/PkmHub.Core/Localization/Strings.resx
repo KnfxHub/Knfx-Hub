@@ -3066,4 +3066,7 @@ A phone already paired over Wi-Fi comes back on its own.</value>
   <data name="UiReadyTip" xml:space="preserve">
     <value>Click to switch between the time left and the clock time.</value>
   </data>
+  <data name="OneGamePerDevice" xml:space="preserve">
+    <value>{0}: PokeMMO allows only one game at a time per device. Close the other account on this tablet first.</value>
+  </data>
 </root>
