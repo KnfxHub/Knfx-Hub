@@ -45,6 +45,27 @@ jobs:
       - name: Test
         run: dotnet test PkmHub.slnx --configuration Release --nologo --no-build
 
+      # A PkmHub.exe to try, built like a release, on every push that passes
+      # the tests: trying a change no longer needs a release run by hand
+      # (2026-11-29). It lands in the run's "Artifacts", kept a week. Not
+      # signed, and never sent to the players.
+      - name: Build an executable to try
+        if: github.event_name == 'push'
+        shell: pwsh
+        run: >
+          dotnet publish src/PkmHub.App
+          -p:PublishProfile=win-x64
+          --output essai
+          --nologo
+
+      - name: Keep the executable to try
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: PkmHub-essai
+          path: essai/PkmHub.exe
+          retention-days: 7
+
       # A real phone's serial number lived for weeks in a decision and two
       # test files, one of them the very test checking that the redaction of
       # diagnostic reports wipes it.
