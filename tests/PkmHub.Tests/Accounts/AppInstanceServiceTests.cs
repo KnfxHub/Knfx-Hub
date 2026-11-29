@@ -86,7 +86,7 @@ public class AppInstanceServiceTests
 
         var instances = await Service(adb).DiscoverOnDeviceAsync(Device(), CancellationToken.None);
 
-                Assert.Equal("MATERIEL123|0|com.exemple.monappli", Assert.Single(instances).Key);
+        Assert.Equal("MATERIEL123|0|com.exemple.monappli", Assert.Single(instances).Key);
     }
 
     [Fact]
