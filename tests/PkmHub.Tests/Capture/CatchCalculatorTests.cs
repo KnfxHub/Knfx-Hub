@@ -39,12 +39,15 @@ public class CatchCalculatorTests
     }
 
     [Fact]
-    public void A_pv_pleins_la_formule_de_la_cinquieme_generation_s_applique()
+    public void A_pv_pleins_quatre_secousses_donnent_x_sur_255()
     {
-        // Rate 45, full HP, Poké Ball: X = 45 / 3 = 15, chance (15 / 255)^0.75.
+        // Rate 45, full HP, Poké Ball: X = 45 / 3 = 15. Four shake checks of
+        // 65536 / √√(255 / 15) out of 65536 each: (15 / 255), about 5.9 %.
         var chance = CatchCalculator.Chance(CatchBall.Poke, new CatchSituation(45, 1, CatchStatus.None));
+        var y = 65536 / Math.Sqrt(Math.Sqrt(255.0 / 15));
 
-        Assert.Equal(Math.Pow(15.0 / 255, 0.75), chance, 6);
+        Assert.Equal(Math.Pow(y / 65536, 4), chance, 9);
+        Assert.Equal(15.0 / 255, chance, 9);
     }
 
     [Fact]

@@ -57,12 +57,13 @@ public sealed record CatchSituation(
     bool Fishing = false);
 
 /// <summary>
-/// The chance to catch a wild Pokémon in one throw, with the fifth
-/// generation's formula, the one PokeMMO's games come from:
-/// X = (3M - 2H) / 3M × rate × ball × status, then three shake checks of
-/// (X / 255)^(1/4) each, so a chance of (X / 255)^(3/4), certain from 255.
-/// Critical captures, which depend on the Pokédex, are not counted: the
-/// chance shown is never higher than the real one.
+/// The chance to catch a wild Pokémon in one throw, with the formula the
+/// PokeMMO community uses (pokemmohub.com's catch calculator, as the player
+/// copied it on 2026-11-29): X = (3M - 2H) / 3M × rate × ball × status,
+/// certain above 255, otherwise four shake checks of 65536 / √√(255 / X)
+/// out of 65536 each, so a chance of exactly X / 255. A first version used
+/// three checks, as in the fifth-generation games, and showed chances too
+/// high.
 ///
 /// The ball bonuses are PokeMMO's own where they differ from the games
 /// (Dusk ×2.5, Heal ×1.25, Premier ×1.5, Cherish ×2, Timer +0.3 a turn),
@@ -107,7 +108,13 @@ public static class CatchCalculator
         var hp = Math.Clamp(situation.HpFraction, 0.0001, 1);
         var x = (3 - (2 * hp)) / 3 * situation.CatchRate * BallBonus(ball, situation) * StatusBonus(situation.Status);
 
-        return x >= 255 ? 1 : Math.Pow(Math.Max(0, x) / 255, 0.75);
+        if (x > 255)
+        {
+            return 1;
+        }
+
+        // ((65536 / √√(255 / X)) / 65536)^4 = X / 255.
+        return Math.Max(0, x) / 255;
     }
 
     /// <summary>
