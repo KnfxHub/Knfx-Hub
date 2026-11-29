@@ -182,6 +182,32 @@ public partial class ConfiguratorWindow : Window
         };
         TabBerries.Unchecked += (_, _) => _heightBeforeCatalog = null;
 
+        // The Capture tab opens as tall as a raid's page, 320 px more than the
+        // other tabs, and gives the size back on the way out (2026-11-29).
+        TabCapture.Checked += (_, _) =>
+        {
+            _captureBase ??= new Size(ActualWidth, ActualHeight);
+            _heightBeforeCatalog = null;
+
+            var area = SystemParameters.WorkArea;
+            var wanted = Math.Min(Math.Min(MaxHeight, area.Height), _captureBase.Value.Height + 320);
+            Height = wanted;
+
+            if (Top + wanted > area.Bottom)
+            {
+                Top = Math.Max(area.Top, area.Bottom - wanted);
+            }
+        };
+        TabCapture.Unchecked += (_, _) =>
+        {
+            if (_captureBase is { } size)
+            {
+                Width = size.Width;
+                Height = size.Height;
+                _captureBase = null;
+            }
+        };
+
         // Every tab opens at its top: the page scrolls as one, and the
         // settings opened where the last tab had been left (2026-11-28).
         foreach (var tab in new[] { TabGeneral, TabDevices, TabGuide, TabBerries, TabSwarms, TabCapture })
@@ -770,6 +796,9 @@ public partial class ConfiguratorWindow : Window
     /// team to hold on one line, centred, with the page's own margins.
     /// </summary>
     private Size? _guidesBase;
+
+    /// <summary>The window's size before the Capture tab, given back on leaving it.</summary>
+    private Size? _captureBase;
 
     /// <summary>
     /// From the size before the Guides tab: the list grown to show every
