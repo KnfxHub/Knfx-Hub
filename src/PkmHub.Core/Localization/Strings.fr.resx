@@ -3072,4 +3072,115 @@ Un téléphone déjà associé en Wi-Fi revient tout seul.</value>
   <data name="OneGamePerDeviceFound" xml:space="preserve">
     <value>{0} : PokeMMO est installé dans plusieurs profils. Seul le premier est affiché : PokeMMO n'autorise qu'un jeu par appareil.</value>
   </data>
+  <data name="UiCapture" xml:space="preserve">
+    <value>Capture</value>
+  </data>
+  <data name="UiCaptureTip" xml:space="preserve">
+    <value>Calculer les chances de capturer un Pokémon</value>
+  </data>
+  <data name="UiCapturePokemon" xml:space="preserve">
+    <value>Pokémon</value>
+  </data>
+  <data name="UiCaptureChoose" xml:space="preserve">
+    <value>Choisis un Pokémon pour voir ses chances avec chaque Ball.</value>
+  </data>
+  <data name="UiCaptureHp" xml:space="preserve">
+    <value>PV restants</value>
+  </data>
+  <data name="UiCaptureStatus" xml:space="preserve">
+    <value>Statut</value>
+  </data>
+  <data name="UiCaptureLevel" xml:space="preserve">
+    <value>Niveau</value>
+  </data>
+  <data name="UiCaptureTurn" xml:space="preserve">
+    <value>Tour du combat</value>
+  </data>
+  <data name="UiCaptureNight" xml:space="preserve">
+    <value>De nuit ou dans une grotte</value>
+  </data>
+  <data name="UiCaptureWater" xml:space="preserve">
+    <value>Sur l'eau</value>
+  </data>
+  <data name="UiCaptureFishing" xml:space="preserve">
+    <value>Pêché à la canne</value>
+  </data>
+  <data name="UiCaptureBalls" xml:space="preserve">
+    <value>Chances par Ball</value>
+  </data>
+  <data name="CaptureRate" xml:space="preserve">
+    <value>Taux de capture : {0}</value>
+  </data>
+  <data name="CapturePercent" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="CaptureThrows" xml:space="preserve">
+    <value>≈ {0} lancers pour 90 %</value>
+  </data>
+  <data name="CaptureSure" xml:space="preserve">
+    <value>Capture assurée</value>
+  </data>
+  <data name="CaptureStatusNone" xml:space="preserve">
+    <value>Aucun</value>
+  </data>
+  <data name="CaptureStatusSleep" xml:space="preserve">
+    <value>Sommeil</value>
+  </data>
+  <data name="CaptureStatusFreeze" xml:space="preserve">
+    <value>Gel</value>
+  </data>
+  <data name="CaptureStatusParalysis" xml:space="preserve">
+    <value>Paralysie</value>
+  </data>
+  <data name="CaptureStatusPoison" xml:space="preserve">
+    <value>Poison</value>
+  </data>
+  <data name="CaptureStatusBurn" xml:space="preserve">
+    <value>Brûlure</value>
+  </data>
+  <data name="CaptureBallPoke" xml:space="preserve">
+    <value>Poké Ball</value>
+  </data>
+  <data name="CaptureBallGreat" xml:space="preserve">
+    <value>Super Ball</value>
+  </data>
+  <data name="CaptureBallUltra" xml:space="preserve">
+    <value>Hyper Ball</value>
+  </data>
+  <data name="CaptureBallSafari" xml:space="preserve">
+    <value>Safari Ball</value>
+  </data>
+  <data name="CaptureBallNet" xml:space="preserve">
+    <value>Filet Ball</value>
+  </data>
+  <data name="CaptureBallNest" xml:space="preserve">
+    <value>Faiblo Ball</value>
+  </data>
+  <data name="CaptureBallTimer" xml:space="preserve">
+    <value>Chrono Ball</value>
+  </data>
+  <data name="CaptureBallDive" xml:space="preserve">
+    <value>Scuba Ball</value>
+  </data>
+  <data name="CaptureBallDusk" xml:space="preserve">
+    <value>Sombre Ball</value>
+  </data>
+  <data name="CaptureBallQuick" xml:space="preserve">
+    <value>Rapide Ball</value>
+  </data>
+  <data name="CaptureBallHeal" xml:space="preserve">
+    <value>Soin Ball</value>
+  </data>
+  <data name="CaptureBallPremier" xml:space="preserve">
+    <value>Honor Ball</value>
+  </data>
+  <data name="CaptureBallLuxury" xml:space="preserve">
+    <value>Luxe Ball</value>
+  </data>
+  <data name="CaptureBallCherish" xml:space="preserve">
+    <value>Mémoire Ball</value>
+  </data>
+  <data name="CaptureBallLure" xml:space="preserve">
+    <value>Appât Ball</value>
+  </data>
 </root>

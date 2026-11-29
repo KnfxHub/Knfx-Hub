@@ -9,4 +9,9 @@
     <NeutralResourcesLanguage>en</NeutralResourcesLanguage>
   </PropertyGroup>
 
+  <ItemGroup>
+    <!-- The 649 Pokémon and their catch rates, from PokéAPI (2026-11-29). -->
+    <EmbeddedResource Include="Capture\species.json" LogicalName="PkmHub.Core.Capture.species.json" />
+  </ItemGroup>
+
 </Project>
