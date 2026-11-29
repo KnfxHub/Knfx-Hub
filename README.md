@@ -54,8 +54,7 @@ dans les réglages permet de les couper.
 
 ### Appareils
 
-Tes tablettes et les jeux ouverts sur chacune, y compris sur les profils
-clonés (Second Space, Dual Apps…). **Tout lancer** ouvre d'un coup les
+Tes tablettes et les jeux ouverts sur chacune. **Tout lancer** ouvre d'un coup les
 tablettes cochées et PokeMMO PC, puis remet chaque fenêtre à sa place. Un
 compteur indique depuis combien de temps tu joues, et les écrans des tablettes
 s'éteignent tout seuls après une minute pour économiser la batterie.
