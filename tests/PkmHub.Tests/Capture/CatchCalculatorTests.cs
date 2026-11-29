@@ -28,11 +28,14 @@ public class CatchCalculatorTests
     }
 
     [Fact]
-    public void Un_taux_de_255_a_pv_bas_est_une_capture_certaine()
+    public void Un_taux_de_255_a_pv_bas_est_certain_avec_une_super_ball_pas_avec_une_poke_ball()
     {
+        // At 1 % HP, X = 2.98 / 3 × 255 = 253.3: just short of 255 with a
+        // Poké Ball, past it with the Great Ball's 1.5.
         var situation = new CatchSituation(255, 0.01, CatchStatus.None);
 
-        Assert.Equal(1, CatchCalculator.Chance(CatchBall.Poke, situation));
+        Assert.True(CatchCalculator.Chance(CatchBall.Poke, situation) < 1);
+        Assert.Equal(1, CatchCalculator.Chance(CatchBall.Great, situation));
     }
 
     [Fact]

@@ -34,6 +34,26 @@ public sealed partial class CaptureViewModel : ObservableObject
 
     private static readonly CatchBall[] BallsShown = Enum.GetValues<CatchBall>();
 
+    /// <summary>Each ball's name key, written out so the key check sees them.</summary>
+    private static string BallName(CatchBall ball) => Strings.Get(ball switch
+    {
+        CatchBall.Great => "CaptureBallGreat",
+        CatchBall.Ultra => "CaptureBallUltra",
+        CatchBall.Safari => "CaptureBallSafari",
+        CatchBall.Net => "CaptureBallNet",
+        CatchBall.Nest => "CaptureBallNest",
+        CatchBall.Timer => "CaptureBallTimer",
+        CatchBall.Dive => "CaptureBallDive",
+        CatchBall.Dusk => "CaptureBallDusk",
+        CatchBall.Quick => "CaptureBallQuick",
+        CatchBall.Heal => "CaptureBallHeal",
+        CatchBall.Premier => "CaptureBallPremier",
+        CatchBall.Luxury => "CaptureBallLuxury",
+        CatchBall.Cherish => "CaptureBallCherish",
+        CatchBall.Lure => "CaptureBallLure",
+        _ => "CaptureBallPoke",
+    });
+
     public CaptureViewModel()
     {
         var culture = CultureInfo.CurrentUICulture;
@@ -150,7 +170,7 @@ public sealed partial class CaptureViewModel : ObservableObject
             var throws = CatchCalculator.ThrowsFor(chance);
 
             Balls.Add(new CaptureBallRow(
-                Strings.Get("CaptureBall" + ball),
+                BallName(ball),
                 Strings.Format("CapturePercent", percent >= 99.95 ? "100" : percent.ToString(percent < 10 ? "0.0" : "0", CultureInfo.CurrentCulture)),
                 percent * BarLength / 100,
                 chance >= 1 ? Strings.Get("CaptureSure") : throws is int n ? Strings.Format("CaptureThrows", n) : string.Empty,
