@@ -2174,11 +2174,13 @@ public sealed partial class InstanceListViewModel : ObservableObject
             return;
         }
 
-        // Cloning copies the game: without it on the phone, only the
-        // other apps are offered.
+        // Cloning the game onto a new account is no longer offered: PokeMMO
+        // allows one client per device and bans for getting around it (its
+        // support's "tampering-ban" article, 2026-11-29). Only the phone's
+        // other apps are offered here.
         var picker = new AppPickerViewModel(_launcher, device.DeviceId, device.Name)
         {
-            CanClone = Rows.Any(r => !r.IsShownApp && string.Equals(r.DeviceId, device.DeviceId, StringComparison.Ordinal)),
+            CanClone = false,
         };
 
         switch (_dialogs.ChooseApps(picker))
@@ -2213,10 +2215,8 @@ public sealed partial class InstanceListViewModel : ObservableObject
                 await RefreshAsync().ConfigureAwait(true);
                 break;
 
+            // No longer offered, see above: one PokeMMO per tablet.
             case AppPickerOutcome.CloneRequested:
-                await AddAccountAsync(device).ConfigureAwait(true);
-                break;
-
             case AppPickerOutcome.Cancelled:
             default:
                 break;

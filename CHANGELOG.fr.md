@@ -6,7 +6,7 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ### Modifié
 
-- Un seul PokeMMO à la fois par tablette : un deuxième compte sur une tablette qui joue déjà n'est plus lancé, avec la raison. PokeMMO n'autorise qu'un jeu à la fois par appareil et peut bannir pour falsification du client.
+- Un seul PokeMMO par tablette. PokeMMO n'autorise qu'un jeu par appareil et peut bannir pour falsification du client : le « + » ne propose plus de cloner le jeu sur un nouveau compte, un PokeMMO trouvé dans un deuxième profil n'est plus affiché (avec un message), et un deuxième PokeMMO n'est jamais lancé sur une tablette qui joue déjà.
 
 ## [1.1.7] - 2026-11-29
 

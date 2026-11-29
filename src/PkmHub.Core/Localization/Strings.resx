@@ -514,7 +514,7 @@
     <value>Defaults</value>
   </data>
   <data name="AddAccountTip" xml:space="preserve">
-    <value>Show another application of this phone, or clone the game onto a new account.</value>
+    <value>Show another application of this phone.</value>
   </data>
   <data name="ForgetDeviceTip" xml:space="preserve">
     <value>Forgets this phone on this PC: its windows close, its accounts and settings are erased. The phone is not touched. Asks for confirmation.</value>
@@ -3068,5 +3068,8 @@ A phone already paired over Wi-Fi comes back on its own.</value>
   </data>
   <data name="OneGamePerDevice" xml:space="preserve">
     <value>{0}: PokeMMO allows only one game at a time per device. Close the other account on this tablet first.</value>
+  </data>
+  <data name="OneGamePerDeviceFound" xml:space="preserve">
+    <value>{0}: PokeMMO is installed in several profiles. Only the first is shown: PokeMMO allows one game per device.</value>
   </data>
 </root>
