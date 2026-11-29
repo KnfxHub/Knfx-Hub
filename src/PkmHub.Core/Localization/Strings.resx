@@ -3066,4 +3066,118 @@ A phone already paired over Wi-Fi comes back on its own.</value>
   <data name="UiReadyTip" xml:space="preserve">
     <value>Click to switch between the time left and the clock time.</value>
   </data>
+  <data name="UiCapture" xml:space="preserve">
+    <value>Capture</value>
+  </data>
+  <data name="UiCaptureTip" xml:space="preserve">
+    <value>Work out the chance to catch a Pokémon</value>
+  </data>
+  <data name="UiCapturePokemon" xml:space="preserve">
+    <value>Pokémon</value>
+  </data>
+  <data name="UiCaptureChoose" xml:space="preserve">
+    <value>Pick a Pokémon to see its chances with each ball.</value>
+  </data>
+  <data name="UiCaptureHp" xml:space="preserve">
+    <value>HP left</value>
+  </data>
+  <data name="UiCaptureStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="UiCaptureLevel" xml:space="preserve">
+    <value>Level</value>
+  </data>
+  <data name="UiCaptureTurn" xml:space="preserve">
+    <value>Battle turn</value>
+  </data>
+  <data name="UiCaptureNight" xml:space="preserve">
+    <value>At night or in a cave</value>
+  </data>
+  <data name="UiCaptureWater" xml:space="preserve">
+    <value>On water</value>
+  </data>
+  <data name="UiCaptureFishing" xml:space="preserve">
+    <value>Hooked with a rod</value>
+  </data>
+  <data name="UiCaptureBalls" xml:space="preserve">
+    <value>Chance per ball</value>
+  </data>
+  <data name="UiCaptureNote" xml:space="preserve">
+    <value>An estimate with the fifth generation's formula and PokeMMO's balls, without critical captures. The Master Ball never fails.</value>
+  </data>
+  <data name="CaptureRate" xml:space="preserve">
+    <value>Catch rate: {0}</value>
+  </data>
+  <data name="CapturePercent" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="CaptureThrows" xml:space="preserve">
+    <value>≈ {0} throws for 90%</value>
+  </data>
+  <data name="CaptureSure" xml:space="preserve">
+    <value>Sure catch</value>
+  </data>
+  <data name="CaptureStatusNone" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="CaptureStatusSleep" xml:space="preserve">
+    <value>Sleep</value>
+  </data>
+  <data name="CaptureStatusFreeze" xml:space="preserve">
+    <value>Freeze</value>
+  </data>
+  <data name="CaptureStatusParalysis" xml:space="preserve">
+    <value>Paralysis</value>
+  </data>
+  <data name="CaptureStatusPoison" xml:space="preserve">
+    <value>Poison</value>
+  </data>
+  <data name="CaptureStatusBurn" xml:space="preserve">
+    <value>Burn</value>
+  </data>
+  <data name="CaptureBallPoke" xml:space="preserve">
+    <value>Poké Ball</value>
+  </data>
+  <data name="CaptureBallGreat" xml:space="preserve">
+    <value>Great Ball</value>
+  </data>
+  <data name="CaptureBallUltra" xml:space="preserve">
+    <value>Ultra Ball</value>
+  </data>
+  <data name="CaptureBallSafari" xml:space="preserve">
+    <value>Safari Ball</value>
+  </data>
+  <data name="CaptureBallNet" xml:space="preserve">
+    <value>Net Ball</value>
+  </data>
+  <data name="CaptureBallNest" xml:space="preserve">
+    <value>Nest Ball</value>
+  </data>
+  <data name="CaptureBallTimer" xml:space="preserve">
+    <value>Timer Ball</value>
+  </data>
+  <data name="CaptureBallDive" xml:space="preserve">
+    <value>Dive Ball</value>
+  </data>
+  <data name="CaptureBallDusk" xml:space="preserve">
+    <value>Dusk Ball</value>
+  </data>
+  <data name="CaptureBallQuick" xml:space="preserve">
+    <value>Quick Ball</value>
+  </data>
+  <data name="CaptureBallHeal" xml:space="preserve">
+    <value>Heal Ball</value>
+  </data>
+  <data name="CaptureBallPremier" xml:space="preserve">
+    <value>Premier Ball</value>
+  </data>
+  <data name="CaptureBallLuxury" xml:space="preserve">
+    <value>Luxury Ball</value>
+  </data>
+  <data name="CaptureBallCherish" xml:space="preserve">
+    <value>Cherish Ball</value>
+  </data>
+  <data name="CaptureBallLure" xml:space="preserve">
+    <value>Lure Ball</value>
+  </data>
 </root>

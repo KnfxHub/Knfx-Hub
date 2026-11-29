@@ -4,6 +4,10 @@ Basé sur la version 0.15.5 d'un projet MIT de Falcomfr. Son historique est dans
 
 ## [Unreleased]
 
+### Ajouté
+
+- Onglet « Capture » : choisis un Pokémon, ses PV, son statut, son niveau, le tour et le lieu du combat, et toutes les Balls de PokeMMO sont classées par chance de capture, avec le nombre de lancers pour 90 %.
+
 ## [1.1.7] - 2026-11-29
 
 ### Modifié

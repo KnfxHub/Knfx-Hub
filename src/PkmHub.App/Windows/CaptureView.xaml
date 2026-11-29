@@ -1,0 +1,118 @@
+<UserControl x:Class="PkmHub.App.Windows.CaptureView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="clr-namespace:PkmHub.App.Localization">
+  <StackPanel>
+
+    <!-- What the throw depends on: the Pokémon, its state, where the battle is. -->
+    <Border x:Name="InputsCard" Style="{StaticResource Card}" Margin="0,0,0,12">
+      <StackPanel>
+        <TextBlock Text="{loc:T UiCapturePokemon}" Style="{StaticResource SectionLabel}" />
+        <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+          <!-- Typed into: the list jumps to the first name that starts that way. -->
+          <ComboBox Width="240" IsEditable="True" IsTextSearchEnabled="True" TextSearch.TextPath="Name"
+                    ItemsSource="{Binding Species}" DisplayMemberPath="Name"
+                    SelectedItem="{Binding SelectedSpecies}" />
+          <TextBlock Text="{Binding CatchRateText}" Style="{StaticResource Muted}" VerticalAlignment="Center" Margin="12,0,0,0" />
+        </StackPanel>
+
+        <Grid Margin="0,14,0,0">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="24" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="14" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+
+          <StackPanel Grid.Row="0" Grid.Column="0">
+            <Grid>
+              <TextBlock Text="{loc:T UiCaptureHp}" Style="{StaticResource SectionLabel}" />
+              <TextBlock Text="{Binding HpText}" HorizontalAlignment="Right" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" />
+            </Grid>
+            <Slider Minimum="1" Maximum="100" Value="{Binding HpPercent}" SmallChange="1" LargeChange="10"
+                    IsSnapToTickEnabled="True" TickFrequency="1" Margin="0,6,0,0" />
+          </StackPanel>
+
+          <StackPanel Grid.Row="0" Grid.Column="2">
+            <TextBlock Text="{loc:T UiCaptureStatus}" Style="{StaticResource SectionLabel}" />
+            <ComboBox ItemsSource="{Binding Statuses}" DisplayMemberPath="Name" SelectedItem="{Binding SelectedStatus}" Margin="0,6,0,0" />
+          </StackPanel>
+
+          <StackPanel Grid.Row="2" Grid.Column="0">
+            <Grid>
+              <TextBlock Text="{loc:T UiCaptureLevel}" Style="{StaticResource SectionLabel}" />
+              <TextBlock Text="{Binding LevelText}" HorizontalAlignment="Right" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" />
+            </Grid>
+            <Slider Minimum="1" Maximum="100" Value="{Binding Level}" SmallChange="1" LargeChange="5"
+                    IsSnapToTickEnabled="True" TickFrequency="1" Margin="0,6,0,0" />
+          </StackPanel>
+
+          <StackPanel Grid.Row="2" Grid.Column="2">
+            <Grid>
+              <TextBlock Text="{loc:T UiCaptureTurn}" Style="{StaticResource SectionLabel}" />
+              <TextBlock Text="{Binding TurnText}" HorizontalAlignment="Right" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" />
+            </Grid>
+            <Slider Minimum="1" Maximum="15" Value="{Binding Turn}" SmallChange="1" LargeChange="1"
+                    IsSnapToTickEnabled="True" TickFrequency="1" Margin="0,6,0,0" />
+          </StackPanel>
+        </Grid>
+
+        <WrapPanel Margin="0,14,0,0">
+          <CheckBox Content="{loc:T UiCaptureNight}" IsChecked="{Binding NightOrCave}" Margin="0,0,18,6" />
+          <CheckBox Content="{loc:T UiCaptureWater}" IsChecked="{Binding OnWater}" Margin="0,0,18,6" />
+          <CheckBox Content="{loc:T UiCaptureFishing}" IsChecked="{Binding Fishing}" Margin="0,0,18,6" />
+        </WrapPanel>
+      </StackPanel>
+    </Border>
+
+    <!-- Every ball, best first. -->
+    <Border x:Name="ResultsCard" Style="{StaticResource Card}">
+      <StackPanel>
+        <TextBlock Text="{loc:T UiCaptureBalls}" Style="{StaticResource SectionLabel}" />
+        <TextBlock Text="{loc:T UiCaptureChoose}" Style="{StaticResource Muted}" Margin="0,8,0,0"
+                   Visibility="{Binding HasSpecies, Converter={StaticResource InverseBoolToVisibility}}" />
+
+        <ItemsControl ItemsSource="{Binding Balls}" Margin="0,8,0,0"
+                      Visibility="{Binding HasSpecies, Converter={StaticResource BoolToVisibility}}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Grid Margin="0,0,0,6">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="120" />
+                  <ColumnDefinition Width="190" />
+                  <ColumnDefinition Width="56" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="{Binding Name}" VerticalAlignment="Center" Foreground="{DynamicResource TextBrush}" />
+                <Border Grid.Column="1" Height="8" Width="180" HorizontalAlignment="Left" VerticalAlignment="Center"
+                        CornerRadius="4" Background="{DynamicResource SurfaceAltBrush}">
+                  <Border Width="{Binding BarWidth}" HorizontalAlignment="Left" CornerRadius="4">
+                    <Border.Style>
+                      <Style TargetType="Border">
+                        <Setter Property="Background" Value="{DynamicResource TextMutedBrush}" />
+                        <Style.Triggers>
+                          <DataTrigger Binding="{Binding IsBest}" Value="True">
+                            <Setter Property="Background" Value="#FFF2C94C" />
+                          </DataTrigger>
+                        </Style.Triggers>
+                      </Style>
+                    </Border.Style>
+                  </Border>
+                </Border>
+                <TextBlock Grid.Column="2" Text="{Binding ChanceText}" FontWeight="SemiBold" HorizontalAlignment="Right"
+                           VerticalAlignment="Center" Foreground="{DynamicResource TextBrush}" />
+                <TextBlock Grid.Column="3" Text="{Binding ThrowsText}" Style="{StaticResource Muted}" VerticalAlignment="Center" Margin="14,0,0,0" />
+              </Grid>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <TextBlock Text="{loc:T UiCaptureNote}" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,8,0,0" />
+      </StackPanel>
+    </Border>
+  </StackPanel>
+</UserControl>

@@ -21,6 +21,7 @@ No copyright notice or third-party licence text may be removed.
 | Avalonia (Mac version) | MIT | NuGet packages, included in PkmHub.app |
 | SkiaSharp, HarfBuzzSharp (Mac version) | MIT | NuGet packages, native libraries included in PkmHub.app |
 | Discord logo | Discord's brand guidelines, see below | Vector outline in the configurator's XAML |
+| PokéAPI data (catch rates, names) | BSD 3-Clause | Table embedded in PkmHub.Core (Capture/species.json) |
 | xUnit, coverlet | Apache License 2.0, MIT | Test dependencies, not distributed |
 
 ## scrcpy
@@ -157,6 +158,31 @@ managed bindings, is distributed with the executable; the rendering
 engine itself is **not** distributed by PkmHub, it is provided with
 Windows 11 and reaches Windows 10 through Microsoft Edge. Its absence is
 detected and reported to the user; it only prevents the guide windows.
+
+## PokéAPI data
+
+- Project: https://github.com/PokeAPI/pokeapi
+- Used: the species' catch rate, type and English, French and Spanish
+  names for the 649 Pokémon of the first five generations, taken from
+  `data/v2/csv` on 2026-11-29 and reduced to `src/PkmHub.Core/Capture/species.json`
+  for the Capture tab's calculator.
+- Licence: BSD 3-Clause, reproduced below.
+
+```
+Copyright (c) © 2013–2023 Paul Hallett and PokéAPI contributors (https://github.com/PokeAPI/pokeapi#contributing). Pokémon and Pokémon character names are trademarks of Nintendo.
+
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+* Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+* Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+* Neither the name of PokéAPI nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
 
 ## Discord logo
 

@@ -4,6 +4,10 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
+### Added
+
+- "Capture" tab: pick a Pokémon, its HP, status, level, the battle turn and place, and every PokeMMO ball is ranked by its chance to catch it, with the number of throws for 90%.
+
 ## [1.1.7] - 2026-11-29
 
 ### Changed

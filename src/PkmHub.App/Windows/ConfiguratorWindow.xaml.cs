@@ -51,7 +51,11 @@ public partial class ConfiguratorWindow : Window
         TabGuide.Checked += (_, _) => _beforeSettings = TabGuide;
         TabBerries.Checked += (_, _) => _beforeSettings = TabBerries;
         TabSwarms.Checked += (_, _) => _beforeSettings = TabSwarms;
+        TabCapture.Checked += (_, _) => _beforeSettings = TabCapture;
         DataContext = viewModel;
+
+        // The Capture tab: a calculator, with nothing to read or save.
+        CapturePage.DataContext = new CaptureViewModel();
 
         // The Essaims tab: its own model, reading from the start so the sound
         // and the badge come wherever the player is in the app.
@@ -60,7 +64,7 @@ public partial class ConfiguratorWindow : Window
 
         // The top bar: the four tabs, or in their place the way back
         // (in a guide, and in the settings).
-        foreach (var tab in new[] { TabDevices, TabGuide, TabBerries, TabSwarms, TabGeneral })
+        foreach (var tab in new[] { TabDevices, TabGuide, TabBerries, TabSwarms, TabCapture, TabGeneral })
         {
             tab.Checked += (_, _) => UpdateTopBar();
         }
@@ -180,7 +184,7 @@ public partial class ConfiguratorWindow : Window
 
         // Every tab opens at its top: the page scrolls as one, and the
         // settings opened where the last tab had been left (2026-11-28).
-        foreach (var tab in new[] { TabGeneral, TabDevices, TabGuide, TabBerries, TabSwarms })
+        foreach (var tab in new[] { TabGeneral, TabDevices, TabGuide, TabBerries, TabSwarms, TabCapture })
         {
             tab.Checked += (_, _) => ScrollPageToTop();
         }

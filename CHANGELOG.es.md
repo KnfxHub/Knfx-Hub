@@ -4,6 +4,10 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ## [Unreleased]
 
+### Añadido
+
+- Pestaña «Captura»: elige un Pokémon, sus PS, su estado, su nivel, el turno y el lugar del combate, y todas las Balls de PokeMMO se ordenan por probabilidad de captura, con el número de lanzamientos para el 90 %.
+
 ## [1.1.7] - 2026-11-29
 
 ### Cambiado
