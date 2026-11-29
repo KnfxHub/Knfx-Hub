@@ -598,6 +598,9 @@
   <data name="{instance} non lancée : appareil au niveau d'API {sdk}, sous le minimum requis." xml:space="preserve">
     <value>{instance} no se ha iniciado: el nivel de API {sdk} del dispositivo está por debajo del mínimo requerido.</value>
   </data>
+  <data name="{instance} non lancée : un autre PokeMMO tourne déjà sur cet appareil." xml:space="preserve">
+    <value>{instance} no se ha abierto: ya hay otro PokeMMO en este dispositivo.</value>
+  </data>
   <data name="{instance} : le serveur scrcpy a planté sur la commande longue (encodeur Samsung), nouvel essai sans garder le jeu à la coupure." xml:space="preserve">
     <value>{instance}: el servidor scrcpy se ha bloqueado con el comando largo (codificador Samsung), reintentando sin conservar el juego al cortarse la conexión.</value>
   </data>

@@ -179,6 +179,13 @@ public sealed class AppInstanceService
         List<int> sansJeu = [];
         (int UserId, string Text)? secureFolder = null;
 
+        // One PokeMMO per tablet: PokeMMO allows one client per device and
+        // bans for getting around it (its support's "tampering-ban" article,
+        // 2026-11-29). The first copy found, in the profiles' order, is kept;
+        // any other is left out of the list, and the player is told.
+        var gameKept = false;
+        var gameLeftOut = false;
+
         foreach (var user in users)
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -220,6 +227,14 @@ public sealed class AppInstanceService
 
             foreach (var package in packages ?? [])
             {
+                if (gameKept)
+                {
+                    gameLeftOut = true;
+                    continue;
+                }
+
+                gameKept = true;
+
                 var component = await ResolveComponentAsync(
                     device.Serial, user.Id, package, cancellationToken).ConfigureAwait(false);
 
@@ -239,6 +254,11 @@ public sealed class AppInstanceService
                 device, user, packages ?? [], cancellationToken).ConfigureAwait(false));
         }
 
+        if (gameLeftOut)
+        {
+            _warnings.Add(Strings.Format("OneGamePerDeviceFound", device.DisplayName));
+        }
+
         // Only set if the profile list itself was actually read: without it,
         // we do not even know which profiles we are talking about.
         if (_profiles.ContainsKey(device.Id))
@@ -246,10 +266,11 @@ public sealed class AppInstanceService
             _without[device.Id] = sansJeu;
         }
 
-        // A second account already found means the player went around a
-        // Secure Folder never opened here: its old copy is no longer news.
+        // A game already found elsewhere on the tablet means the player went
+        // around a Secure Folder never opened here: its copy would not be
+        // shown anyway, one PokeMMO per tablet, so it is no longer news.
         if (secureFolder is { } folder
-            && (_reached.Contains((device.Id, folder.UserId)) || instances.Count < 2))
+            && (_reached.Contains((device.Id, folder.UserId)) || !gameKept))
         {
             _warnings.Add(folder.Text);
         }
@@ -392,7 +413,7 @@ public sealed class AppInstanceService
     }
 
     /// <summary>True for the game's package or one of its renamed copies.</summary>
-    private bool IsGame(string package) =>
+    public bool IsGame(string package) =>
         HasMainApp && string.Equals(package, PackageName, StringComparison.Ordinal) || IsDerived(package);
 
     /// <summary>

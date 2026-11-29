@@ -4,6 +4,16 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ## [Unreleased]
 
+## [1.1.8] - 2026-11-29
+
+### Cambiado
+
+- Un solo PokeMMO por tableta. PokeMMO solo permite un juego por dispositivo y puede banear por manipulación del cliente: el «+» ya no ofrece clonar el juego en una cuenta nueva, un PokeMMO encontrado en un segundo perfil ya no se muestra (con un mensaje), y nunca se abre un segundo PokeMMO en una tableta que ya está jugando.
+
+### Añadido
+
+- Pestaña «Captura»: elige un Pokémon, sus PS, su estado, su nivel, el turno y el lugar del combate, y todas las Balls de PokeMMO se ordenan por probabilidad de captura, con el número de lanzamientos para el 90 %.
+
 ## [1.1.7] - 2026-11-29
 
 ### Cambiado

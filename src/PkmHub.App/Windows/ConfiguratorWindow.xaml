@@ -477,6 +477,16 @@
                            HorizontalAlignment="Center" VerticalAlignment="Center" />
               </Border>
             </Grid>
+            <!-- The catch calculator, last: a crosshair, drawn like the others (2026-11-29). -->
+            <RadioButton x:Name="TabCapture" Style="{StaticResource OutlineToggle}" FocusVisualStyle="{x:Null}" GroupName="Tabs"
+                         ToolTip="{loc:T UiCaptureTip}" Margin="8,0,0,0" Padding="10,4" VerticalAlignment="Center">
+              <StackPanel Orientation="Horizontal">
+                <Path Width="16" Height="16" Stretch="Uniform" VerticalAlignment="Center" StrokeThickness="1.4"
+                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" Stroke="{DynamicResource AccentBrush}"
+                      Data="M 8,2.5 A 5.5,5.5 0 1 1 7.99,2.5 Z M 8,0.5 V 4.5 M 8,11.5 V 15.5 M 0.5,8 H 4.5 M 11.5,8 H 15.5" />
+                <TextBlock Text="{loc:T UiCapture}" Margin="6,0,0,0" VerticalAlignment="Center" />
+              </StackPanel>
+            </RadioButton>
             </StackPanel>
           </StackPanel>
 
@@ -1138,6 +1148,11 @@
             </StackPanel>
 
             <!-- Essaims tab: the callouts read from the player's channels. -->
+            <!-- Capture tab: the catch calculator, with its own model. -->
+            <StackPanel Visibility="{Binding IsChecked, ElementName=TabCapture, Converter={StaticResource BoolToVisibility}}">
+              <w:CaptureView x:Name="CapturePage" />
+            </StackPanel>
+
             <StackPanel Visibility="{Binding IsChecked, ElementName=TabSwarms, Converter={StaticResource BoolToVisibility}}">
               <w:SwarmsView x:Name="SwarmsPage" />
             </StackPanel>

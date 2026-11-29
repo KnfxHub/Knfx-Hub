@@ -514,7 +514,7 @@
     <value>Valores por defecto</value>
   </data>
   <data name="AddAccountTip" xml:space="preserve">
-    <value>Mostrar otra aplicación de este teléfono, o clonar el juego en una cuenta nueva.</value>
+    <value>Mostrar otra aplicación de este teléfono.</value>
   </data>
   <data name="ForgetDeviceTip" xml:space="preserve">
     <value>Olvida este teléfono en este PC: sus ventanas se cierran, sus cuentas y ajustes se borran. El teléfono no se toca. Pide confirmación.</value>
@@ -3065,5 +3065,122 @@ Un teléfono ya vinculado por Wi-Fi vuelve solo.</value>
   </data>
   <data name="UiReadyTip" xml:space="preserve">
     <value>Haz clic para pasar del tiempo restante a la hora.</value>
+  </data>
+  <data name="OneGamePerDevice" xml:space="preserve">
+    <value>{0}: PokeMMO solo permite un juego a la vez por dispositivo. Cierra primero la otra cuenta de esta tableta.</value>
+  </data>
+  <data name="OneGamePerDeviceFound" xml:space="preserve">
+    <value>{0}: PokeMMO está instalado en varios perfiles. Solo se muestra el primero: PokeMMO solo permite un juego por dispositivo.</value>
+  </data>
+  <data name="UiCapture" xml:space="preserve">
+    <value>Captura</value>
+  </data>
+  <data name="UiCaptureTip" xml:space="preserve">
+    <value>Calcular la probabilidad de capturar un Pokémon</value>
+  </data>
+  <data name="UiCapturePokemon" xml:space="preserve">
+    <value>Pokémon</value>
+  </data>
+  <data name="UiCaptureChoose" xml:space="preserve">
+    <value>Elige un Pokémon para ver sus probabilidades con cada Ball.</value>
+  </data>
+  <data name="UiCaptureHp" xml:space="preserve">
+    <value>PS restantes</value>
+  </data>
+  <data name="UiCaptureStatus" xml:space="preserve">
+    <value>Estado</value>
+  </data>
+  <data name="UiCaptureLevel" xml:space="preserve">
+    <value>Nivel</value>
+  </data>
+  <data name="UiCaptureTurn" xml:space="preserve">
+    <value>Turno del combate</value>
+  </data>
+  <data name="UiCaptureNight" xml:space="preserve">
+    <value>De noche o en una cueva</value>
+  </data>
+  <data name="UiCaptureWater" xml:space="preserve">
+    <value>En el agua</value>
+  </data>
+  <data name="UiCaptureFishing" xml:space="preserve">
+    <value>Pescado con caña</value>
+  </data>
+  <data name="UiCaptureBalls" xml:space="preserve">
+    <value>Probabilidad por Ball</value>
+  </data>
+  <data name="CaptureRate" xml:space="preserve">
+    <value>Ratio de captura: {0}</value>
+  </data>
+  <data name="CapturePercent" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="CaptureThrows" xml:space="preserve">
+    <value>≈ {0} lanzamientos para el 90 %</value>
+  </data>
+  <data name="CaptureSure" xml:space="preserve">
+    <value>Captura segura</value>
+  </data>
+  <data name="CaptureStatusNone" xml:space="preserve">
+    <value>Ninguno</value>
+  </data>
+  <data name="CaptureStatusSleep" xml:space="preserve">
+    <value>Dormido</value>
+  </data>
+  <data name="CaptureStatusFreeze" xml:space="preserve">
+    <value>Congelado</value>
+  </data>
+  <data name="CaptureStatusParalysis" xml:space="preserve">
+    <value>Paralizado</value>
+  </data>
+  <data name="CaptureStatusPoison" xml:space="preserve">
+    <value>Envenenado</value>
+  </data>
+  <data name="CaptureStatusBurn" xml:space="preserve">
+    <value>Quemado</value>
+  </data>
+  <data name="CaptureBallPoke" xml:space="preserve">
+    <value>Poké Ball</value>
+  </data>
+  <data name="CaptureBallGreat" xml:space="preserve">
+    <value>Super Ball</value>
+  </data>
+  <data name="CaptureBallUltra" xml:space="preserve">
+    <value>Ultra Ball</value>
+  </data>
+  <data name="CaptureBallSafari" xml:space="preserve">
+    <value>Safari Ball</value>
+  </data>
+  <data name="CaptureBallNet" xml:space="preserve">
+    <value>Malla Ball</value>
+  </data>
+  <data name="CaptureBallNest" xml:space="preserve">
+    <value>Nido Ball</value>
+  </data>
+  <data name="CaptureBallTimer" xml:space="preserve">
+    <value>Turno Ball</value>
+  </data>
+  <data name="CaptureBallDive" xml:space="preserve">
+    <value>Buceo Ball</value>
+  </data>
+  <data name="CaptureBallDusk" xml:space="preserve">
+    <value>Ocaso Ball</value>
+  </data>
+  <data name="CaptureBallQuick" xml:space="preserve">
+    <value>Veloz Ball</value>
+  </data>
+  <data name="CaptureBallHeal" xml:space="preserve">
+    <value>Curación Ball</value>
+  </data>
+  <data name="CaptureBallPremier" xml:space="preserve">
+    <value>Honor Ball</value>
+  </data>
+  <data name="CaptureBallLuxury" xml:space="preserve">
+    <value>Lujo Ball</value>
+  </data>
+  <data name="CaptureBallCherish" xml:space="preserve">
+    <value>Gloria Ball</value>
+  </data>
+  <data name="CaptureBallLure" xml:space="preserve">
+    <value>Cebo Ball</value>
   </data>
 </root>

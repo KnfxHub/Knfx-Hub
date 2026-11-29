@@ -32,23 +32,25 @@ public class AppInstanceServiceTests
         new(adb, new AndroidUserService(adb)) { PackageName = "com.exemple.monappli" };
 
     [Fact]
-    public async Task Le_jeu_installe_sur_deux_profils_donne_deux_instances()
+    public async Task Le_jeu_installe_sur_deux_profils_ne_donne_qu_une_instance()
     {
         var adb = new FakeAdbClient()
             .WithShell("pm list users", RealUsers)
             .WithShell("pm list packages", "package:com.exemple.monappli")
             .WithShell("resolve-activity", "com.exemple.monappli/.MainActivity");
 
-        var instances = await Service(adb).DiscoverOnDeviceAsync(Device(), CancellationToken.None);
+        var service = Service(adb);
+        var instances = await service.DiscoverOnDeviceAsync(Device(), CancellationToken.None);
 
-        Assert.Equal(2, instances.Count);
-        Assert.Equal([0, 999], instances.Select(i => i.UserId));
+        Assert.Single(instances);
+        Assert.Equal([0], instances.Select(i => i.UserId));
+        Assert.Contains(service.Warnings, w => w.Contains("plusieurs profils", StringComparison.Ordinal));
         Assert.All(instances, i => Assert.Equal(
             "com.exemple.monappli/com.exemple.monappli.MainActivity", i.LaunchComponent));
     }
 
     [Fact]
-    public async Task Chaque_instance_porte_le_nom_de_son_profil_android()
+    public async Task L_instance_gardee_porte_le_nom_de_son_profil_android()
     {
         var adb = new FakeAdbClient()
             .WithShell("pm list users", RealUsers)
@@ -60,7 +62,7 @@ public class AppInstanceServiceTests
         // The editable name only carries the Android profile; the
         // product name is added to the window title, not here.
         Assert.Equal("Principal", instances.Single(i => i.UserId == 0).DisplayName);
-        Assert.Equal("XSpace", instances.Single(i => i.UserId == 999).DisplayName);
+        Assert.DoesNotContain(instances, i => i.UserId == 999);
     }
 
     [Fact]
@@ -75,7 +77,7 @@ public class AppInstanceServiceTests
     }
 
     [Fact]
-    public async Task Les_cles_d_instance_sont_distinctes_par_profil()
+    public async Task La_cle_d_instance_porte_le_profil()
     {
         var adb = new FakeAdbClient()
             .WithShell("pm list users", RealUsers)
@@ -84,8 +86,7 @@ public class AppInstanceServiceTests
 
         var instances = await Service(adb).DiscoverOnDeviceAsync(Device(), CancellationToken.None);
 
-        Assert.Equal(2, instances.Select(i => i.Key).Distinct(StringComparer.Ordinal).Count());
-        Assert.Equal("MATERIEL123|999|com.exemple.monappli", instances.Single(i => i.UserId == 999).Key);
+        Assert.Equal("MATERIEL123|0|com.exemple.monappli", Assert.Single(instances).Key);
     }
 
     [Fact]
@@ -137,7 +138,7 @@ public class AppInstanceServiceTests
 
         var instances = await service.DiscoverOnDeviceAsync(Device(), CancellationToken.None);
 
-        Assert.Equal(2, instances.Count);
+        Assert.Single(instances);
         Assert.All(instances, i => Assert.Equal("com.exemple.autre", i.PackageName));
     }
 
@@ -183,7 +184,7 @@ public class AppInstanceServiceTests
     }
 
     [Fact]
-    public async Task Une_copie_installee_sous_un_nom_derive_est_trouvee_aussi()
+    public async Task Une_copie_sous_un_nom_derive_compte_comme_le_jeu_et_n_est_pas_affichee()
     {
         // Per-profile cloning, the one the application targets, keeps
         // the package name intact. Some vendor overlays install their
@@ -197,10 +198,12 @@ public class AppInstanceServiceTests
                 "package:com.exemple.monappli\npackage:com.exemple.monappli.clone2")
             .WithShell("resolve-activity", "com.exemple.monappli/.MainActivity");
 
-        var instances = await Service(adb).DiscoverOnDeviceAsync(Device(), CancellationToken.None);
+        var service = Service(adb);
+        var instances = await service.DiscoverOnDeviceAsync(Device(), CancellationToken.None);
 
-        Assert.Equal(4, instances.Count);
-        Assert.Contains(instances, i => i.PackageName == "com.exemple.monappli.clone2");
+        Assert.Single(instances);
+        Assert.DoesNotContain(instances, i => i.PackageName == "com.exemple.monappli.clone2");
+        Assert.Contains(service.Warnings, w => w.Contains("plusieurs profils", StringComparison.Ordinal));
 
         // The reference package stays first: that is the common case.
         Assert.Equal("com.exemple.monappli", instances[0].PackageName);
@@ -218,7 +221,7 @@ public class AppInstanceServiceTests
 
         var instances = await Service(adb).DiscoverOnDeviceAsync(Device(), CancellationToken.None);
 
-        Assert.Equal(2, instances.Count);
+        Assert.Single(instances);
         Assert.All(instances, i => Assert.Equal("com.exemple.monappli", i.PackageName));
     }
 
@@ -243,7 +246,7 @@ public class AppInstanceServiceTests
     }
 
     [Fact]
-    public async Task Une_liste_de_profils_lue_ne_produit_aucun_avertissement()
+    public async Task Une_liste_de_profils_lue_ne_produit_que_l_avertissement_du_jeu_en_double()
     {
         var adb = new FakeAdbClient()
             .WithShell("pm list users", RealUsers)
@@ -253,7 +256,8 @@ public class AppInstanceServiceTests
         var service = Service(adb);
         await service.DiscoverAsync([Device()], CancellationToken.None);
 
-        Assert.Empty(service.Warnings);
+        // The only warning left is the one about the game in a second profile.
+        Assert.All(service.Warnings, w => Assert.Contains("plusieurs profils", w, StringComparison.Ordinal));
     }
 
     /// <summary>
@@ -411,7 +415,7 @@ public class AppInstanceServiceTests
         Assert.Equal("com.aimp.player/com.aimp.player.MainActivity", player.LaunchComponent);
 
         // The game is still found beside it, on both profiles.
-        Assert.Equal(2, instances.Count(i => i.PackageName == "com.exemple.monappli"));
+        Assert.Single(instances, i => i.PackageName == "com.exemple.monappli");
     }
 
     [Fact]
@@ -571,7 +575,7 @@ public class AppInstanceServiceTests
     }
 
     [Fact]
-    public async Task Un_dossier_securise_contourne_par_un_clone_ne_dit_rien()
+    public async Task Un_dossier_securise_contourne_par_un_clone_ne_parle_pas_du_dossier()
     {
         // Reported on a Galaxy S942B on 21/10/2026: the player followed the
         // advice, plays two accounts outside, and the old copy left in the
@@ -591,7 +595,7 @@ public class AppInstanceServiceTests
         var service = Service(adb);
         await service.DiscoverAsync([Samsung()], CancellationToken.None);
 
-        Assert.Empty(service.Warnings);
+        Assert.DoesNotContain(service.Warnings, w => w.Contains("verrouillé", StringComparison.Ordinal));
     }
 
     [Fact]
@@ -599,7 +603,8 @@ public class AppInstanceServiceTests
     {
         // Played from here before: its account vanished with the lock,
         // and the other accounts do not replace it.
-        var calls = 0;
+        // Locked between the two scans, whatever was asked of it before.
+        var locked = false;
         var adb = new FakeAdbClient()
             .WithShell("pm list users", """
                 Users:
@@ -607,7 +612,7 @@ public class AppInstanceServiceTests
                 	UserInfo{10:Island:1030} running
                 	UserInfo{150:Dossier sécurisé:1030} running
                 """)
-            .WithShell("--user 150", () => calls++ < 2
+            .WithShell("--user 150", () => !locked
                 ? "package:com.exemple.monappli"
                 : throw new AdbException(AdbErrorKind.PermissionDenied, "refus"))
             .WithShell("pm list packages", "package:com.exemple.monappli")
@@ -616,9 +621,10 @@ public class AppInstanceServiceTests
 
         var service = Service(adb);
         await service.DiscoverAsync([Samsung()], CancellationToken.None);
+        locked = true;
         await service.DiscoverAsync([Samsung()], CancellationToken.None);
 
-        Assert.Contains("verrouillé", Assert.Single(service.Warnings), StringComparison.Ordinal);
+        Assert.Contains(service.Warnings, w => w.Contains("verrouillé", StringComparison.Ordinal));
     }
 
     [Fact]
