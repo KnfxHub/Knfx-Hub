@@ -266,10 +266,11 @@ public sealed class AppInstanceService
             _without[device.Id] = sansJeu;
         }
 
-        // A second account already found means the player went around a
-        // Secure Folder never opened here: its old copy is no longer news.
+        // A game already found elsewhere on the tablet means the player went
+        // around a Secure Folder never opened here: its copy would not be
+        // shown anyway, one PokeMMO per tablet, so it is no longer news.
         if (secureFolder is { } folder
-            && (_reached.Contains((device.Id, folder.UserId)) || instances.Count < 2))
+            && (_reached.Contains((device.Id, folder.UserId)) || !gameKept))
         {
             _warnings.Add(folder.Text);
         }
