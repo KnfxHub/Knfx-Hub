@@ -129,6 +129,9 @@
   <data name="Icône de {package} non extraite : {reason}" xml:space="preserve">
     <value>Icon for {package} not extracted: {reason}</value>
   </data>
+  <data name="L'ancien raccourci {Raccourci} n'a pas pu être retiré." xml:space="preserve">
+    <value>The old shortcut {Raccourci} could not be removed.</value>
+  </data>
   <data name="L'appareil {serial} déclare {count} encodeurs vidéo, matériel pour : {hardware}." xml:space="preserve">
     <value>Device {serial} reports {count} video encoders, with hardware encoding for: {hardware}.</value>
   </data>
