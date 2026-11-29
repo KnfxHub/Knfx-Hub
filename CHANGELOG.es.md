@@ -4,7 +4,7 @@ Basado en la versión 0.15.5 de un proyecto MIT de Falcomfr. Su historial está 
 
 ## [Unreleased]
 
-## [1.1.4] - 2026-11-29
+## [1.1.5] - 2026-11-29
 
 ### Cambiado
 
