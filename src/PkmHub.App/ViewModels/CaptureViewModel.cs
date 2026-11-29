@@ -9,10 +9,19 @@ using PkmHub.Core.Localization;
 namespace PkmHub.App.ViewModels;
 
 /// <summary>A Pokémon in the calculator's list, named in the interface's language.</summary>
-public sealed record CaptureSpeciesChoice(string Name, CatchSpecies Species);
+public sealed record CaptureSpeciesChoice(string Name, CatchSpecies Species)
+{
+    // The theme's ComboBox shows the selected item as text, without
+    // DisplayMemberPath: without this, it read "CaptureSpeciesChoice { ... }".
+    public override string ToString() => Name;
+}
 
 /// <summary>A status condition in the calculator's list.</summary>
-public sealed record CaptureStatusChoice(string Name, CatchStatus Status);
+public sealed record CaptureStatusChoice(string Name, CatchStatus Status)
+{
+    // Same as above: the closed list showed "CaptureStatusChoice { Name = Aucun, ... }" (2026-11-29).
+    public override string ToString() => Name;
+}
 
 /// <summary>One ball's line in the results, best first.</summary>
 /// <param name="Name">The ball, in the interface's language.</param>
