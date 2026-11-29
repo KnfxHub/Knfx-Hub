@@ -204,7 +204,7 @@ publish/
 # "self-contained", and produced a hundred loose files instead of a standalone
 # executable. It only worked on the author's machine, the only one that had
 # the file.
-!src/KnfxHub.App/Properties/PublishProfiles/*.pubxml
+!src/PkmHub.App/Properties/PublishProfiles/*.pubxml
 *.publishproj
 
 # Microsoft Azure Web App publish settings. Comment the next line if you want to
@@ -493,7 +493,7 @@ $RECYCLE.BIN/
 # Vim temporary swap files
 *.swp
 
-# KnfxHub
+# PkmHub
 artifacts/
 installer/out/
 third_party/**/build/

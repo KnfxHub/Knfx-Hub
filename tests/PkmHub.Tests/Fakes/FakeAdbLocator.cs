@@ -1,0 +1,19 @@
+﻿using PkmHub.Core.Adb;
+
+namespace PkmHub.Tests.Fakes;
+
+/// <summary>Returns a fixed ADB path, without touching disk.</summary>
+public sealed class FakeAdbLocator(string path = @"C:\Dev\PkmHub\adb\adb.exe") : IAdbLocator
+{
+    public string Path { get; } = path;
+
+    /// <summary>
+    /// What <see cref="TryGetInstalledPath"/> returns: set, by default.
+    /// </summary>
+    public bool IsInstalled { get; set; } = true;
+
+    public string? TryGetInstalledPath() => IsInstalled ? Path : null;
+
+    public Task<string> GetAdbPathAsync(CancellationToken cancellationToken = default) =>
+        Task.FromResult(Path);
+}

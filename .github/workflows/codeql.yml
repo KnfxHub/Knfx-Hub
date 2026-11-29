@@ -55,6 +55,6 @@ jobs:
       # formatting difference that the check pipeline already catches better
       # and faster.
       - name: Build
-        run: dotnet build KnfxHub.slnx --configuration Release --nologo
+        run: dotnet build PkmHub.slnx --configuration Release --nologo
 
       - uses: github/codeql-action/analyze@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1

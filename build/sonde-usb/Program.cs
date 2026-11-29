@@ -7,8 +7,8 @@
 // files a problem code under its family.
 //
 //   dotnet.exe run --project build/sonde-usb
-using KnfxHub.Core.Devices;
-using KnfxHub.Infrastructure.Devices;
+using PkmHub.Core.Devices;
+using PkmHub.Infrastructure.Devices;
 
 var faults = new WindowsUsbInspector().Faults();
 

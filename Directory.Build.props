@@ -3,32 +3,32 @@
   <!--
     Product identity, kept in one place.
     To rename the application, change this file and
-    src/KnfxHub.Core/ProductInfo.cs (see AGENTS.md, "Renaming the product").
+    src/PkmHub.Core/ProductInfo.cs (see AGENTS.md, "Renaming the product").
   -->
   <PropertyGroup Label="Product">
     <!-- What Windows shows in the file properties, and what SmartScreen
          quotes when it warns. It must say exactly what the application says
          of itself, the same name the window announces. An executable that does not carry its own
          name defends itself poorly. -->
-    <Product>Knfx-Hub</Product>
-    <ProductSlug>KnfxHub</ProductSlug>
+    <Product>PkmHub</Product>
+    <ProductSlug>PkmHub</ProductSlug>
 
     <!-- The description is what Windows shows first, in the SmartScreen
          warning as in Task Manager. Without it there is only the file
          name. -->
-    <AssemblyTitle>Knfx-Hub, several Android apps side by side on the PC</AssemblyTitle>
+    <AssemblyTitle>PkmHub, several Android apps side by side on the PC</AssemblyTitle>
     <Description>Mirrors Android apps from real phones in arranged windows on the PC, with tabs, grids and shortcuts. Based on an MIT project by Falcomfr.</Description>
-    <Company>Knfx-Hub</Company>
-    <Authors>KnfxHub, after Falcomfr</Authors>
+    <Company>PkmHub</Company>
+    <Authors>PkmHub, after Falcomfr</Authors>
     <!-- The MIT licence asks to keep the original notice. -->
-    <Copyright>Copyright (c) 2026 Falcomfr; modifications (c) 2026 KnfxHub</Copyright>
-    <RepositoryUrl>https://github.com/KnfxHub/Knfx-Hub</RepositoryUrl>
+    <Copyright>Copyright (c) 2026 Falcomfr; modifications (c) 2026 PkmHub</Copyright>
+    <RepositoryUrl>https://github.com/KnfxHub/PkmHub</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
   </PropertyGroup>
 
   <PropertyGroup Label="Version">
-    <VersionPrefix>1.1.3</VersionPrefix>
+    <VersionPrefix>1.1.7</VersionPrefix>
   </PropertyGroup>
 
   <PropertyGroup Label="Language">

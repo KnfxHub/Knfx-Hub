@@ -40,10 +40,31 @@ jobs:
           dotnet-version: '10.0.x'
 
       - name: Build
-        run: dotnet build KnfxHub.slnx --configuration Release --nologo -warnaserror
+        run: dotnet build PkmHub.slnx --configuration Release --nologo -warnaserror
 
       - name: Test
-        run: dotnet test KnfxHub.slnx --configuration Release --nologo --no-build
+        run: dotnet test PkmHub.slnx --configuration Release --nologo --no-build
+
+      # A PkmHub.exe to try, built like a release, on every push that passes
+      # the tests: trying a change no longer needs a release run by hand
+      # (2026-11-29). It lands in the run's "Artifacts", kept a week. Not
+      # signed, and never sent to the players.
+      - name: Build an executable to try
+        if: github.event_name == 'push'
+        shell: pwsh
+        run: >
+          dotnet publish src/PkmHub.App
+          -p:PublishProfile=win-x64
+          --output essai
+          --nologo
+
+      - name: Keep the executable to try
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: PkmHub-essai
+          path: essai/PkmHub.exe
+          retention-days: 7
 
       # A real phone's serial number lived for weeks in a decision and two
       # test files, one of them the very test checking that the redaction of
@@ -88,7 +109,7 @@ jobs:
       - name: Check the dependencies
         shell: pwsh
         run: |
-          $sortie = dotnet list KnfxHub.slnx package --vulnerable --include-transitive 2>&1 | Out-String
+          $sortie = dotnet list PkmHub.slnx package --vulnerable --include-transitive 2>&1 | Out-String
           Write-Host $sortie
 
           if ($sortie -match 'has the following vulnerable packages') {
@@ -101,4 +122,4 @@ jobs:
       # would have failed on one thousand nine hundred and fifty-six false
       # positives before it was put right.
       - name: Check the formatting
-        run: dotnet format KnfxHub.slnx --verify-no-changes --no-restore
+        run: dotnet format PkmHub.slnx --verify-no-changes --no-restore

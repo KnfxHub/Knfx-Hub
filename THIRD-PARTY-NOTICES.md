@@ -1,6 +1,6 @@
 ﻿# Third-party components
 
-KnfxHub is published under the MIT licence. It relies on third-party
+PkmHub is published under the MIT licence. It relies on third-party
 components that keep their own licence. This file lists those components,
 how they reach the user, and the obligations that follow from that.
 
@@ -18,8 +18,8 @@ No copyright notice or third-party licence text may be removed.
 | Serilog and its sinks | Apache License 2.0 | NuGet packages |
 | Microsoft.Extensions.* | MIT | NuGet packages |
 | Microsoft.Web.WebView2 | Proprietary Microsoft licence | NuGet package, engine provided by Windows |
-| Avalonia (Mac version) | MIT | NuGet packages, included in KnfxHub.app |
-| SkiaSharp, HarfBuzzSharp (Mac version) | MIT | NuGet packages, native libraries included in KnfxHub.app |
+| Avalonia (Mac version) | MIT | NuGet packages, included in PkmHub.app |
+| SkiaSharp, HarfBuzzSharp (Mac version) | MIT | NuGet packages, native libraries included in PkmHub.app |
 | Discord logo | Discord's brand guidelines, see below | Vector outline in the configurator's XAML |
 | xUnit, coverlet | Apache License 2.0, MIT | Test dependencies, not distributed |
 
@@ -29,7 +29,7 @@ No copyright notice or third-party licence text may be removed.
 - Copyright: Copyright (C) 2018 Genymobile, Copyright (C) 2018-2026 Romain Vimont
 - Licence: Apache License 2.0
 
-The Apache 2.0 licence allows redistribution. KnfxHub still downloads
+The Apache 2.0 licence allows redistribution. PkmHub still downloads
 scrcpy on the user's machine, from the official archive published by the
 project on GitHub, through the same verified mechanism as for ADB. Two
 reasons: the installer stays light, and there is only one setup path to
@@ -39,30 +39,30 @@ The corresponding obligations are met as follows:
 
 - the upstream archive contains its own `LICENSE.txt`, extracted as is
   and kept next to the executable;
-- KnfxHub does not modify any scrcpy file. The approach used to launch an
+- PkmHub does not modify any scrcpy file. The approach used to launch an
   application on a secondary Android user requires no modification, as
   explained in `docs/DECISIONS.md` and
   `third_party/scrcpy/MODIFICATIONS.md`;
 - should a modification ever become necessary, it would be recorded in
   that same file, together with a reproducible patch.
 
-The archive's `SDL3.dll` is the exception: KnfxHub replaces it with a
+The archive's `SDL3.dll` is the exception: PkmHub replaces it with a
 patched build of SDL, see the SDL section below.
 
-scrcpy's Windows archive itself contains a copy of `adb.exe`. KnfxHub does
+scrcpy's Windows archive itself contains a copy of `adb.exe`. PkmHub does
 not use it: it uses its own, obtained directly from Google, whose version
 it controls. The path to it is given by the `ADB` environment variable,
 which scrcpy honours.
 
-On macOS, KnfxHub downloads the project's Apple Silicon archive of the same
+On macOS, PkmHub downloads the project's Apple Silicon archive of the same
 version, through the same verified mechanism:
 https://github.com/Genymobile/scrcpy/releases/download/v5.0.1/scrcpy-macos-aarch64-v5.0.1.tar.gz .
 Its `LICENSE` is extracted as is and kept next to the executable. That
-archive also contains a copy of `adb`, which KnfxHub does not use either:
+archive also contains a copy of `adb`, which PkmHub does not use either:
 scrcpy is given the platform tools' `adb` through the same `ADB`
 variable. Only the Windows archive receives the patched SDL; the macOS
 archive is left untouched. Should the download fail, a copy of scrcpy the
-player installed (with Homebrew, for instance) is used instead; KnfxHub
+player installed (with Homebrew, for instance) is used instead; PkmHub
 does not distribute that copy.
 
 On Linux x86_64 the same applies to the project's Linux archive,
@@ -70,7 +70,7 @@ https://github.com/Genymobile/scrcpy/releases/download/v5.0.1/scrcpy-linux-x86_6
 whose bundled `adb` is not used either. On Linux ARM, with no official
 archive, only a copy the player installed is used.
 
-KnfxHub is not affiliated with Genymobile or the scrcpy authors, and does
+PkmHub is not affiliated with Genymobile or the scrcpy authors, and does
 not use their name or logos as part of its own identity.
 
 ## SDL
@@ -79,7 +79,7 @@ not use their name or logos as part of its own identity.
 - Copyright: Copyright (C) 1997-2026 Sam Lantinga
 - Licence: zlib
 
-KnfxHub embeds a build of SDL release-3.4.18 with one patch, so that a game
+PkmHub embeds a build of SDL release-3.4.18 with one patch, so that a game
 window docked in a tab receives text input, and writes it over the
 `SDL3.dll` of scrcpy 5.0.1. This is an altered version, not the original
 software. The patch, the reason for it, the rebuild procedure and SDL's
@@ -101,12 +101,12 @@ licence are in `third_party/sdl/`.
 
 The Android SDK's licence agreement does not allow redistribution of the
 binaries. The platform tools are therefore **not** included in the
-repository or in the installer, nor in the macOS application. KnfxHub
+repository or in the installer, nor in the macOS application. PkmHub
 downloads them from the official URL above for its system, on first
 launch, into the user's data folder, and verifies the archive before
 extracting it. On macOS and Linux, should that download fail, an `adb`
 the player installed (with Homebrew or scrcpy's archive, for instance) is
-used instead; KnfxHub does not distribute that copy either.
+used instead; PkmHub does not distribute that copy either.
 
 The user is informed of this: on first launch, a window names each
 component, its version and the address it comes from, and shows the
@@ -119,7 +119,7 @@ is used.
 - Licence: MIT
 - https://github.com/dotnet/runtime
 
-KnfxHub is published self-contained: the .NET runtime is included in the
+PkmHub is published self-contained: the .NET runtime is included in the
 application, which the MIT licence allows.
 
 ## CommunityToolkit.Mvvm
@@ -154,14 +154,14 @@ Generic host and logging abstractions, from the same repository as the
 This is the only dependency of this kind. Two distinct things follow
 from that: the NuGet package, which only brings the bootstrapper and the
 managed bindings, is distributed with the executable; the rendering
-engine itself is **not** distributed by KnfxHub, it is provided with
+engine itself is **not** distributed by PkmHub, it is provided with
 Windows 11 and reaches Windows 10 through Microsoft Edge. Its absence is
 detected and reported to the user; it only prevents the guide windows.
 
 ## Discord logo
 
 - Source: Discord's brand kit, https://discord.com/branding
-- Where: the key that opens the KnfxHub server, at the foot of the
+- Where: the key that opens the PkmHub server, at the foot of the
   configurator, drawn as a vector outline in `ConfiguratorWindow.xaml`
 
 Discord's brand guidelines let a community use the mark to link to its
@@ -170,8 +170,8 @@ unaltered, in a single colour, as those guidelines allow; the colour is
 the interface's text colour so the key stays as quiet as its
 neighbours.
 
-**The mark is not covered by KnfxHub's MIT licence.** It remains
-Discord's trademark. KnfxHub is not affiliated with Discord.
+**The mark is not covered by PkmHub's MIT licence.** It remains
+Discord's trademark. PkmHub is not affiliated with Discord.
 
 
 
@@ -195,7 +195,7 @@ The icons and names of the applications installed on the phone are read
 from the device and displayed locally in the picker, solely so the user
 can recognise their own applications. They are neither redistributed
 nor stored outside the user's machine, nor used as communication
-material for KnfxHub.
+material for PkmHub.
 
 The only two images in the repository, `assets/app.png` and
 `assets/app.ico`, are the owner's own in-game avatar, for personal use.

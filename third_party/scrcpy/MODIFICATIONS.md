@@ -2,10 +2,10 @@
 
 **Status as of 2026-10-17, scrcpy v5.0.1: no modification.**
 
-KnfxHub uses scrcpy as published by the upstream project. The official
+PkmHub uses scrcpy as published by the upstream project. The official
 archive is downloaded, its checksum verified, and extracted without altering
 a single file. The `LICENSE.txt` provided upstream is kept alongside the
-executable. The bundled `SDL3.dll` is SDL's, not scrcpy's, and KnfxHub
+executable. The bundled `SDL3.dll` is SDL's, not scrcpy's, and PkmHub
 replaces it: see `third_party/sdl/MODIFICATIONS.md`.
 
 This file exists for two reasons: to document this absence of modification,
@@ -30,7 +30,7 @@ Ln.i("New display: " + width + "x" + height + "/" + dpi + " (id=" + virtualDispl
 This line is relayed to the client, so it is readable in the process's
 output.
 
-KnfxHub therefore proceeds as follows:
+PkmHub therefore proceeds as follows:
 
 1. `scrcpy --new-display=<size>/<density> --no-vd-system-decorations`;
 2. read the display id from scrcpy's output;

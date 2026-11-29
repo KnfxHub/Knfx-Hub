@@ -1,6 +1,6 @@
 ﻿# Getting the application recognized
 
-KnfxHub is a sixty megabyte executable, distributed outside the stores,
+PkmHub is a sixty megabyte executable, distributed outside the stores,
 that updates itself and downloads two third party tools. Each of these
 traits is, taken on its own, also what malicious software does. This
 document states what is already done, what is missing, and in what order
@@ -16,7 +16,7 @@ privilege.
 | Point | State |
 |---|---|
 | Defender scan of the published binary | No threat |
-| Product name in the file | "KnfxHub", matching what the window says |
+| Product name in the file | "PkmHub", matching what the window says |
 | Description in the file | A sentence, not a file name |
 | Publisher | Falcomfr |
 | Authenticode signature | **Absent** |
@@ -97,7 +97,7 @@ qualifies. Reviewing the application takes anywhere from a few days to a
 few weeks.
 
 **Asked on 2026-10-10: not yet.** SignPath wants a project that is already
-known and used, which KnfxHub is not yet. To ask again once it is.
+known and used, which PkmHub is not yet. To ask again once it is.
 
 One point to check in their terms before committing: the publisher shown
 is the foundation's, which vouches for the project, and not "Falcomfr".
@@ -161,14 +161,14 @@ effective argument.
   a real doubt.
 - Not changing the file name from one version to the next, since
   reputation attaches to it.
-- Never asking for administrator rights. KnfxHub runs entirely from your
+- Never asking for administrator rights. PkmHub runs entirely from your
   own account, and must not start asking for them anywhere.
 
 ## Checking a binary's state yourself
 
 ```powershell
 # Identité et signature
-$f = 'chemin\KnfxHub.exe'
+$f = 'chemin\PkmHub.exe'
 (Get-Item $f).VersionInfo | Format-List ProductName, FileDescription, CompanyName, FileVersion
 Get-AuthenticodeSignature $f | Format-List Status, SignerCertificate
 

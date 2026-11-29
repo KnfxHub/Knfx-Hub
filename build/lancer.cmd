@@ -1,9 +1,9 @@
 @echo off
 chcp 65001 >nul
 rem ---------------------------------------------------------------------------
-rem Launches KnfxHub after first making sure the binary is up to date.
+rem Launches PkmHub after first making sure the binary is up to date.
 rem
-rem The desktop shortcut used to target build\publish\KnfxHub.exe directly.
+rem The desktop shortcut used to target build\publish\PkmHub.exe directly.
 rem Nothing guaranteed that this file matched the code: it dated from the
 rem last publish, not from the last edit, and you could play for hours on
 rem a stale version without noticing.
@@ -20,18 +20,18 @@ setlocal
 cd /d "%~dp0.."
 
 set "SORTIE=%CD%\build\publish"
-set "BINAIRE=%SORTIE%\KnfxHub.exe"
+set "BINAIRE=%SORTIE%\PkmHub.exe"
 set "JOURNAL=%CD%\build\publication.log"
 
 where dotnet >nul 2>&1
 if errorlevel 1 goto lancer
 
-dotnet publish src\KnfxHub.App -p:PublishProfile=win-x64 ^
+dotnet publish src\PkmHub.App -p:PublishProfile=win-x64 ^
   -o "%SORTIE%" --nologo -v q >"%JOURNAL%" 2>&1
 
 :lancer
 if not exist "%BINAIRE%" (
-  echo KnfxHub n'a pas pu etre publie et aucun binaire n'existe.
+  echo PkmHub n'a pas pu etre publie et aucun binaire n'existe.
   echo Detail : "%JOURNAL%"
   pause
   exit /b 1

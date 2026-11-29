@@ -29,7 +29,7 @@ check: https://github.com/libsdl-org/SDL/issues/13777.
 - `0001-focus-embedded-child-window.patch`: the patch, the only altered
   source being `src/video/windows/SDL_windowsevents.c`.
 - `SDL3.dll`: the 3.4.18 build of 2026-10-17, embedded in
-  `KnfxHub.Infrastructure`. `SdlFocusFix` writes it over scrcpy's own
+  `PkmHub.Infrastructure`. `SdlFocusFix` writes it over scrcpy's own
   `SDL3.dll`, and only over the one of scrcpy 5.0.1, recognised by its
   SHA-256. It then runs `scrcpy --version`, which loads SDL, and puts the
   original back if scrcpy no longer starts.

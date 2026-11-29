@@ -6,15 +6,15 @@
 // write.
 //
 // dotnet run --project build/sonde-icone -- <serial> [package]
-using KnfxHub.Core.Adb;
-using KnfxHub.Core.Android;
-using KnfxHub.Infrastructure.Adb;
-using KnfxHub.Infrastructure.Android;
-using KnfxHub.Infrastructure.Processes;
-using KnfxHub.Infrastructure.Storage;
-
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
+
+using PkmHub.Core.Adb;
+using PkmHub.Core.Android;
+using PkmHub.Infrastructure.Adb;
+using PkmHub.Infrastructure.Android;
+using PkmHub.Infrastructure.Processes;
+using PkmHub.Infrastructure.Storage;
 
 var serial = args.Length > 0 ? args[0] : string.Empty;
 var package = args.Length > 1 ? args[1] : "com.exemple.appli";

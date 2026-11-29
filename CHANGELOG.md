@@ -4,6 +4,16 @@ Based on version 0.15.5 of an MIT project by Falcomfr. Its history is in the ori
 
 ## [Unreleased]
 
+## [1.1.7] - 2026-11-29
+
+### Changed
+
+- The application is now called PkmHub: name, icon, executable (PkmHub.exe), data folder (%LOCALAPPDATA%\PkmHub), projects and namespaces (`PkmHub.slnx`, `src/PkmHub.*`).
+- The %LOCALAPPDATA%\KnfxHub folder is moved once under the new name on first start: settings, devices, profiles and pictures follow.
+- Versions already installed update as before: each release is also published under the old name KnfxHub.exe.
+- The repository is now github.com/KnfxHub/PkmHub. The old address still redirects.
+- The "Knfx-Hub" desktop and Start menu shortcuts are replaced by "PkmHub" ones, with the new icon.
+
 ## [1.1.3] - 2026-11-29
 
 ### Fixed

@@ -1,4 +1,4 @@
-﻿# KnfxHub - consignes agent
+﻿# PkmHub - consignes agent
 
 L'appli ne vise que Windows : la version Mac et Linux a été retirée le
 28/11/2026. Les contrôles tournent sur GitHub (`.github/workflows/controle.yml`).
@@ -28,7 +28,7 @@ rtk proxy dotnet test > /tmp/test.log 2>&1
 grep -iE "erreur|échec|réussi|failed|passed|total" /tmp/test.log | tail -8
 
 # publish (aucun filtre rtk pour cette sous-commande)
-rtk proxy dotnet publish src/KnfxHub.App -c Release > /tmp/publish.log 2>&1
+rtk proxy dotnet publish src/PkmHub.App -c Release > /tmp/publish.log 2>&1
 tail -5 /tmp/publish.log
 ```
 
